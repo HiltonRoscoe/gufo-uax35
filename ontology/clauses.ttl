@@ -1,0 +1,142 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Locale Data Markup Language clause manifest"@en ;
+    rdfs:comment "Leaves of this claim for CLDR version 49, 2026-10-21, directory tr35-79. Other headings are not leaves. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax35:Clause-conformance a cov:Clause ;
+    cov:clauseNumber "conformance" ;
+    cov:clauseTitle "Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-what-is-a-locale a cov:Clause ;
+    cov:clauseNumber "what-is-a-locale" ;
+    cov:clauseTitle "What is a Locale?" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-ebnf a cov:Clause ;
+    cov:clauseNumber "ebnf" ;
+    cov:clauseTitle "EBNF" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-unicode-language-identifier a cov:Clause ;
+    cov:clauseNumber "unicode-language-identifier" ;
+    cov:clauseTitle "Unicode Language Identifier" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-unicode-locale-identifier a cov:Clause ;
+    cov:clauseNumber "unicode-locale-identifier" ;
+    cov:clauseTitle "Unicode Locale Identifier" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-canonical-unicode-locale-identifiers a cov:Clause ;
+    cov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    cov:clauseTitle "Canonical Unicode Locale Identifiers" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-bcp-47-conformance a cov:Clause ;
+    cov:clauseNumber "bcp-47-conformance" ;
+    cov:clauseTitle "BCP 47 Conformance" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-bcp-47-language-tag-conversion a cov:Clause ;
+    cov:clauseNumber "bcp-47-language-tag-conversion" ;
+    cov:clauseTitle "BCP 47 Language Tag Conversion" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-annex-c a cov:Clause ;
+    cov:clauseNumber "annex-c-localeid-canonicalization" ;
+    cov:clauseTitle "Annex C. LocaleId Canonicalization" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-validity-data a cov:Clause ;
+    cov:clauseNumber "validity-data" ;
+    cov:clauseTitle "Validity Data" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-u-extension-data-files a cov:Clause ;
+    cov:clauseNumber "u-extension-data-files" ;
+    cov:clauseTitle "U Extension Data Files" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-likely-subtags a cov:Clause ;
+    cov:clauseNumber "likely-subtags" ;
+    cov:clauseTitle "Likely Subtags" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-parent-locales a cov:Clause ;
+    cov:clauseNumber "parent-locales" ;
+    cov:clauseTitle "Parent Locales" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-language-matching a cov:Clause ;
+    cov:clauseNumber "language-matching" ;
+    cov:clauseTitle "Language Matching" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" .
+
+uax35:Clause-xml-format a cov:Clause ;
+    cov:clauseNumber "$maghreb" ;
+    cov:clauseTitle "XML Format" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+uax35:Clause-identity-elements a cov:Clause ;
+    cov:clauseNumber "identity-elements" ;
+    cov:clauseTitle "Identity Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+uax35:Clause-element-alias a cov:Clause ;
+    cov:clauseNumber "element-alias" ;
+    cov:clauseTitle "Element alias" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+uax35:Clause-element-special a cov:Clause ;
+    cov:clauseNumber "element-special" ;
+    cov:clauseTitle "Element special" ;
+    cov:isLeaf true ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" .
+
+uax35:Clause-sample-special-elements a cov:Clause ;
+    cov:clauseNumber "sample-special-elements" ;
+    cov:clauseTitle "Sample Special Elements" ;
+    cov:isLeaf true ;
+    cov:isNormative false ;
+    cov:owningPhase "P3" .

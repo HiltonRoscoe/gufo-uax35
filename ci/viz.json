@@ -1,0 +1,9 @@
+{
+  "title": "Unicode Locale Data Markup Language",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "identifiers": "identifiers.ttl",
+    "ldml": "ldml.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

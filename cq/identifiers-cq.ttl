@@ -1,0 +1,71 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#identifiers-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Locale Data Markup Language identifier questions"@en ;
+    rdfs:comment "Phase 2 questions. A negative is an inconsistency probe."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-en-is-both> a cq:Question ;
+    cq:id "en-is-bcp47-and-cldr" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax35: <https://hiltonroscoe.com/ns/gufo/uax35#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uax35:enId a uax35:UnicodeBcp47LocaleIdentifier .
+            uax35:enId a uax35:UnicodeCldrLocaleIdentifier .
+            uax35:enId a gufo:AbstractIndividual .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-root-is-cldr> a cq:Question ;
+    cq:id "root-is-cldr" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax35: <https://hiltonroscoe.com/ns/gufo/uax35#>
+        ASK { uax35:rootId a uax35:UnicodeCldrLocaleIdentifier }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-defines-language> a cq:Question ;
+    cq:id "publication-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax35: <https://hiltonroscoe.com/ns/gufo/uax35#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK {
+            uax35:uts35 markup:defines uax35:localeDataLanguage .
+            uax35:localeDataLanguage a markup:FormalLanguage .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-root-not-bcp47> a cq:Question ;
+    cq:id "root-not-bcp47" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+        uax35:rootId a uax35:UnicodeBcp47LocaleIdentifier .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-und-not-cldr> a cq:Question ;
+    cq:id "und-not-cldr" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        uax35:hasLanguageSubtag a owl:ObjectProperty .
+        uax35:undId a uax35:UnicodeCldrLocaleIdentifier ;
+            uax35:hasLanguageSubtag uax35:undSubtag .
+        """ .

@@ -1,0 +1,38 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# Alignment only. This module does not owl:imports BCP 47 or XML.
+# The cited edition of each differs from the modeled edition, so an import
+# would fail the reference check.
+# markup:alignsWith is not redeclared.
+# A Unicode locale identifier is not a subclass of a BCP 47 language tag.
+# A BCP 47 language tag may contain an extlang or be an irregular grandfathered
+# tag. A Unicode locale identifier may not. root and underscore are not BCP 47.
+# An LDML document is not a subclass of an XML document.
+# An LDML element is not a subclass of an XML element.
+# An XML element may carry a value attribute and child elements together.
+# An LDML structure element must not.
+# Nothing here is disjoint with a BCP 47 language tag: some Unicode locale
+# identifiers are well-formed BCP 47 language tags.
+
+<https://hiltonroscoe.com/ns/gufo/uax35#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#> ,
+                <https://hiltonroscoe.com/ns/gufo/uax35#identifiers> ,
+                <https://hiltonroscoe.com/ns/gufo/uax35#ldml> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language alignment"@en ;
+    rdfs:comment """
+        alignsWith only. The objects are named individuals at the other
+        ontology's class IRIs. Those ontologies are not imported.
+    """@en .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#LanguageTag> a owl:NamedIndividual .
+<https://hiltonroscoe.com/ns/gufo/xml#Document> a owl:NamedIndividual .
+<https://hiltonroscoe.com/ns/gufo/xml#Element> a owl:NamedIndividual .
+
+uax35:UnicodeLocaleIdentifier markup:alignsWith <https://hiltonroscoe.com/ns/gufo/bcp47#LanguageTag> .
+uax35:LdmlDocument markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .
+uax35:LdmlElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .

@@ -1,0 +1,1161 @@
+FILE references/tr35-acknowledgments.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-appendix-b-acknowledgments		Unicode Common Locale Data & Rules (CLDR) Appendix B: Acknowledgments
+summary	unicode-common-locale-data-rules-cldr-appendix-b-acknowledgments	   Summary 
+contents-of-appendix-b-acknowledgments	unicode-common-locale-data-rules-cldr-appendix-b-acknowledgments	 Contents of Appendix B, Acknowledgments 
+acknowledgments	unicode-common-locale-data-rules-cldr-appendix-b-acknowledgments	  Acknowledgments
+PRODUCTIONS
+PROVISIONS
+FILE references/tr35-collation.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-5-collation		Unicode Common Locale Data & Rules (CLDR) Part 5: Collation
+summary	unicode-common-locale-data-rules-cldr-part-5-collation	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-5-collation	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-5-collation	  Parts
+contents-of-part-5-collation	unicode-common-locale-data-rules-cldr-part-5-collation	 Contents of Part 5, Collation 
+cldr-collation	unicode-common-locale-data-rules-cldr-part-5-collation	 CLDR Collation 
+cldr-collation-algorithm	cldr-collation	 CLDR Collation Algorithm 
+ufffe	cldr-collation-algorithm	 U+FFFE 
+context-sensitive-mappings	cldr-collation-algorithm	   Context-Sensitive Mappings 
+case-handling	cldr-collation-algorithm	   Case Handling 
+reordering-groups	cldr-collation-algorithm	   Reordering Groups 
+combining-rules	cldr-collation-algorithm	 Combining Rules 
+root-collation	unicode-common-locale-data-rules-cldr-part-5-collation	 Root Collation 
+grouping-classes-of-characters	root-collation	   Grouping classes of characters 
+non-variable-symbols	root-collation	   Non-variable symbols 
+additional-contractions-for-tibetan	root-collation	   Additional contractions for Tibetan 
+special-noncharacter-weights	root-collation	   Special noncharacter weights 
+root-collation-data-files	root-collation	   Root Collation Data Files 
+root-collation-data-file-formats	root-collation	   Root Collation Data File Formats 
+allkeys_cldrtxt	root-collation-data-file-formats	 allkeys_CLDR.txt 
+fractionalucatxt	root-collation-data-file-formats	 FractionalUCA.txt 
+uca_rulestxt	root-collation-data-file-formats	 UCA_Rules.txt 
+collation-tailorings	unicode-common-locale-data-rules-cldr-part-5-collation	 Collation Tailorings 
+collation-types	collation-tailorings	 Collation Types 
+collation-type-fallback	collation-types	 Collation Type Fallback 
+version	collation-tailorings	   Version 
+collation-element	collation-tailorings	 Collation Element 
+setting-options	collation-tailorings	 Setting Options 
+common-settings-combinations	setting-options	   Common settings combinations 
+notes-on-the-normalization-setting	setting-options	   Notes on the normalization setting 
+notes-on-variable-top-settings	setting-options	   Notes on variable top settings 
+collation-rule-syntax	collation-tailorings	   Collation Rule Syntax 
+orderings	collation-tailorings	 Orderings 
+contractions	collation-tailorings	 Contractions 
+expansions	collation-tailorings	 Expansions 
+context-before	collation-tailorings	 Context Before 
+placing-characters-before-others	collation-tailorings	 Placing Characters Before Others 
+logical-reset-positions	collation-tailorings	 Logical Reset Positions 
+special-purpose-commands	collation-tailorings	   Special-Purpose Commands 
+collation-reordering	collation-tailorings	   Collation Reordering 
+interpretation-of-a-reordering-list	collation-reordering	   Interpretation of a reordering list 
+reordering-groups-for-allkeystxt	collation-reordering	 Reordering Groups for allkeys.txt 
+case-parameters	collation-tailorings	 Case Parameters 
+untailored-characters	case-parameters	   Untailored Characters 
+compute-modified-collation-elements	case-parameters	   Compute Modified Collation Elements 
+tailored-strings	case-parameters	   Tailored Strings 
+visibility	collation-tailorings	 Visibility 
+collation-indexes	collation-tailorings	 Collation Indexes 
+index-characters	collation-indexes	 Index Characters 
+cjk-index-markers	collation-indexes	 CJK Index Markers 
+PRODUCTIONS
+PROVISIONS
+FILE references/tr35-dates.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-4-dates		Unicode Common Locale Data & Rules (CLDR) Part 4: Dates
+summary	unicode-common-locale-data-rules-cldr-part-4-dates	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-4-dates	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-4-dates	  Parts
+contents-of-part-4-dates	unicode-common-locale-data-rules-cldr-part-4-dates	 Contents of Part 4, Dates 
+overview-dates-element-supplemental-date-and-calendar-information	unicode-common-locale-data-rules-cldr-part-4-dates	 Overview: Dates Element, Supplemental Date and Calendar Information 
+calendar-elements	unicode-common-locale-data-rules-cldr-part-4-dates	 Calendar Elements 
+elements-months-days-quarters-eras	calendar-elements	 Elements months, days, quarters, eras 
+elements-monthpatterns-cyclicnamesets	calendar-elements	 Elements monthPatterns, cyclicNameSets 
+element-dayperiods	calendar-elements	   Element dayPeriods 
+element-dayofmonth	calendar-elements	  Element dayOfMonth
+guidelines	element-dayofmonth	   Guidelines 
+element-dateformats	calendar-elements	   Element dateFormats 
+element-timeformats	calendar-elements	   Element timeFormats 
+element-datetimeformats	calendar-elements	   Element dateTimeFormats 
+yQQQ	element-datetimeformats	   Element dateTimeFormat 
+elements-numericdateseparator-numerictimeseparator	element-datetimeformats	Elements numericDateSeparator, numericTimeSeparator
+elements-availableformats-appenditems	element-datetimeformats	 Elements availableFormats, appendItems 
+Bh	elements-availableformats-appenditems	 Matching Skeletons 
+MMMEd	elements-availableformats-appenditems	 Missing Skeleton Fields 
+element-intervalformats	element-datetimeformats	   Element intervalFormats 
+y	element-intervalformats	  Format Range Separator Patterns
+interval-format-algorithm	element-intervalformats	  Interval Format Algorithm
+calendar-fields	unicode-common-locale-data-rules-cldr-part-4-dates	 Calendar Fields 
+supplemental-calendar-data	unicode-common-locale-data-rules-cldr-part-4-dates	 Supplemental Calendar Data 
+calendar-data	supplemental-calendar-data	 Calendar Data 
+calendar-preference-data	supplemental-calendar-data	  Calendar Preference Data
+week-data	supplemental-calendar-data	 Week Data 
+MMMMW	week-data	  First Day Overrides
+time-data	supplemental-calendar-data	 Time Data 
+day-period-rule-sets	supplemental-calendar-data	 Day Period Rule Sets 
+day-period-rules	day-period-rule-sets	 Day Period Rules 
+fixed-periods	day-period-rules	 Fixed periods 
+variable-periods	day-period-rules	 Variable periods 
+parsing-day-periods	day-period-rules	 Parsing Day Periods 
+time-zone-names	unicode-common-locale-data-rules-cldr-part-4-dates	 Time Zone Names 
+metazone-names	time-zone-names	 Metazone Names 
+supplemental-time-zone-data	unicode-common-locale-data-rules-cldr-part-4-dates	 Supplemental Time Zone Data 
+metazones	supplemental-time-zone-data	 Metazones 
+windows-zones	supplemental-time-zone-data	 Windows Zones 
+primary-zones	supplemental-time-zone-data	 Primary Zones 
+using-time-zone-names	unicode-common-locale-data-rules-cldr-part-4-dates	 Using Time Zone Names 
+time-zone-format-terminology	using-time-zone-names	 Time Zone Format Terminology 
+goals	using-time-zone-names	   Goals 
+parsing	using-time-zone-names	   Parsing 
+date-format-patterns	unicode-common-locale-data-rules-cldr-part-4-dates	 Date Format Patterns 
+dfst-zone	date-format-patterns	 Localized Pattern Characters (deprecated) 
+am--pm	date-format-patterns	 AM / PM 
+eras	date-format-patterns	   Eras 
+week-of-year	date-format-patterns	   Week of Year 
+week-elements	date-format-patterns	   Week Elements 
+parsing-dates-and-times	unicode-common-locale-data-rules-cldr-part-4-dates	   Parsing Dates and Times 
+semantic-skeletons	unicode-common-locale-data-rules-cldr-part-4-dates	 Semantic Skeletons 
+parts-of-a-semantic-skeleton	semantic-skeletons	 Parts of a Semantic Skeleton 
+semantic-field-sets	parts-of-a-semantic-skeleton	 Semantic Field Sets 
+date-field-sets	semantic-field-sets	   Date Field Sets 
+calendar-period-field-sets	semantic-field-sets	   Calendar Period Field Sets 
+time-field-sets	semantic-field-sets	   Time Field Sets 
+time-zone-field-sets	semantic-field-sets	   Time Zone Field Sets 
+composite-field-sets	semantic-field-sets	   Composite Field Sets 
+semantic-skeleton-options	parts-of-a-semantic-skeleton	 Semantic Skeleton Options 
+length	semantic-skeleton-options	   Length 
+alignment	semantic-skeleton-options	   Alignment 
+year-style	semantic-skeleton-options	   Year Style 
+hour-cycle	semantic-skeleton-options	   Hour Cycle 
+time-precision	semantic-skeleton-options	   Time Precision 
+time-zone-style	semantic-skeleton-options	   Time Zone Style 
+generating-patterns-for-semantic-skeletons	semantic-skeletons	 Generating Patterns for Semantic Skeletons 
+mapping-to-standard-skeletons	generating-patterns-for-semantic-skeletons	  Mapping to Standard Skeletons
+time-precision-skeleton-variations	mapping-to-standard-skeletons	   Time Precision Skeleton Variations 
+year-style-skeleton-variations	mapping-to-standard-skeletons	   Year Style Skeleton Variations 
+hour-cycle-pattern-variations	generating-patterns-for-semantic-skeletons	   Hour Cycle Pattern Variations 
+hms	semantic-skeletons	 Semantic Skeleton Conformance 
+PRODUCTIONS
+PROVISIONS
+calendar-elements	REQUIRED	<!ELEMENT calendars (alias | (calendar*, special*)) > <!ELEMENT calendar ( alias | ( months?, monthNames?, monthAbbr?, monthPatterns?, dayOfMonths?, days?, dayNames?, dayAbbr?, quarters?, week?, am*, pm*, dayPeriods?, eras?, cyclicNameSets?, dateFormats?, timeFormats?, dateTimeFormats?, fields*, special* ) ) > <!ATTLIST calendar type NMTOKEN #REQUIRED > The <calendars> element contains multiple <calendar> elements, each of which specifies the fields used for formatting and parsing dates and times according to the calendar specified by the type attribute (e.g.
+elements-months-days-quarters-eras	REQUIRED	<!ELEMENT months ( alias | (monthContext*, special*)) > <!ELEMENT monthContext ( alias | (default*, monthWidth*, special*)) > <!ATTLIST monthContext type ( format | stand-alone ) #REQUIRED > <!ELEMENT monthWidth ( alias | (month*, special*)) > <!ATTLIST monthWidth type ( abbreviated| narrow | wide) #REQUIRED > <!ELEMENT month ( #PCDATA )* > <!ATTLIST month type ( 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 ) #REQUIRED > <!ATTLIST month yeartype ( standard | leap ) #IMPLIED > <!ELEMENT days ( alias | (dayContext*, special*)) > <!ELEMENT dayContext ( alias | (default*, dayWidth*, special*)) > <!ATTLIST dayContext type ( format | stand-alone ) #REQUIRED > <!ELEMENT dayWidth ( alias | (day*, special*)) > <!ATTLIST dayWidth type NMTOKEN #REQUIRED > <!ELEMENT day ( #PCDATA ) > <!ATTLIST day type ( sun | mon | tue | wed | thu | fri | sat ) #REQUIRED > <!ELEMENT dayOfMonths ( alias | ( default*, dayOfMonthContext*, special* ) ) > <!--@TECHPREVIEW--> <!ELEMENT dayOfMonthContext ( alias | ( default*, dayOfMonthWidth*, special* ) ) > <!--@TECHPREVIEW--> <!ATTLIST dayOfMonthContext type (format) #REQUIRED > <!ELEMENT dayOfMonthWidth ( alias | ( dayOfMonth*, special* ) ) > <!--@TECHPREVIEW--> <!ATTLIST dayOfMonthWidth type (abbreviated | wide) #REQUIRED > <!ELEMENT dayOfMonth ( #PCDATA ) > <!--@TECHPREVIEW--> <!ATTLIST dayOfMonth type NMTOKEN #IMPLIED > <!ATTLIST dayOfMonth ordinal (zero | one | two | few | many | other) #IMPLIED > <!ELEMENT quarters ( alias | (quarterContext*, special*)) > <!ELEMENT quarterContext ( alias | (default*, quarterWidth*, special*)) > <!ATTLIST quarterContext type ( format | stand-alone ) #REQUIRED > <!ELEMENT quarterWidth ( alias | (quarter*, special*)) > <!ATTLIST quarterWidth type NMTOKEN #REQUIRED > <!ELEMENT quarter ( #PCDATA ) > <!ATTLIST quarter type ( 1 | 2 | 3 | 4 ) #REQUIRED > <!ELEMENT eras (alias | (eraNames?, eraAbbr?, eraNarrow?, special*)) > <!ELEMENT eraNames ( alias | (era*, special*) ) > <!ELEMENT eraAbbr ( alias | (era*, special*) ) > <!ELEMENT eraNarrow ( alias | (era*, special*) ) > The month and quarter names are identified numerically, starting at 1.
+elements-monthpatterns-cyclicnamesets	REQUIRED	<!ELEMENT monthPatterns ( alias | (monthPatternContext*, special*)) > <!ELEMENT monthPatternContext ( alias | (monthPatternWidth*, special*)) > <!ATTLIST monthPatternContext type ( format | stand-alone | numeric ) #REQUIRED > <!ELEMENT monthPatternWidth ( alias | (monthPattern*, special*)) > <!ATTLIST monthPatternWidth type ( abbreviated| narrow | wide | all ) #REQUIRED > <!ELEMENT monthPattern ( #PCDATA ) > <!ATTLIST monthPattern type ( leap | standardAfterLeap | combined ) #REQUIRED > <!ELEMENT cyclicNameSets ( alias | (cyclicNameSet*, special*)) > <!ELEMENT cyclicNameSet ( alias | (cyclicNameContext*, special*)) > <!ATTLIST cyclicNameSet type ( years | months | days | dayParts | zodiacs | solarTerms ) #REQUIRED > <!ELEMENT cyclicNameContext ( alias | (cyclicNameWidth*, special*)) > <!ATTLIST cyclicNameContext type ( format | stand-alone ) #REQUIRED > <!ELEMENT cyclicNameWidth ( alias | (cyclicName*, special*)) > <!ATTLIST cyclicNameWidth type ( abbreviated | narrow | wide ) #REQUIRED > <!ELEMENT cyclicName ( #PCDATA ) > <!ATTLIST cyclicName type NMTOKEN #REQUIRED > The Chinese lunar calendar can insert a leap month after nearly any month of its year; when this happens, the month takes the name of the preceding month plus a special marker.
+element-dayperiods	REQUIRED	<!ELEMENT dayPeriods ( alias | (dayPeriodContext*) ) > <!ELEMENT dayPeriodContext (alias | dayPeriodWidth*) > <!ATTLIST dayPeriodContext type NMTOKEN #REQUIRED > <!ELEMENT dayPeriodWidth (alias | dayPeriod*) > <!ATTLIST dayPeriodWidth type NMTOKEN #REQUIRED > <!ELEMENT dayPeriod ( #PCDATA ) > <!ATTLIST dayPeriod type NMTOKEN #REQUIRED > These behave like months, days, and so on in terms of having context and width.
+element-dateformats	REQUIRED	<!ELEMENT dateFormats (alias | (default*, dateFormatLength*, special*)) > <!ELEMENT dateFormatLength (alias | (default*, dateFormat*, special*)) > <!ATTLIST dateFormatLength type ( full | long | medium | short ) #REQUIRED > <!ELEMENT dateFormat (alias | (pattern*, datetimeSkeleton*, displayName*, special*)) > <!ELEMENT pattern ( #PCDATA ) > <!ATTLIST pattern numbers CDATA #IMPLIED > <!ATTLIST pattern alt NMTOKENS #IMPLIED > <!ATTLIST pattern draft (approved | contributed | provisional | unconfirmed) #IMPLIED > <!ELEMENT datetimeSkeleton ( #PCDATA ) > <!ATTLIST datetimeSkeleton numbers CDATA #IMPLIED > <!ATTLIST datetimeSkeleton alt NMTOKENS #IMPLIED > <!ATTLIST datetimeSkeleton draft (approved | contributed | provisional | unconfirmed) #IMPLIED > Standard date formats have the following form: <dateFormats> <dateFormatLength type="full"> <dateFormat> <pattern>EEEE, MMMM d, y</pattern> <datetimeSkeleton>yMMMMEEEEd</datetimeSkeleton> </dateFormat> </dateFormatLength> ...
+element-timeformats	REQUIRED	<!ELEMENT timeFormats (alias | (default*, timeFormatLength*, special*)) > <!ELEMENT timeFormatLength (alias | (default*, timeFormat*, special*)) > <!ATTLIST timeFormatLength type ( full | long | medium | short ) #REQUIRED > <!ELEMENT timeFormat (alias | (pattern*, datetimeSkeleton*, displayName*, special*)) > Standard time formats have the following form: <timeFormats> <timeFormatLength type="full"> <timeFormat> <displayName>DIN 5008 (EN 28601)</displayName> <pattern>h:mm:ss a z</pattern> <datetimeSkeleton>ahmmssz</datetimeSkeleton> </timeFormat> </timeFormatLength> <timeFormatLength type="medium"> <timeFormat> <pattern>h:mm:ss a</pattern> <datetimeSkeleton>ahmmss</datetimeSkeleton> </timeFormat> </timeFormatLength> </timeFormats> The preference of 12 hour versus 24 hour for the locale can be derived from the Time Data .
+elements-availableformats-appenditems	REQUIRED	<!ELEMENT availableFormats (alias | (dateFormatItem*, special*))> <!ELEMENT dateFormatItem ( #PCDATA ) > <!ATTLIST dateFormatItem id CDATA #REQUIRED > The availableFormats element and its subelements provide a more flexible formatting mechanism than the predefined list of patterns represented by dateFormatLength, timeFormatLength, and dateTimeFormatLength.
+element-intervalformats	REQUIRED	<!ELEMENT intervalFormats (alias | (intervalFormatFallback*, intervalFormatItem*, special*)) > <!ELEMENT intervalFormatFallback ( #PCDATA ) > <!ELEMENT intervalFormatItem (alias | (greatestDifference*, special*)) > <!ATTLIST intervalFormatItem id NMTOKEN #REQUIRED > <!ELEMENT greatestDifference ( #PCDATA ) > <!ATTLIST greatestDifference id NMTOKEN #REQUIRED > Interval formats allow for software to format intervals like "Jan 10-12, 2008" as a shorter and more natural format than "Jan 10, 2008 - Jan 12, 2008".
+y	REQUIRED	<!ELEMENT intervalFormatRange ( #PCDATA ) > <!ATTLIST intervalFormatRange type NMTOKEN #REQUIRED > <!--@MATCH:literal/numeric, non-numeric, mixed --> There are three types of interval format range separator patterns: numeric , non-numeric , mixed , and fallback .
+calendar-fields	REQUIRED	<!ELEMENT fields ( alias | (field*, special*)) > <!ELEMENT field ( alias | (displayName*, relative*, relativeTime*, relativePeriod*, special*)) > <!ATTLIST field type ( era | era-short | era-narrow | year | year-short | year-narrow | quarter | quarter-short | quarter-narrow | month | month-short | month-narrow | week | week-short | week-narrow | weekOfMonth | weekOfMonth-short | weekOfMonth-narrow | day | day-short | day-narrow | dayOfYear | dayOfYear-short | dayOfYear-narrow | weekday | weekday-short | weekday-narrow | weekdayOfMonth | weekdayOfMonth-short | weekdayOfMonth-narrow | sun | sun-short | sun-narrow | mon | mon-short | mon-narrow | tue | tue-short | tue-narrow | wed | wed-short | wed-narrow | thu | thu-short | thu-narrow | fri | fri-short | fri-narrow | sat | sat-short | sat-narrow | dayperiod | dayperiod-short | dayperiod-narrow | hour | hour-short | hour-narrow | minute | minute-short | minute-narrow | second | second-short | second-narrow | zone | zone-short | zone-narrow ) #IMPLIED > <!ELEMENT relative (#PCDATA) > <!ATTLIST relative type NMTOKEN #IMPLIED > <!ELEMENT relativeTime ( alias | (relativeTimePattern*, special*)) > <!ATTLIST relativeTime type NMTOKEN #REQUIRED > <!ELEMENT relativeTimePattern ( #PCDATA ) > <!ATTLIST relativeTimePattern count ( zero | one | two | few | many | other ) #REQUIRED > <!ELEMENT relativePeriod (#PCDATA) > Translations may be supplied for names of calendar fields (elements of a calendar, such as Day, Month, Year, Hour, and so on), and for relative values for those fields (for example, the day with relative value -1 is "Yesterday").
+calendar-data	REQUIRED	)> <!ATTLIST calendar type NMTOKENS #REQUIRED> <!ATTLIST calendar territories NMTOKENS #IMPLIED > <!-- deprecated, replaced by calendarPreferenceData --> <!ELEMENT calendarSystem EMPTY> <!ATTLIST calendarSystem type (solar | lunar | lunisolar | other) #REQUIRED> <!ELEMENT inheritEras EMPTY > <!ATTLIST inheritEras calendar NMTOKEN #REQUIRED > <!ELEMENT eras ( era* )> <!ELEMENT era EMPTY> <!ATTLIST era type NMTOKENS #REQUIRED> <!ATTLIST era start CDATA #IMPLIED> <!ATTLIST era end CDATA #IMPLIED> <!ATTLIST era code NMTOKEN #IMPLIED > <!ATTLIST era aliases NMTOKENS #IMPLIED > The <calendarData> element provides locale-independent data about calendar behaviors via its <calendar> subelements, which for each calendar can specify the astronomical basis of the calendar (solar, lunar, etc.) and the date ranges for its eras.
+calendar-preference-data	REQUIRED	<!ELEMENT calendarPreferenceData ( calendarPreference* ) > <!ELEMENT calendarPreference EMPTY > <!ATTLIST calendarPreference territories NMTOKENS #REQUIRED > <!ATTLIST calendarPreference ordering NMTOKENS #REQUIRED > The calendarPreference element provides a list of commonly used calendar types in a territory.
+week-data	REQUIRED	<!ELEMENT weekData ( minDays*, firstDay*, weekendStart*, weekendEnd*, weekOfPreference* )> <!ELEMENT minDays EMPTY> <!ATTLIST minDays count (1 | 2 | 3 | 4 | 5 | 6 | 7) #REQUIRED> <!ATTLIST minDays territories NMTOKENS #REQUIRED> <!ELEMENT firstDay EMPTY > <!ATTLIST firstDay day (sun | mon | tue | wed | thu | fri | sat) #REQUIRED> <!ATTLIST firstDay territories NMTOKENS #REQUIRED> <!ELEMENT weekendStart EMPTY> <!ATTLIST weekendStart day (sun | mon | tue | wed | thu | fri | sat) #REQUIRED> <!ATTLIST weekendStart territories NMTOKENS #REQUIRED> <!ELEMENT weekendEnd EMPTY> <!ATTLIST weekendEnd day (sun | mon | tue | wed | thu | fri | sat) #REQUIRED> <!ATTLIST weekendEnd territories NMTOKENS #REQUIRED> <!ELEMENT weekOfPreference EMPTY> <!ATTLIST weekOfPreference locales NMTOKENS #REQUIRED> <!ATTLIST weekOfPreference ordering NMTOKENS #REQUIRED> These values provide territory-specific information needed for week-of-year and week-of-month calculations, as well as information on conventions for first day of the week, for weekends, and for week designations.
+time-data	REQUIRED	<!ELEMENT timeData ( hours* ) > <!ELEMENT hours EMPTY > <!ATTLIST hours preferred NMTOKEN #REQUIRED > <!ATTLIST hours allowed NMTOKENS #REQUIRED > <!ATTLIST hours regions NMTOKENS #REQUIRED > This element is for data that indicates, for various regions, the preferred time cycle in the region, as well as all time cycles that are considered acceptable in the region.
+day-period-rule-sets	REQUIRED	<!ELEMENT dayPeriodRuleSet ( dayPeriodRules* ) > <!ATTLIST dayPeriodRuleSet type NMTOKEN #IMPLIED > <!ELEMENT dayPeriodRules (dayPeriodRule*) > <!ATTLIST dayPeriodRules locales NMTOKENS #REQUIRED > <!ELEMENT dayPeriodRule EMPTY > <!ATTLIST dayPeriodRule type NMTOKEN #REQUIRED > <!ATTLIST dayPeriodRule at NMTOKEN #IMPLIED > <!ATTLIST dayPeriodRule from NMTOKEN #IMPLIED > <!ATTLIST dayPeriodRule before NMTOKEN #IMPLIED > Each locale can have a set of day period rules, which determine the periods during a day for use in time formats like "10:00 at night", or to select statements like "Your email arrived last night." If locales do not have dayPeriodRules, the computation of dayPeriods falls back to AM/PM.
+time-zone-names	REQUIRED	<!ELEMENT timeZoneNames (alias | (hourFormat*, gmtFormat*, gmtUnknownFormat*, regionFormat*, fallbackFormat*, zone*, metazone*, special*)) > <!ELEMENT hourFormat ( #PCDATA ) > <!ELEMENT gmtFormat ( #PCDATA ) > <!ELEMENT gmtUnknownFormat ( #PCDATA ) > <!ELEMENT regionFormat ( #PCDATA ) > <!ATTLIST regionFormat type ( standard | daylight ) #IMPLIED > <!ELEMENT fallbackFormat ( #PCDATA ) > <!ELEMENT zone (alias | ( long*, short*, exemplarCity*, special*)) > <!ATTLIST zone type CDATA #REQUIRED > <!ELEMENT metazone (alias | ( long*, short*, special*)) > <!ATTLIST metazone type CDATA #REQUIRED > <!ELEMENT long (alias | (generic*, standard*, daylight*, special*)) > <!ELEMENT short (alias | (generic*, standard*, daylight*, special*)) > <!ELEMENT generic ( #PCDATA ) > <!ELEMENT standard ( #PCDATA ) > <!ELEMENT daylight ( #PCDATA ) > <!ELEMENT exemplarCity ( #PCDATA ) > The time zone IDs (TZID) are language-independent, and follow the TZ time zone database [ Olson ] and naming conventions.
+metazones	REQUIRED	<!ELEMENT metaZones (metazoneInfo?, mapTimezones?) > <!ELEMENT metazoneInfo (timezone*) > <!ELEMENT timezone (usesMetazone*) > <!ATTLIST timezone type CDATA #REQUIRED > <!ELEMENT usesMetazone EMPTY > <!ATTLIST usesMetazone mzone NMTOKEN #REQUIRED > <!ATTLIST usesMetazone from CDATA #IMPLIED > <!ATTLIST usesMetazone to CDATA #IMPLIED > <!ATTLIST usesMetazone stdOffset CDATA #IMPLIED > <!ATTLIST usesMetazone dstOffset CDATA #IMPLIED > <!ELEMENT mapTimezones ( mapZone* ) > <!ATTLIST mapTimezones type NMTOKEN #IMPLIED > <!ATTLIST mapTimezones typeVersion CDATA #IMPLIED > <!ATTLIST mapTimezones otherVersion CDATA #IMPLIED > <!ATTLIST mapTimezones references CDATA #IMPLIED > <!ELEMENT mapZone EMPTY > <!ATTLIST mapZone type CDATA #REQUIRED > <!ATTLIST mapZone other CDATA #REQUIRED > <!ATTLIST mapZone territory CDATA #IMPLIED > <!ATTLIST mapZone references CDATA #IMPLIED > The following subelement of <metaZones> provides a mapping from a single Unicode time zone id to metazones.
+primary-zones	REQUIRED	<!ELEMENT primaryZones ( primaryZone* ) > <!ELEMENT primaryZone ( #PCDATA ) > <!ATTLIST primaryZone iso3166 NMTOKEN #REQUIRED > This element is for data that is used to format a time zone’s generic location name.
+FILE references/tr35-general.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-2-general		Unicode Common Locale Data & Rules (CLDR) Part 2: General
+summary	unicode-common-locale-data-rules-cldr-part-2-general	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-2-general	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-2-general	  Parts
+contents-of-part-2-general	unicode-common-locale-data-rules-cldr-part-2-general	 Contents of Part 2, General 
+display-name-elements	unicode-common-locale-data-rules-cldr-part-2-general	 Display Name Elements 
+locale-display-name-algorithm	display-name-elements	   Locale Display Name Algorithm 
+locale-display-name-fields	display-name-elements	   Locale Display Name Fields 
+type-values	display-name-elements	  Type Values
+layout-elements	unicode-common-locale-data-rules-cldr-part-2-general	 Layout Elements 
+character-elements	unicode-common-locale-data-rules-cldr-part-2-general	 Character Elements 
+exemplars	character-elements	 Exemplars 
+exemplar-syntax	exemplars	   Exemplar Syntax 
+restrictions	exemplars	 Restrictions 
+mapping	character-elements	    Mapping  
+index-labels	character-elements	    Index Labels  
+ellipsis	character-elements	 Ellipsis 
+nested-bracket-replacement	character-elements	   Nested Bracket Replacement 
+more-information	character-elements	   More Information 
+parse-lenient	character-elements	   Parse Lenient 
+boundary-spacing	character-elements	   Boundary Spacing 
+delimiter-elements	unicode-common-locale-data-rules-cldr-part-2-general	 Delimiter Elements 
+tailoring-linebreak-using-delimiters	delimiter-elements	   Tailoring Linebreak Using Delimiters 
+measurement-system-data	unicode-common-locale-data-rules-cldr-part-2-general	 Measurement System Data 
+measurement-elements-deprecated	measurement-system-data	 Measurement Elements (deprecated) 
+unit-elements	unicode-common-locale-data-rules-cldr-part-2-general	 Unit Elements 
+unit-preference-and-conversion-data	unit-elements	   Unit Preference and Conversion Data 
+unit-identifiers	unit-elements	 Unit Identifiers 
+nomenclature	unit-identifiers	  Nomenclature
+unit-syntax	unit-identifiers	  Unit Syntax
+unit-identifier-uniqueness	unit-elements	 Unit Identifier Uniqueness 
+example-units	unit-elements	 Example Units 
+compound-units	unit-elements	  Compound Units
+precomposed-compound-units	compound-units	  Precomposed Compound Units
+unit-sequences-mixed-units	unit-elements	 Unit Sequences (Mixed Units) 
+durationunit	unit-elements	 durationUnit 
+coordinateunit	unit-elements	 coordinateUnit 
+territory-based-unit-preferences	unit-elements	   Territory-Based Unit Preferences 
+private-use-units	unit-elements	   Private-Use Units 
+posix-elements	unicode-common-locale-data-rules-cldr-part-2-general	 POSIX Elements 
+reference-element	unicode-common-locale-data-rules-cldr-part-2-general	   Reference Element 
+segmentations	unicode-common-locale-data-rules-cldr-part-2-general	 Segmentations 
+9	segmentations	 Segmentation Inheritance 
+3	segmentations	   Segmentation Suppressions 
+transforms	unicode-common-locale-data-rules-cldr-part-2-general	 Transforms 
+inheritance	transforms	 Inheritance 
+pivots	inheritance	 Pivots 
+variants	transforms	 Variants 
+transform-rules-syntax	transforms	 Transform Rules Syntax 
+dual-rules	transform-rules-syntax	 Dual Rules 
+context	transform-rules-syntax	 Context 
+revisiting	transform-rules-syntax	 Revisiting 
+example	transform-rules-syntax	 Example 
+rule-syntax	transform-rules-syntax	 Rule Syntax 
+transform-rules	transform-rules-syntax	 Transform Rules 
+variable-definition-rules	transform-rules-syntax	 Variable Definition Rules 
+filter-rules	transform-rules-syntax	 Filter Rules 
+conversion-rules	transform-rules-syntax	 Conversion Rules 
+intermixing-transform-rules-and-conversion-rules	transform-rules-syntax	 Intermixing Transform Rules and Conversion Rules 
+inverse-summary	transform-rules-syntax	 Inverse Summary 
+transform-syntax-characters	transforms	  Transform Syntax Characters
+list-patterns	unicode-common-locale-data-rules-cldr-part-2-general	   List Patterns 
+gender-of-lists	list-patterns	   Gender of Lists 
+contexttransform-elements	unicode-common-locale-data-rules-cldr-part-2-general	   ContextTransform Elements 
+choice-patterns	unicode-common-locale-data-rules-cldr-part-2-general	 Choice Patterns 
+annotations-and-labels	unicode-common-locale-data-rules-cldr-part-2-general	   Annotations and Labels 
+usage-model	annotations-and-labels	  Usage Model
+cp-attribute	annotations-and-labels	  cp attribute
+synthesizing-sequence-names	annotations-and-labels	   Synthesizing Sequence Names 
+annotations-character-labels	annotations-and-labels	   Annotations Character Labels 
+typographic-names	annotations-and-labels	 Typographic Names 
+grammatical-features	unicode-common-locale-data-rules-cldr-part-2-general	 Grammatical Features 
+features	unicode-common-locale-data-rules-cldr-part-2-general	  Features
+gender	features	 Gender 
+example	gender	Example
+table-values	gender	Table: Values
+case	features	 Case 
+table-case	case	Table: Case
+example	table-case	Example
+definiteness	features	  Definiteness
+table-values	definiteness	Table: Values
+grammatical-derivations	unicode-common-locale-data-rules-cldr-part-2-general	 Grammatical Derivations 
+deriving-the-gender-of-compound-units	grammatical-derivations	   Deriving the Gender of Compound Units 
+deriving-the-plural-category-of-unit-components	grammatical-derivations	   Deriving the Plural Category of Unit Components 
+deriving-the-case-of-unit-components	grammatical-derivations	   Deriving the Case of Unit Components 
+PRODUCTIONS
+PROVISIONS
+nested-bracket-replacement	REQUIRED	<!ELEMENT nestedBracketReplacement ( #PCDATA ) > <!ATTLIST nestedBracketReplacement bracket CDATA #REQUIRED > Example: <nestedBracketReplacement bracket="(">[</nestedBracketReplacement> <nestedBracketReplacement bracket=")">]</nestedBracketReplacement> <nestedBracketReplacement bracket="（">［</nestedBracketReplacement> <nestedBracketReplacement bracket="）">］</nestedBracketReplacement> The nestedBracketReplacement element indicates a character to be used when two sets of brackets (parentheses) are nested.
+parse-lenient	REQUIRED	<!ELEMENT parseLenients ( alias | ( parseLenient*, special* ) ) > <!ATTLIST parseLenients scope (general | number | date) #REQUIRED > <!ATTLIST parseLenients level (lenient | stricter) #REQUIRED > <!ELEMENT parseLenient ( #PCDATA ) > <!ATTLIST parseLenient sample CDATA #REQUIRED > <!ATTLIST parseLenient alt NMTOKENS #IMPLIED > <!ATTLIST parseLenient draft (approved | contributed | provisional | unconfirmed) #IMPLIED > Example: <parseLenients scope="date" level="lenient"> <parseLenient sample="-">[\-./]</parseLenient> <parseLenient sample=":">[\:∶]</parseLenient> </parseLenients> The parseLenient elements are used to indicate that characters within a particular UnicodeSet are normally to be treated as equivalent when doing a lenient parse.
+boundary-spacing	REQUIRED	<!ELEMENT placeholderBoundarySpacing ( #PCDATA ) > <!ATTLIST placeholderBoundarySpacing type (digit-digit) #REQUIRED > <!ATTLIST placeholderBoundarySpacing scopes (datetime) #REQUIRED > <!ATTLIST placeholderBoundarySpacing xml:space (default | preserve) "preserve" > Example: <placeholderBoundarySpacing type="digit-digit" scopes="datetime" xml:space="preserve"> </placeholderBoundarySpacing> The placeholderBoundarySpacing element indicates a character to be inserted in some circumstances when placeholder substitution takes place.
+measurement-system-data	REQUIRED	<!ELEMENT measurementData ( measurementSystem*, paperSize* ) > <!ELEMENT measurementSystem EMPTY > <!ATTLIST measurementSystem type ( metric | US | UK ) #REQUIRED > <!ATTLIST measurementSystem category ( temperature ) #IMPLIED > <!ATTLIST measurementSystem territories NMTOKENS #REQUIRED > <!ELEMENT paperSize EMPTY > <!ATTLIST paperSize type ( A4 | US-Letter ) #REQUIRED > <!ATTLIST paperSize territories NMTOKENS #REQUIRED > The measurement system is the normal measurement system in common everyday use (except for date/time).
+unit-elements	REQUIRED	<!ELEMENT units (alias | (unit*, unitLength*, durationUnit*, special*) ) > <!ELEMENT unitIdComponents ( unitIdComponent* ) > <!ELEMENT unitLength (alias | (compoundUnit*, unit*, coordinateUnit*, special*) ) > <!ATTLIST unitLength type (long | short | narrow) #REQUIRED > <!ELEMENT compoundUnit (alias | (compoundUnitPattern*, special*) ) > <!ATTLIST compoundUnit type NMTOKEN #REQUIRED > <!ELEMENT unit ( alias | ( gender*, displayName*, unitPattern*, perUnitPattern*, special* ) ) > <!ATTLIST unit type NMTOKEN #REQUIRED > <!ELEMENT gender ( #PCDATA )> <!ELEMENT durationUnit (alias | (durationUnitPattern*, special*) ) > <!ATTLIST durationUnit type NMTOKEN #REQUIRED > <!ELEMENT unitPattern ( #PCDATA ) > <!ATTLIST unitPattern count (0 | 1 | zero | one | two | few | many | other) #REQUIRED > <!ELEMENT compoundUnitPattern ( #PCDATA ) > <!ATTLIST compoundUnitPattern case NMTOKENS #IMPLIED > <!ELEMENT compoundUnitPattern1 ( #PCDATA ) > <!ATTLIST compoundUnitPattern1 count (0 | 1 | zero | one | two | few | many | other) #IMPLIED > <!ATTLIST compoundUnitPattern1 gender NMTOKENS #IMPLIED > <!ATTL IST compoundUnitPattern1 case NMTOKENS #IMPLIED > <!ELEMENT coordinateUnit ( alias | ( displayName*, coordinateUnitPattern*, special* ) ) > <!ELEMENT coordinateUnitPattern ( #PCDATA ) > <!ATTLIST coordinateUnitPattern type (north | east | south | west) #REQUIRED > <!ELEMENT durationUnitPattern ( #PCDATA ) > These elements specify the localized way of formatting quantities of units such as years, months, days, hours, minutes and seconds— for example, in English, "1 day" or "3 days".
+reference-element	REQUIRED	(Use only in supplemental data; deprecated for ldml.dtd and locale data) <!ELEMENT references ( reference* ) > <!ELEMENT reference ( #PCDATA ) > <!ATTLIST reference type NMTOKEN #REQUIRED> <!ATTLIST reference standard ( true | false ) #IMPLIED > <!ATTLIST reference uri CDATA #IMPLIED > The references section supplies a central location for specifying references and standards.
+segmentations	REQUIRED	, exceptions?, suppressions?) | special*) > <!ATTLIST segmentation type NMTOKEN #REQUIRED > <!ELEMENT variables ( alias | variable*) > <!ELEMENT variable ( #PCDATA ) > <!ATTLIST variable id CDATA #REQUIRED > <!ELEMENT segmentRules ( alias | rule*) > <!ELEMENT rule ( #PCDATA ) > <!ATTLIST rule id NMTOKEN #REQUIRED > <!ELEMENT suppressions ( suppression* ) > <!ATTLIST suppressions type NMTOKEN "standard" > <!ATTLIST suppressions draft ( approved | contributed | provisional | unconfirmed ) #IMPLIED > <!ELEMENT suppression ( #PCDATA ) > The segmentations element provides for segmentation of text into words, lines, or other segments.
+list-patterns	REQUIRED	<!ELEMENT listPatterns (alias | (listPattern*, special*)) > <!ELEMENT listPattern (alias | (listPatternPart*, special*)) > <!ATTLIST listPattern type (NMTOKEN) #IMPLIED > <!ELEMENT listPatternPart ( #PCDATA ) > <!ATTLIST listPatternPart type (start | middle | end | 2 | 3) #REQUIRED > List patterns can be used to format variable-length lists of things in a locale-sensitive manner, such as "Monday, Tuesday, Friday, and Saturday" (in English) versus "lundi, mardi, vendredi et samedi" (in French).
+gender-of-lists	REQUIRED	<!-- Gender List support --> <!ELEMENT gender ( personList+ ) > <!ELEMENT personList EMPTY > <!ATTLIST personList type ( neutral | mixedNeutral | maleTaints ) #REQUIRED > <!ATTLIST personList locales NMTOKENS #REQUIRED > This can be used to determine the gender of a list of 2 or more persons, such as "Tom and Mary", for use with gender-selection messages.
+contexttransform-elements	REQUIRED	<!ELEMENT contextTransforms ( alias | (contextTransformUsage*, special*)) > <!ELEMENT contextTransformUsage ( alias | (contextTransform*, special*)) > <!ATTLIST contextTransformUsage type CDATA #REQUIRED > <!ELEMENT contextTransform ( #PCDATA ) > <!ATTLIST contextTransform type ( uiListOrMenu | stand-alone ) #REQUIRED > CLDR locale elements provide data for display names or symbols in many categories.
+annotations-and-labels	REQUIRED	(Note that during the period between the publication of CLDR v31 and that of Emoji 5.0, the “Latest Proposed Update” link should be used to get to the draft specification for Emoji 5.0.) <!ELEMENT annotations ( annotation* ) > <!ELEMENT annotation ( #PCDATA ) > <!ATTLIST annotation cp CDATA #REQUIRED > <!ATTLIST annotation type (tts) #IMPLIED > There are two kinds of annotations: short names , and search keywords .
+annotations-character-labels	REQUIRED	<!ELEMENT characterLabels ( alias | ( characterLabelPattern*, characterLabel*, special* ) ) > <!ELEMENT characterLabelPattern ( #PCDATA ) > <!ATTLIST characterLabelPattern type NMTOKEN #REQUIRED > <!ATTLIST characterLabelPattern count (0 | 1 | zero | one | two | few | many | other) #IMPLIED > <!-- count only used for certain patterns" --> <!ELEMENT characterLabel ( #PCDATA ) > <!ATTLIST characterLabel type NMTOKEN #REQUIRED > The character labels can be used for categories or groups of characters in a character picker or keyboard palette.
+typographic-names	REQUIRED	<!ELEMENT typographicNames ( alias | ( axisName*, styleName*, featureName*, special* ) ) > <!ELEMENT axisName ( #PCDATA ) > <!ATTLIST axisName type (ital | opsz | slnt | wdth | wght) #REQUIRED > <!ATTLIST axisName alt NMTOKENS #IMPLIED > <!ELEMENT styleName ( #PCDATA ) > <!ATTLIST styleName type (ital | opsz | slnt | wdth | wght) #REQUIRED > <!ATTLIST styleName subtype NMTOKEN #REQUIRED > <!ATTLIST styleName alt NMTOKENS #IMPLIED > <!ELEMENT featureName ( #PCDATA ) > <!ATTLIST featureName type (afrc | cpsp | dlig | frac | lnum | onum | ordn | pnum | smcp | tnum | zero) #REQUIRED > <!ATTLIST featureName alt NMTOKENS #IMPLIED > The typographic names provide for names of font features for use in a UI.
+features	REQUIRED	<!ELEMENT grammaticalData ( grammaticalFeatures*, grammaticalDerivations*) > <!ELEMENT grammaticalFeatures ( grammaticalCase*, grammaticalGender*, grammaticalDefiniteness* ) > <!ATTLIST grammaticalFeatures targets NMTOKENS #REQUIRED > <!ATTLIST grammaticalFeatures locales NMTOKENS #REQUIRED > <!ELEMENT grammaticalCase EMPTY> <!ATTLIST grammaticalCase scope NMTOKENS #IMPLIED > <!ATTLIST grammaticalCase values NMTOKENS #REQUIRED > <!ELEMENT grammaticalGender EMPTY> <!ATTLIST grammaticalGender scope NMTOKENS #IMPLIED > <!ATTLIST grammaticalGender values NMTOKENS #REQUIRED > <!ELEMENT grammaticalDefiniteness EMPTY> <!ATTLIST grammaticalDefiniteness scope NMTOKENS #IMPLIED > <!ATTLIST grammaticalDefiniteness values NMTOKENS #REQUIRED > The @targets attribute contains the specific grammatical entities to which the features apply, such as nominal when they apply to nouns only.
+grammatical-derivations	REQUIRED	<!ELEMENT grammaticalData ( grammaticalFeatures*, grammaticalDerivations*) > <!ELEMENT grammaticalDerivations (deriveCompound*, deriveComponent*) > <!ATTLIST grammaticalDerivations locales NMTOKENS #REQUIRED > <!ELEMENT deriveCompound EMPTY > <!ATTLIST deriveCompound feature NMTOKENS #REQUIRED > <!ATTLIST deriveCompound structure NMTOKENS #REQUIRED > <!ATTLIST deriveCompound value NMTOKEN #REQUIRED > <!ATTLIST deriveComponent feature NMTOKENS #REQUIRED > <!ATTLIST deriveComponent structure NMTOKENS #REQUIRED > <!ATTLIST deriveComponent value0 NMTOKEN #REQUIRED > <!ATTLIST deriveComponent value1 NMTOKEN #REQUIRED > The grammatical derivation data contains information about the case, gender, and plural categories of compound units.
+FILE references/tr35-info.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-6-supplemental		Unicode Common Locale Data & Rules (CLDR) Part 6: Supplemental
+summary	unicode-common-locale-data-rules-cldr-part-6-supplemental	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-6-supplemental	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Parts
+contents-of-part-6-supplemental	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Contents of Part 6, Supplemental 
+introduction-supplemental-data	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Introduction  Supplemental Data 
+territory-data	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Territory Data 
+supplemental-territory-containment	territory-data	 Supplemental Territory Containment 
+subdivision-containment	territory-data	 Subdivision Containment 
+supplemental-territory-information	territory-data	 Supplemental Territory Information 
+territory-based-preferences	territory-data	   Territory-Based Preferences 
+preferred-units-for-specific-usages	territory-based-preferences	   Preferred Units for Specific Usages 
+rgscope-scope-of-the-rg-locale-key	territory-data	  <rgScope> : Scope of the “rg” Locale Key 
+supplemental-language-data	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Supplemental Language Data 
+supplemental-language-grouping	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Supplemental Language Grouping 
+supplemental-code-mapping	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Supplemental Code Mapping 
+telephone-code-data-deprecated	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Telephone Code Data   (Deprecated)
+postal-code-validation-deprecated	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Postal Code Validation (Deprecated)  
+supplemental-character-fallback-data	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Supplemental Character Fallback Data 
+coverage-levels	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Coverage Levels 
+definitions	coverage-levels	   Definitions 
+data-requirements	coverage-levels	   Data Requirements 
+default-values	coverage-levels	   Default Values 
+supplemental-metadata	unicode-common-locale-data-rules-cldr-part-6-supplemental	   Supplemental Metadata 
+supplemental-alias-information	supplemental-metadata	 Supplemental Alias Information 
+supplemental-deprecated-information-deprecated	supplemental-metadata	  Supplemental Deprecated Information (Deprecated)  
+default-content	supplemental-metadata	 Default Content 
+locale-metadata-elements	unicode-common-locale-data-rules-cldr-part-6-supplemental	   Locale Metadata Elements 
+version-information	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Version Information 
+parent-locales	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Parent Locales 
+unit-conversion	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Unit Conversion 
+unit-parsing-data	unit-conversion	  Unit Parsing Data
+unit-prefixes	unit-conversion	  Unit Prefixes
+constants	unit-conversion	  Constants
+conversion-data	unit-conversion	  Conversion Data
+derived-unit-system	conversion-data	  Derived Unit System
+conversion-mechanisms	conversion-data	  Conversion Mechanisms
+exceptional-cases	conversion-data	  Exceptional Cases
+identities	exceptional-cases	  Identities
+aliases	exceptional-cases	  Aliases
+duplicate-units	exceptional-cases	“Duplicate” Units
+discarding-offsets	exceptional-cases	  Discarding Offsets
+unresolved-units	conversion-data	  Unresolved Units
+quantities-and-base-units	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Quantities and Base Units
+unittype-vs-quantity	quantities-and-base-units	  UnitType vs Quantity
+unit-identifier-normalization	quantities-and-base-units	 Unit Identifier Normalization 
+mixed-units	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Mixed Units
+testing	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Testing
+unit-preferences	unicode-common-locale-data-rules-cldr-part-6-supplemental	 Unit Preferences 
+unit-preferences-overrides	unit-preferences	 Unit Preferences Overrides 
+compute-override-units	unit-preferences-overrides	  Compute override units
+compute--regions	unit-preferences-overrides	  Compute  regions
+compute-the-category	unit-preferences-overrides	  Compute the category
+unit-preferences-data	unit-preferences	 Unit Preferences Data 
+examples	unit-preferences-data	Examples:
+compute-the-preferred-output-unit	unit-preferences-data	  Compute the preferred output unit
+search-the-ranked-units	unit-preferences-data	  Search the ranked units
+constraints	unit-preferences	  Constraints
+examples	constraints	  Examples
+unit-apis	unicode-common-locale-data-rules-cldr-part-6-supplemental	  Unit APIs
+PRODUCTIONS
+PROVISIONS
+supplemental-territory-containment	REQUIRED	<!ELEMENT territoryContainment ( group* ) > <!ELEMENT group EMPTY > <!ATTLIST group type NMTOKEN #REQUIRED > <!ATTLIST group contains NMTOKENS #IMPLIED > <!ATTLIST group grouping ( true | false ) #IMPLIED > <!ATTLIST group status ( deprecated, grouping ) #IMPLIED > The following data provides information that shows groupings of countries (regions).
+subdivision-containment	REQUIRED	<!ELEMENT subdivisionContainment ( subgroup* ) > <!ELEMENT subgroup EMPTY > <!ATTLIST subgroup type NMTOKEN #REQUIRED > <!ATTLIST subgroup contains NMTOKENS #IMPLIED > The subdivision containment data is similar to the territory containment.
+supplemental-territory-information	REQUIRED	<!ELEMENT territory ( languagePopulation* ) > <!ATTLIST territory type NMTOKEN #REQUIRED > <!ATTLIST territory gdp NMTOKEN #REQUIRED > <!ATTLIST territory literacyPercent NMTOKEN #REQUIRED > <!ATTLIST territory population NMTOKEN #REQUIRED > <!ELEMENT languagePopulation EMPTY > <!ATTLIST languagePopulation type NMTOKEN #REQUIRED > <!ATTLIST languagePopulation literacyPercent NMTOKEN #IMPLIED > <!ATTLIST languagePopulation writingPercent NMTOKEN #IMPLIED > <!ATTLIST languagePopulation populationPercent NMTOKEN #REQUIRED > <!ATTLIST languagePopulation officialStatus (de_facto_official | official | official_regional | official_minority) #IMPLIED > This data provides testing information for language and territory populations.
+rgscope-scope-of-the-rg-locale-key	REQUIRED	The DTD structure is as follows: <!ELEMENT rgScope ( rgPath* ) > <!ELEMENT rgPath EMPTY > <!ATTLIST rgPath path CDATA #REQUIRED > The <rgScope> element contains a list of <rgPath> elements, each of which specifies a datapath for which any “rg” key determines the region for lookup.
+supplemental-language-data	REQUIRED	<!ELEMENT languageData ( language* ) > <!ELEMENT language EMPTY > <!ATTLIST language type NMTOKEN #REQUIRED > <!ATTLIST language scripts NMTOKENS #IMPLIED > <!ATTLIST language variants NMTOKENS #IMPLIED > <!ATTLIST language alt NMTOKENS #IMPLIED > The language data is used for consistency checking and testing.
+supplemental-language-grouping	REQUIRED	<!ELEMENT languageGroups ( languageGroup* ) > <!ELEMENT languageGroup ( #PCDATA ) > <!ATTLIST languageGroup parent NMTOKEN #REQUIRED > The language groups supply language containment.
+supplemental-code-mapping	REQUIRED	<!ELEMENT codeMappings (languageCodes*, territoryCodes*, currencyCodes*) > <!ELEMENT languageCodes EMPTY > <!ATTLIST languageCodes type NMTOKEN #REQUIRED> <!ATTLIST languageCodes alpha3 NMTOKEN #REQUIRED> <!ELEMENT territoryCodes EMPTY > <!ATTLIST territoryCodes type NMTOKEN #REQUIRED> <!ATTLIST territoryCodes numeric NMTOKEN #REQUIRED> <!ATTLIST territoryCodes alpha3 NMTOKEN #REQUIRED> <!ATTLIST territoryCodes fips10 NMTOKEN #IMPLIED> <!ATTLIST territoryCodes internet NMTOKENS #IMPLIED> [deprecated] <!ELEMENT currencyCodes EMPTY > <!ATTLIST currencyCodes type NMTOKEN #REQUIRED> <!ATTLIST currencyCodes numeric NMTOKEN #REQUIRED> The code mapping information provides mappings between the subtags used in the CLDR locale IDs (from BCP 47) and other coding systems or related information.
+telephone-code-data-deprecated	REQUIRED	<!ELEMENT telephoneCodeData ( codesByTerritory* ) > <!ELEMENT codesByTerritory ( telephoneCountryCode+ ) > <!ATTLIST codesByTerritory territory NMTOKEN #REQUIRED > <!ELEMENT telephoneCountryCode EMPTY > <!ATTLIST telephoneCountryCode code NMTOKEN #REQUIRED > <!ATTLIST telephoneCountryCode from NMTOKEN #IMPLIED > <!ATTLIST telephoneCountryCode to NMTOKEN #IMPLIED > This data specifies the mapping between ITU telephone country codes [ ITUE164 ] and CLDR-style territory codes (ISO 3166 2-letter codes or non-corresponding UN M.49 [ UNM49 ] 3-digit codes).
+postal-code-validation-deprecated	REQUIRED	Please see other services that are kept up to date, such as https://github.com/google/libaddressinput <!ELEMENT postalCodeData (postCodeRegex*) > <!ELEMENT postCodeRegex (#PCDATA) > <!ATTLIST postCodeRegex territoryId NMTOKEN #REQUIRED > The Postal Code regex information can be used to validate postal codes used in different countries.
+supplemental-character-fallback-data	REQUIRED	<!ELEMENT characters ( character-fallback*) > <!ELEMENT character-fallback ( character* ) > <!ELEMENT character (substitute*) > <!ATTLIST character value CDATA #REQUIRED > <!ELEMENT substitute (#PCDATA) > The characters element provides a way for non-Unicode systems, or systems that only support a subset of Unicode characters, to transform CLDR data.
+coverage-levels	REQUIRED	<!ELEMENT coverageLevels ( approvalRequirements, coverageVariable*, coverageLevel* ) > <!ELEMENT coverageLevel EMPTY > <!ATTLIST coverageLevel inLanguage CDATA #IMPLIED > <!ATTLIST coverageLevel inScript CDATA #IMPLIED > <!ATTLIST coverageLevel inTerritory CDATA #IMPLIED > <!ATTLIST coverageLevel value CDATA #REQUIRED > <!ATTLIST coverageLevel match CDATA #REQUIRED > For example, here is an example coverageLevel line.
+coverage-levels	REQUIRED	<!ELEMENT coverageVariable EMPTY > <!ATTLIST coverageVariable key CDATA #REQUIRED > <!ATTLIST coverageVariable value CDATA #REQUIRED > The coverageVariable element allows us to create variables for certain regular expressions that are used frequently in the coverageLevel definitions above.
+coverage-levels	REQUIRED	<!ELEMENT approvalRequirements ( approvalRequirement* ) > <!ELEMENT approvalRequirement EMPTY > <!ATTLIST approvalRequirement votes CDATA #REQUIRED > <!ATTLIST approvalRequirement locales CDATA #REQUIRED > <!ATTLIST approvalRequirement paths CDATA #REQUIRED > The approvalRequirements allows to specify the number of survey tool votes required for approval, either based on locale, or path, or both.
+locale-metadata-elements	REQUIRED	<!ELEMENT metadata ( alias | ( casingData?, special* ) ) > <!ELEMENT casingData ( alias | ( casingItem*, special* ) ) > <!ELEMENT casingItem ( #PCDATA ) > <!ATTLIST casingItem type CDATA #REQUIRED > <!ATTLIST casingItem override (true | false) #IMPLIED > <!ATTLIST casingItem forceError (true | false) #IMPLIED > The <metadata> element contains metadata about the locale for use by the Survey Tool or other tools in checking locale data; this data is not intended for export as part of the locale itself.
+unit-prefixes	REQUIRED	<!ELEMENT unitPrefixes ( unitPrefix* ) > <!ELEMENT unitPrefix EMPTY > <!ATTLIST unitPrefix type NMTOKEN #REQUIRED > <!ATTLIST unitPrefix symbol NMTOKEN #REQUIRED > <!ATTLIST unitPrefix power10 NMTOKEN #IMPLIED > <!ATTLIST unitPrefix power2 NMTOKEN #IMPLIED > This data lists the SI prefixes that can be applied to units (typically limited to prefixable units), such as the following: <unitPrefixes> <unitPrefix type='quecto' symbol='q' power10='-30'/> ...
+constants	REQUIRED	<!ELEMENT unitConstants ( unitConstant* ) > <!ELEMENT unitConstant EMPTY > <!ATTLIST unitConstant constant NMTOKEN #REQUIRED > <!ATTLIST unitConstant value CDATA #REQUIRED > <!ATTLIST unitConstant status NMTOKEN #IMPLIED > <!ATTLIST unitConstant description CDATA #IMPLIED > Many of the elements allow for a common @description attribute, to disambiguate the main attribute value or to explain the choice of other values.
+conversion-data	REQUIRED	<!ELEMENT convertUnits ( convertUnit* ) > <!ELEMENT convertUnit EMPTY > <!ATTLIST convertUnit source NMTOKEN #REQUIRED > <!ATTLIST convertUnit baseUnit NMTOKEN #REQUIRED > <!ATTLIST convertUnit factor CDATA #IMPLIED > <!ATTLIST convertUnit offset CDATA #IMPLIED > <!ATTLIST convertUnit special NMTOKEN #IMPLIED > <!ATTLIST convertUnit systems NMTOKENS #IMPLIED > <!ATTLIST convertUnit description CDATA #IMPLIED > The conversion data provides the data for converting all of the cldr unit identifiers to base units, and back.
+quantities-and-base-units	REQUIRED	<!ELEMENT unitQuantities ( unitQuantity* ) > <!ELEMENT unitQuantity EMPTY > <!ATTLIST unitQuantity baseUnit NMTOKEN #REQUIRED > <!ATTLIST unitQuantity quantity NMTOKENS #REQUIRED > <!ATTLIST unitQuantity status NMTOKEN #IMPLIED > <!ATTLIST unitQuantity description CDATA #IMPLIED > Conversion is supported between comparable units.
+unit-preferences-data	REQUIRED	The DTD structure is as follows: <!ELEMENT unitPreferenceData ( unitPreferences* ) > <!ELEMENT unitPreferences ( unitPreference* ) > <!ATTLIST unitPreferences category NMTOKEN #REQUIRED > <!ATTLIST unitPreferences usage NMTOKENS #REQUIRED > <!ELEMENT unitPreference ( #PCDATA ) > <!ATTLIST unitPreference regions NMTOKENS #REQUIRED > <!ATTLIST unitPreference geq NMTOKEN #IMPLIED > <!ATTLIST unitPreference skeleton CDATA #IMPLIED > Term Description category A unit quantity, such as “area” or “length”.
+FILE references/tr35-keyboards.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-7-keyboards		Unicode Common Locale Data & Rules (CLDR) Part 7: Keyboards
+summary	unicode-common-locale-data-rules-cldr-part-7-keyboards	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-7-keyboards	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Parts
+contents-of-part-7-keyboards	unicode-common-locale-data-rules-cldr-part-7-keyboards	 Contents of Part 7, Keyboards 
+keyboards	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Keyboards
+goals-and-non-goals	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Goals and Non-goals
+compatibility-notice	goals-and-non-goals	  Compatibility Notice
+accessibility	goals-and-non-goals	  Accessibility
+definitions	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Definitions
+notation	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Notation
+…keyId	notation	  Escaping
+unicodeset-escaping	notation	  UnicodeSet Escaping
+uts18-escaping	notation	UTS18 Escaping
+file-and-directory-structure	unicode-common-locale-data-rules-cldr-part-7-keyboards	  File and Directory Structure
+extensibility	file-and-directory-structure	  Extensibility
+normalization	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Normalization
+where-normalization-occurs	normalization	  Where Normalization Occurs
+normalization-and-transform-matching	normalization	  Normalization and Transform Matching
+normalization-and-markers	normalization	  Normalization and Markers
+rationale-for-gluing-markers	normalization-and-markers	Rationale for 'gluing' markers
+data-model-marker	normalization-and-markers	Data Model:  Marker 
+data-model-string	normalization-and-markers	Data Model: string
+sha	normalization-and-markers	Data Model:  MarkerEntry 
+marker-algorithm-overview	normalization-and-markers	  Marker Algorithm Overview
+phase-1-parsingremoving-markers	normalization-and-markers	Phase 1: Parsing/Removing Markers
+phase-2-plain-text-processing	normalization-and-markers	Phase 2: Plain Text Processing
+phase-3-adding-markers	normalization-and-markers	Phase 3: Adding Markers
+example-normalization-with-markers	normalization-and-markers	  Example Normalization with Markers
+normalization-and-character-classes	normalization	  Normalization and Character Classes
+Example	normalization	  Normalization and Reorder elements
+normalization-safe-segments	normalization	  Normalization-safe Segments
+normalization-and-output	normalization	  Normalization and Output
+disabling-normalization	normalization	  Disabling Normalization
+element-hierarchy	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Element Hierarchy
+element-keyboard3	element-hierarchy	Element: keyboard3
+element-import	element-hierarchy	Element: import
+element-locales	element-hierarchy	Element: locales
+…	element-hierarchy	Element: locale
+ig	element-hierarchy	Element: version
+element-info	element-hierarchy	Element: info
+element-settings	element-hierarchy	Element: settings
+element-displays	element-hierarchy	Element: displays
+element-display	element-hierarchy	Element: display
+non-spacing-marks-on-keytops	element-display	  Non-spacing marks on keytops
+numeric	element-hierarchy	Element: displayOptions
+element-keys	element-hierarchy	Element: keys
+element-key	element-hierarchy	Element: key
+wide-gap	element-key	  Implied Keys
+c	element-hierarchy	Element: flicks
+element-flick	c	Element: flick
+a	c	Element: flickSegment
+a	element-hierarchy	Element: forms
+us	element-hierarchy	Element: form
+us	us	  Implied Form Values
+element-scancodes	element-hierarchy	Element: scanCodes
+element-layers	element-hierarchy	Element: layers
+element-layer	element-hierarchy	Element: layer
+upper-altgr	element-layer	  Layer Modifier Sets
+layer-modifier-components	element-layer	  Layer Modifier Components
+modifier-left--and-right--keys	element-layer	  Modifier Left- and Right- keys
+layer-modifier-matching	element-layer	  Layer Modifier Matching
+element-row	element-hierarchy	Element: row
+element-variables	element-hierarchy	Element: variables
+consonants	element-hierarchy	Element: string
+grave_key	element-hierarchy	Element: set
+cluster_or_zwnj	element-hierarchy	Element: uset
+KhmrMn	element-hierarchy	Element: transforms
+markers	KhmrMn	  Markers
+e	element-hierarchy	Element: transformGroup
+example-transformgroup-with-transform-elements	e	Example:  transformGroup  with  transform  elements
+example-transformgroup-with-reorder-elements	e	Example:  transformGroup  with  reorder  elements
+element-transform	element-hierarchy	Element: transform
+regex-like-syntax	element-transform	  Regex-like Syntax
+additional-features	element-transform	  Additional Features
+upper	element-transform	  Disallowed Regex Features
+Mn	element-transform	  Replacement syntax
+lower	element-transform	  Transform Grammar
+transform-from-grammar	lower	  Transform From Grammar
+transform-to-grammar	lower	  Transform To Grammar
+abnf	lower	  ABNF
+element-reorder	element-hierarchy	Element: reorder
+using-import-with-reorder-elements	element-reorder	Using  <import>  with  <reorder>  elements
+example-post-reorder-transforms	element-reorder	  Example Post-reorder transforms
+reorder-and-markers	element-reorder	  Reorder and Markers
+backspace-transforms	element-hierarchy	  Backspace Transforms
+default-backspace-transform	backspace-transforms	  Default Backspace Transform
+invariants	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Invariants
+keyboard-ids	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Keyboard IDs
+principles-for-keyboard-ids	keyboard-ids	  Principles for Keyboard IDs
+sms	unicode-common-locale-data-rules-cldr-part-7-keyboards	  Platform Behaviors in Edge Cases
+PRODUCTIONS
+PROVISIONS
+transform-from-grammar	MUST	The from= attribute MUST match the from-match rule in this grammar.
+transform-to-grammar	MUST	The to= attribute MUST match the to-replacement rule in this grammar.
+FILE references/tr35-messageFormat.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-9-messageformat		Unicode Common Locale Data & Rules (CLDR) Part 9: MessageFormat
+summary	unicode-common-locale-data-rules-cldr-part-9-messageformat	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-9-messageformat	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Parts
+contents-of-part-9-messageformat	unicode-common-locale-data-rules-cldr-part-9-messageformat	 Contents of Part 9, MessageFormat 
+introduction	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Introduction
+dynamic-message	introduction	  Conformance
+terminology-and-conventions	introduction	  Terminology and Conventions
+stability-policy	introduction	  Stability Policy
+syntax	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Syntax
+design-goals	syntax	  Design Goals
+design-restrictions	syntax	  Design Restrictions
+messages-and-their-syntax	syntax	  Messages and their Syntax
+well-formed-vs-valid-messages	messages-and-their-syntax	Well-formed vs. Valid Messages
+valid	syntax	  The Message
+complex-message	valid	  Declarations
+local-declaration	valid	  Complex Body
+complex-body	syntax	  Pattern
+pattern	complex-body	  Quoted Pattern
+quoted-pattern	complex-body	  Text
+text	complex-body	  Placeholder
+placeholder	syntax	  Matcher
+matcher	placeholder	  Selector
+selector	placeholder	  Variant
+variant	selector	  Key
+catch-all-key	syntax	  Expressions
+function-expression	catch-all-key	  Operand
+operand	function-expression	  Function
+function	operand	  Options
+option-value	syntax	  Markup
+markup-close	syntax	  Attributes
+attribute	syntax	  Other Syntax Elements
+keywords	attribute	  Keywords
+keyword	attribute	  Literals
+string-value	attribute	  Names and Identifiers
+custom-identifier	syntax	  Escape Sequences
+escape-sequence	custom-identifier	  Whitespace
+required-whitespace	syntax	  Complete ABNF
+messageabnf	unicode-common-locale-data-rules-cldr-part-9-messageformat	message.abnf
+formatting	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Formatting
+expression-and-markup-resolution	formatting	  Formatting Context
+input-mapping	formatting	  Resolved Values
+resolved-value	formatting	  Expression and Markup Resolution
+expression-resolution	resolved-value	  Expression Resolution
+expression-resolution	expression-resolution	  Literal Resolution
+literal-resolution	expression-resolution	  Variable Resolution
+variable-resolution	expression-resolution	  Function Resolution
+function-context	variable-resolution	  Function Handler
+function-handler	resolved-value	  Markup Resolution
+markup-resolution	resolved-value	  Option Resolution
+option-resolution	resolved-value	  Fallback Resolution
+fallback-value	formatting	  Pattern Selection
+operations-on-resolved-values	fallback-value	  Operations on Resolved Values
+resolve-selectors	fallback-value	  Resolve Selectors
+compare-variants	fallback-value	  Compare Variants
+selectorsmatch	fallback-value	  SelectorsMatch
+selectorscompare	fallback-value	  SelectorsCompare
+normalizekey	fallback-value	  NormalizeKey
+formatting-of-the-selected-pattern	formatting	  Formatting of the Selected Pattern
+formatting-examples	formatting-of-the-selected-pattern	  Formatting Examples
+formatting-fallback-values	formatting-of-the-selected-pattern	  Formatting Fallback Values
+handling-bidirectional-text	formatting-of-the-selected-pattern	  Handling Bidirectional Text
+default-bidi-strategy	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Errors
+error-handling	default-bidi-strategy	  Error Handling
+syntax-errors	default-bidi-strategy	  Syntax Errors
+syntax-error	default-bidi-strategy	  Data Model Errors
+data-model-error	syntax-error	  Variant Key Mismatch
+variant-key-mismatch	syntax-error	  Missing Fallback Variant
+missing-fallback-variant	syntax-error	  Missing Selector Annotation
+missing-selector-annotation	syntax-error	  Duplicate Declaration
+duplicate-declaration	syntax-error	  Duplicate Option Name
+duplicate-option-name	syntax-error	  Duplicate Variant
+duplicate-variant	default-bidi-strategy	  Resolution Errors
+resolution-error	duplicate-variant	  Unresolved Variable
+unresolved-variable	duplicate-variant	  Unknown Function
+unknown-function	duplicate-variant	  Bad Selector
+bad-selector	default-bidi-strategy	  Message Function Errors
+message-function-error	bad-selector	  Bad Operand
+bad-operand	bad-selector	  Bad Option
+bad-option	bad-selector	  Bad Variant Key
+bad-variant-key	bad-selector	  Unsupported Operation
+unsupported-operation	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Default Functions
+accept	unsupported-operation	  String Value Selection and Formatting
+the-string-function	accept	The  :string  function
+string-operands	the-string-function	 :string  Operands
+string-options	the-string-function	 :string  Options
+string-resolved-value	the-string-function	 :string  Resolved Value
+selection-with-string	the-string-function	Selection with  :string 
+string-formatting	the-string-function	 :string  Formatting
+numeric-value-selection-and-formatting	unsupported-operation	  Numeric Value Selection and Formatting
+the-number-function	numeric-value-selection-and-formatting	The  :number  function
+number-operands	the-number-function	 :number  Operands
+number-options	the-number-function	 :number  Options
+number-resolved-value	the-number-function	 :number  Resolved Value
+selection-with-number	the-number-function	Selection with  :number 
+the-integer-function	numeric-value-selection-and-formatting	The  :integer  function
+integer-operands	the-integer-function	 :integer  Operands
+integer-options	the-integer-function	 :integer  Options
+integer-resolved-value	the-integer-function	 :integer  Resolved Value
+selection-with-integer	the-integer-function	Selection with  :integer 
+the-offset-function	numeric-value-selection-and-formatting	The  :offset  function
+offset-operands	the-offset-function	 :offset  Operands
+offset-options	the-offset-function	 :offset  Options
+offset-resolved-value	the-offset-function	 :offset  Resolved Value
+selection-with-offset	the-offset-function	Selection with  :offset 
+the-currency-function	numeric-value-selection-and-formatting	The  :currency  function
+currency-operands	the-currency-function	 :currency  Operands
+currency-options	the-currency-function	 :currency  Options
+currency-resolved-value	the-currency-function	 :currency  Resolved Value
+the-percent-function	numeric-value-selection-and-formatting	The  :percent  function
+percent-operands	the-percent-function	 :percent  Operands
+percent-options	the-percent-function	 :percent  Options
+percent-resolved-value	the-percent-function	 :percent  Resolved Value
+selection-with-percent	the-percent-function	Selection with  :percent 
+the-unit-function	numeric-value-selection-and-formatting	The  :unit  function
+unit-operands	the-unit-function	 :unit  Operands
+unit-options	the-unit-function	 :unit  Options
+unit-resolved-value	the-unit-function	 :unit  Resolved Value
+unit-conversion	the-unit-function	  Unit Conversion
+numeric-operands	numeric-value-selection-and-formatting	  Numeric Operands
+numeric-operand	numeric-value-selection-and-formatting	  Digit Size Options
+digit-size-option	numeric-value-selection-and-formatting	  Number Selection
+default-value-of-select-option	digit-size-option	  Default Value of  select  Option
+rule-selection	digit-size-option	  Rule Selection
+exact-literal-match-serialization	digit-size-option	  Exact Literal Match Serialization
+date-and-time-value-formatting	unsupported-operation	  Date and Time Value Formatting
+the-datetime-function	date-and-time-value-formatting	The  :datetime  function
+datetime-operands	the-datetime-function	 :datetime  Operands
+datetime-options	the-datetime-function	 :datetime  Options
+datetime-resolved-value	the-datetime-function	 :datetime  Resolved Value
+the-date-function	date-and-time-value-formatting	The  :date  function
+date-operands	the-date-function	 :date  Operands
+date-options	the-date-function	 :date  Options
+date-resolved-value	the-date-function	 :date  Resolved Value
+the-time-function	date-and-time-value-formatting	The  :time  function
+time-operands	the-time-function	 :time  Operands
+time-options	the-time-function	 :time  Options
+time-resolved-value	the-time-function	 :time  Resolved Value
+date-and-time-operands	date-and-time-value-formatting	  Date and Time Operands
+date/time-literal-value	date-and-time-value-formatting	  Date and Time Override Options
+date/time-override-option	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Unicode Namespace
+unicode-namespace-options	date/time-override-option	  Unicode Namespace Options
+uid	unicode-namespace-options	 u:id 
+udir	unicode-namespace-options	 u:dir 
+interchange-data-model	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Interchange Data Model
+message-model	interchange-data-model	  Message Model
+pattern-model	interchange-data-model	  Pattern Model
+expression-model	interchange-data-model	  Expression Model
+markup-model	interchange-data-model	  Markup Model
+attribute-model	interchange-data-model	  Attribute Model
+model-extensions	interchange-data-model	  Model Extensions
+messagejson	interchange-data-model	 message.json 
+appendices	unicode-common-locale-data-rules-cldr-part-9-messageformat	  Appendices
+security-considerations	appendices	  Security Considerations
+non-normative-examples	appendices	  Non-normative Examples
+pattern-selection-examples	non-normative-examples	  Pattern Selection Examples
+selection-example-1	pattern-selection-examples	Selection Example 1
+selection-example-2	pattern-selection-examples	Selection Example 2
+selection-example-3	pattern-selection-examples	Selection Example 3
+acknowledgments	appendices	  Acknowledgments
+PRODUCTIONS
+PROVISIONS
+dynamic-message	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [ RFC2119 ] [ RFC8174 ] when, and only when, they appear in all capitals, as shown here.
+complex-message	MAY	The variable-expression of an input-declaration MAY include a function that is applied to the external value.
+complex-message	MUST NOT	declaration = input-declaration / local-declaration input-declaration = input o variable-expression local-declaration = local s variable o "=" o expression Variables , once declared, MUST NOT be redeclared.
+complex-message	MUST NOT	A message that does any of the following is not valid and will produce a Duplicate Declaration error during processing: A declaration MUST NOT bind a variable that appears as a variable anywhere within a previous declaration .
+complex-message	MUST NOT	An input-declaration MUST NOT bind a variable that appears anywhere within the function of its variable-expression .
+complex-message	MUST NOT	A local-declaration MUST NOT bind a variable that appears in its expression .
+complex-message	MAY	A local-declaration MAY overwrite an external input value as long as the external input value does not appear in a previous declaration .
+complex-body	MAY	pattern = *(text-char / escaped-char / placeholder) A pattern MAY be empty.
+complex-body	MAY	A pattern MAY contain an arbitrary number of placeholders to be evaluated during the formatting process.
+pattern	MAY	quoted-pattern = "{{" pattern "}}" A quoted pattern MAY be empty.
+quoted-pattern	MUST	The characters U+005C REVERSE SOLIDUS \ , U+007B LEFT CURLY BRACKET { , and U+007D RIGHT CURLY BRACKET } MUST be escaped as \\ , \{ , and \} respectively.
+quoted-pattern	MUST	Whitespace in text , including tabs, spaces, and newlines is significant and MUST be preserved during formatting.
+placeholder	MUST	A message can only be considered valid if the following requirements are satisfied; otherwise, a corresponding Data Model Error will be produced during processing: Variant Key Mismatch : The number of keys on each variant MUST be equal to the number of selectors .
+placeholder	MUST	Missing Fallback Variant : At least one variant MUST exist whose keys are all equal to the "catch-all" key * .
+placeholder	MUST	Missing Selector Annotation : Each selector MUST be a variable that directly or indirectly references a declaration with a function .
+placeholder	MUST	Duplicate Variant : Each variant MUST use a list of keys that is unique from that of all other variants in the message .
+matcher	MUST	selector = variable There MUST be at least one selector in a matcher .
+matcher	MAY	There MAY be any number of additional selectors .
+selector	MUST	Each variant MUST begin with a sequence of keys , and terminate with a valid quoted pattern .
+selector	MUST	The number of keys in each variant MUST match the number of selectors in the matcher .
+variant	MUST	Note To represent a key consisting of the character * U+002A ASTERISK, use a quoted literal : .input {$value :string} .match $value |*| {{Matches the string *}} * {{Matches any other string}} The value of each literal key MUST be treated as if it were in Unicode Normalization Form C ("NFC").
+catch-all-key	MUST	An expression MUST begin with U+007B LEFT CURLY BRACKET { and end with U+007D RIGHT CURLY BRACKET } .
+catch-all-key	MUST NOT	An expression MUST NOT be empty.
+catch-all-key	MAY	An expression MAY contain one more attributes .
+operand	MAY	The identifier MAY be followed by one or more options .
+function	MUST	Each option 's identifier MUST be unique within the function : a function with duplicate option identifiers is not valid and will produce a Duplicate Option Name error during processing.
+option-value	MUST	Markup MUST begin with U+007B LEFT CURLY BRACKET { and end with U+007D RIGHT CURLY BRACKET } .
+option-value	MAY	Markup MAY contain one more attributes .
+option-value	MAY	It MAY include options .
+option-value	MAY	It MAY include options .
+markup-close	MAY	An attribute MAY have a literal value which is separated from the identifier by an U+003D EQUALS SIGN = along with optional whitespace.
+markup-close	SHOULD	Each attribute 's identifier SHOULD be unique within the expression or markup : all but the last attribute with the same identifier are ignored.
+keyword	MAY	A literal MAY include any Unicode code point except for U+0000 NULL.
+keyword	MUST	The characters \ and | within a _quoted literal_ MUST be escaped as \\ and \| .
+keyword	MAY	An unquoted literal MAY be used when the string value of the literal matches the unquoted-literal production.
+keyword	MUST NOT	Implementations MUST NOT distinguish between quoted literals and unquoted literals that have the same sequence of code points.
+string-value	MUST	These characters are not part of the value of the name and MUST be treated as if they were not present when matching name or identifier strings or unquoted literal values.
+string-value	SHOULD	Implementers and authors of functions and messages , including functions , options , and variables , SHOULD avoid creating names that could produce confusion or harm usability by choosing names consistent with the following guidelines.
+string-value	SHOULD	MessageFormat tools, such as linters, SHOULD warn when names chosen by users violate these constraints.
+custom-identifier	SHOULD NOT	When writing or generating a message , escape sequences SHOULD NOT be used unless required by the syntax.
+escape-sequence	SHOULD	These can assist users in presenting messages that contain right-to-left text, literals , or names (including those for functions , options , option values , and keys ) Messages that contain right-to-left (aka RTL) characters SHOULD use one of the following mechanisms to make messages display intelligibly in plain-text editors: Use paired isolating bidi controls U+2066 LEFT-TO-RIGHT ISOLATE ("LRI") and U+2069 POP DIRECTIONAL ISOLATE ("PDI") as permitted by the ABNF around parts of any message containing RTL characters: inside of placeholder markers { and } outside quoted-pattern markers {{ and }} outside of variable , function , markup , or attribute , including the identifying sigil (e.g.
+formatting	MUST NOT	Attributes MUST NOT have any effect on the formatted output of a message , nor be made available to function handlers .
+formatting	MAY	In particular, an implementation MAY choose not to evaluate or resolve the value of a given expression until it is actually used by a selection or formatting process.
+formatting	MUST	However, when an expression is resolved, it MUST behave as if all preceding declarations affecting variables referenced by that expression have already been evaluated in the order in which the relevant declarations appear in the message .
+formatting	MUST	An implementation MUST ensure that every expression in a message is evaluated at most once.
+formatting	MUST NOT	Important Implementations with lazy evaluation MUST NOT use a call-by-name evaluation strategy.
+formatting	SHOULD NOT	Important Implementations and users SHOULD NOT create function handlers that mutate external program state, particularly since such a function handler can present a remote execution hazard.
+expression-and-markup-resolution	MAY	Implementations MAY include additional fields in their formatting context .
+input-mapping	SHOULD	To support the Default Bidi Strategy , the resolved value of each expression SHOULD include information about the directionality of its formatted string representation, as well as a flag to indicate whether its formatted representation requires isolation from the surrounding text.
+input-mapping	MUST	(See "Handling Bidirectional Text" .) For each option value , the resolved value MUST indicate if the value was directly set with a literal , as opposed to being resolved from a variable .
+input-mapping	MAY	The form that resolved values take is implementation-dependent, and different implementations MAY choose to perform different levels of resolution.
+expression-resolution	MAY	An implementation MAY perform additional processing when resolving the value of an expression that consists only of a variable .
+expression-resolution	MUST	When a literal is used as an operand or as an option value , the formatting function MUST treat its resolved value the same whether its value was originally a quoted literal or an unquoted literal .
+variable-resolution	MAY	Such u: options MAY be removed from the resolved mapping of options .
+variable-resolution	MAY	An implementation MAY pass additional arguments to the function handler , as long as reasonable precautions are taken to keep the function interface simple and minimal, and avoid introducing potential security vulnerabilities.
+variable-resolution	MUST NOT	The value MUST NOT be marked as a literal option value .
+variable-resolution	MAY	Implementations MAY provide a mechanism for the function handler to provide additional detail about internal failures.
+variable-resolution	SHOULD	Specifically, if the cause of the failure was that the datatype, value, or format of the operand did not match that expected by the function , the function SHOULD cause a Bad Operand error to be emitted.
+function-context	MAY	An implementation MAY define its own functions and their handlers.
+function-context	MAY	An implementation MAY allow custom functions to be defined by users.
+function-context	MUST	Implementations that provide a means for defining custom functions MUST provide a means for function handlers to return resolved values that contain enough information to be used as operands or option values in subsequent expressions .
+function-context	MAY	The resolved value returned by a function handler MAY be different from the value of the operand of the function .
+function-context	MAY	It MAY be an implementation specified type.
+function-context	MAY	A function handler MAY include resolved options in its resolved value .
+function-context	MAY	The resolved options MAY be different from the options of the function.
+function-context	SHOULD	A function handler SHOULD emit a Bad Operand error for operands whose resolved value or type is not supported.
+function-context	MUST	Function handler access to the formatting context MUST be minimal and read-only, and execution time SHOULD be limited.
+function-context	SHOULD	Implementation-defined functions SHOULD use an implementation-defined namespace .
+function-handler	MAY	Such u: options MAY be removed from the resolved mapping of options .
+function-handler	MUST	The resolution of markup MUST always succeed.
+markup-resolution	MUST NOT	The order of options MUST NOT be significant.
+markup-resolution	MUST	The result of option resolution MUST be a (possibly empty) mapping of string identifiers to values; that is, errors MAY be emitted, but such errors MUST NOT be fatal.
+option-resolution	MUST NOT	The resolved value of text , literal , and markup MUST NOT be a fallback value .
+fallback-value	MUST	For example, in the pl (Polish) locale, this message cannot reach the * variant : .input {$num :integer} .match $num 0 {{ }} one {{ }} few {{ }} many {{ }} * {{Only used by fractions in Polish.}} The number of keys in each variant MUST equal the number of selectors .
+fallback-value	MAY	An implementation MAY use any pattern selection method, as long as its observable behavior matches the results of the method defined here.
+formatting-of-the-selected-pattern	MAY	Implementations MAY represent the result of formatting using the most appropriate data type or structure.
+formatting-of-the-selected-pattern	SHOULD	Implementations SHOULD provide formatting result types that match user needs, including situations that require further processing of formatted messages.
+formatting-of-the-selected-pattern	SHOULD	Implementations SHOULD encourage users to consider a formatted localised string as an opaque data structure, suitable only for presentation.
+formatting-of-the-selected-pattern	MUST	When formatting to a string, the default representation of all markup MUST be an empty string.
+formatting-of-the-selected-pattern	MAY	Implementations MAY offer functionality for customizing this, such as by emitting XML-ish tags for each markup .
+formatting-fallback-values	MUST	If the resolved pattern includes any fallback values and the formatting result is a concatenated string or a sequence of strings, the string representation of each fallback value MUST be the concatenation of a U+007B LEFT CURLY BRACKET { , the fallback value as a string, and a U+007D RIGHT CURLY BRACKET } .
+handling-bidirectional-text	SHOULD	If a formatted expression itself contains spans with differing directionality, its formatter SHOULD perform any necessary processing, such as inserting controls or isolating such parts to ensure that the formatted value displays correctly in a plain text context.
+handling-bidirectional-text	MUST	The Default Bidi Strategy MUST be the default bidirectional isolation strategy when formatting a message as a single string.
+handling-bidirectional-text	MAY	Implementations MAY provide other bidirectional isolation strategies .
+handling-bidirectional-text	MAY	Implementations MAY supply a bidirectional isolation strategy that performs no processing.
+handling-bidirectional-text	SHOULD NOT	Important Directionality SHOULD NOT be determined by introspecting the character sequence in the formatted string representation of resval .
+error-handling	MUST	Syntax Errors and Data Model Errors apply to all message processors, and MUST be emitted as soon as possible.
+error-handling	MUST	During selection and formatting, expression handlers MUST only emit Message Function Errors .
+error-handling	MUST	When formatting a message with one or more errors, an implementation MUST provide a mechanism to discover and identify at least one of the errors.
+error-handling	MUST	For all valid messages , an implementation MUST enable a user to get a formatted result.
+error-handling	MAY	The two above requirements MAY be fulfilled by a single formatting method, or separately by more than one such method.
+error-handling	MUST	When a message contains more than one error, or contains some error which leads to further errors, an implementation which does not emit all of the errors MUST prioritise Syntax Errors and Data Model Errors over others.
+error-handling	MUST NOT	When an error occurs while resolving a selector or calling MatchSelectorKeys with its resolved value, the selector MUST NOT match any variant key other than the catch-all * and a Bad Selector error MUST be emitted.
+bad-selector	SHOULD	Implementations SHOULD provide a way for function handlers to emit (or cause to be emitted) any of the types of error defined in this section.
+bad-selector	MAY	Implementations MAY also provide implementation-defined Message Function Error types.
+unsupported-operation	REQUIRED	This section defines the default functions which are REQUIRED for conformance with this specification, along with default functions that SHOULD be implemented to support additional functionality.
+unsupported-operation	MUST NOT	To accept a function means that an implementation MUST NOT emit an Unknown Function error for that function 's identifier .
+unsupported-operation	MUST NOT	To accept an option means that a function handler MUST NOT emit a Bad Option error for that option 's identifier when used with the function it is defined for and MUST NOT emit a Bad Option error for any of the option values defined for that option .
+unsupported-operation	MAY	Implementations MAY emit an Unsupported Operation error for options or option values that they cannot support.
+unsupported-operation	REQUIRED	An option can be REQUIRED or RECOMMENDED.
+unsupported-operation	MUST	Implementations MUST accept each REQUIRED default function and MUST accept all options defined as REQUIRED for those functions .
+unsupported-operation	SHOULD	Implementations SHOULD accept each RECOMMENDED default function .
+unsupported-operation	MUST	For each such function , the implementation MUST accept all options listed as REQUIRED for that function .
+unsupported-operation	SHOULD	Implementations SHOULD accept options that are marked as RECOMMENDED.
+unsupported-operation	MAY	Implementations MAY accept functions not defined in this specification.
+unsupported-operation	SHOULD	In addition, implementations SHOULD provide mechanisms for users to register and use user-defined functions and their associated function handlers .
+unsupported-operation	SHOULD	Functions not defined by any version of this specification SHOULD use an implementation-defined or user-defined namespace .
+unsupported-operation	MAY	Implementations MAY implement additional options not defined by any version of this specification for default functions .
+unsupported-operation	MUST	Such options MUST use an implementation-specific namespace .
+unsupported-operation	MAY	Implementations MAY accept , for options defined in this specification, option values which are not defined in this specification.
+unsupported-operation	RECOMMENDED	Supporting implementation-specific option values for default functions is NOT RECOMMENDED.
+unsupported-operation	MAY	Implementations MAY accept , for operands or options defined in this specification, values with implementation-defined types.
+unsupported-operation	MAY	A Java implementation might accept a java.time.chrono.Chronology object as a value for the date/time override option calendar Future versions of this specification MAY define additional options and option values , subject to the rules in the Stability Policy , for functions found in this specification.
+unsupported-operation	RECOMMENDED	Therefore, using options not explicitly defined here is NOT RECOMMENDED.
+string-formatting	SHOULD	Users SHOULD encode messages and their parts in Unicode Normalization Form C (NFC) unless there is a very good reason not to.
+number-options	REQUIRED	The following options are REQUIRED to be available on the function :number : select (see Number Selection below) plural (default) ordinal exact signDisplay auto (default) always exceptZero negative never useGrouping auto (default) always never min2 minimumIntegerDigits digit size option , default: 1 minimumFractionDigits digit size option maximumFractionDigits digit size option minimumSignificantDigits digit size option maximumSignificantDigits digit size option trailingZeroDisplay auto (default) stripIfInteger roundingPriority auto (default) morePrecision lessPrecision roundingIncrement 1 (default), 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, and 5000 roundingMode ceil floor expand trunc halfCeil halfFloor halfExpand (default) halfTrunc halfEven If the operand of the expression is an implementation-defined type, such as the resolved value of an expression with a :number or :integer annotation , it can include option values.
+integer-options	REQUIRED	The following options are REQUIRED to be available on the function :integer : select (see Number Selection below) plural (default) ordinal exact signDisplay auto (default) always exceptZero negative never useGrouping auto (default) always never min2 minimumIntegerDigits digit size option , default: 1 maximumSignificantDigits digit size option If the operand of the expression is an implementation-defined type, such as the resolved value of an expression with a :number or :integer annotation , it can include option values.
+offset-options	REQUIRED	The following options are REQUIRED to be available on the function :offset : add digit size option subtract digit size option If no options or more than one option is set, or if an option value is not a digit size option , a Bad Option error is emitted and a fallback value used as the resolved value of the expression .
+currency-operands	MUST NOT	The option currency MUST NOT be used to override the currency of an implementation-defined type.
+currency-operands	MUST	The value of the operand 's currency MUST be either a string containing a well-formed Unicode Currency Identifier or an implementation-defined currency type.
+currency-options	MAY	Implementations MAY internally alias option values that they do not have data or a backing implementation for.
+currency-options	REQUIRED	The following options are REQUIRED to be available on the function :currency : currency well-formed Unicode Currency Identifier (no default) currencySign accounting standard (default) currencyDisplay narrowSymbol symbol (default) name code never (this is called hidden in ICU) useGrouping auto (default) always never min2 minimumIntegerDigits digit size option , default: 1 fractionDigits (unlike number/integer formats, the fraction digits for currency formatting are fixed) auto (default) (the number of digits used by the currency) digit size option minimumSignificantDigits digit size option maximumSignificantDigits digit size option trailingZeroDisplay auto (default) stripIfInteger roundingPriority auto (default) morePrecision lessPrecision roundingIncrement 1 (default), 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, and 5000 roundingMode ceil floor expand trunc halfCeil halfFloor halfExpand (default) halfTrunc halfEven If the operand of the expression is an implementation-defined type, such as the resolved value of an expression with a :currency annotation , it can include option values.
+percent-options	REQUIRED	The following options are REQUIRED to be available on the function :percent : signDisplay auto (default) always exceptZero negative never useGrouping auto (default) always never min2 minimumFractionDigits digit size option , default: 0 maximumFractionDigits digit size option , default: 0 minimumSignificantDigits digit size option maximumSignificantDigits digit size option trailingZeroDisplay auto (default) stripIfInteger roundingPriority auto (default) morePrecision lessPrecision roundingMode ceil floor expand trunc halfCeil halfFloor halfExpand (default) halfTrunc halfEven The numeric value of the operand is multiplied by 100 at the start of formatting or selection.
+the-unit-function	RECOMMENDED	The function :unit is proposed to be a RECOMMENDED formatter for unitized values, that is, for numeric values associated with a unit of measurement.
+unit-options	REQUIRED	The following options are REQUIRED to be available on the function :unit , unless otherwise indicated: unit valid Unit Identifier (no default) usage [RECOMMENDED] valid Unicode Unit Preference (no default, see Unit Conversion below) unitDisplay short (default) narrow long signDisplay auto (default) always exceptZero negative never useGrouping auto (default) always never min2 minimumIntegerDigits digit size option , default: 1 minimumFractionDigits digit size option maximumFractionDigits digit size option minimumSignificantDigits digit size option maximumSignificantDigits digit size option roundingPriority auto (default) morePrecision lessPrecision roundingIncrement 1 (default), 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, and 5000 roundingMode ceil floor expand trunc halfCeil halfFloor halfExpand (default) halfTrunc halfEven If the operand of the expression is an implementation-defined type, such as the resolved value of an expression with a :unit annotation , it can include option values.
+unit-conversion	MAY	Implementations MAY support conversion to the locale's preferred units via the usage option .
+unit-conversion	SHOULD	Implementations SHOULD emit an Unsupported Operation error if the requested conversion is not supported.
+unit-conversion	MUST NOT	Implementations MUST NOT substitute the unit without performing the associated conversion.
+numeric-operand	MAY	Implementations MAY define upper and lower limits on the resolved value of a digit size option consistent with that implementation's practical limits.
+numeric-operand	MAY	Implementations MAY also accept implementation-defined types as the option value .
+numeric-operand	MAY	An implementation MAY replace a digit size option that exceeds an implementation-defined or option-specific upper or lower limit with an implementation-defined value rather than ignoring the option .
+digit-size-option	MUST	The option value of the select option MUST be set by a literal .
+digit-size-option	MUST NOT	If the option value is a variable or if the select option is set by an implementation-defined type used as an operand , a Bad Option Error is emitted and the resolved value of the expression MUST NOT support selection.
+rule-selection	SHOULD	If the select option value is plural , the rules applied to selection SHOULD be the CLDR plural rule data of type cardinal .
+rule-selection	SHOULD	If the select option value is ordinal , the rules applied to selection SHOULD be the CLDR plural rule data of type ordinal .
+exact-literal-match-serialization	MUST	If the numeric value of resolvedSelector is an integer and none of the following options are set for resolvedSelector , the serialized form of the numeric value MUST match the ABNF defined below for integer , representing its decimal value: minimumFractionDigits minimumIntegerDigits minimumSignificantDigits maximumSignificantDigits integer = "0" / ["-"] ("1"-"9") *DIGIT Otherwise, the serialized form of the numeric value is implementation-defined.
+datetime-options	REQUIRED	The following options are REQUIRED to be available on the function :datetime : dateFields weekday day-weekday month-day month-day-weekday year-month-day (default) year-month-day-weekday dateLength long medium (default) short timePrecision hour minute (default) second timeZoneStyle long short Date/time override options If the timeZoneStyle option is not included in the expression , its formatted result will not include a timezone indicator.
+datetime-options	MUST	Except for date/time override options , each :datetime option value MUST be set by a literal .
+date-options	REQUIRED	The following options are REQUIRED to be available on the function :date : fields weekday day-weekday month-day month-day-weekday year-month-day (default) year-month-day-weekday length long medium (default) short Date/time override options The fields and length option values MUST each be set by a literal .
+date-resolved-value	MAY	An implementation MAY emit a Bad Operand or Bad Option error (as appropriate) when a variable annotated directly or indirectly by a :date annotation is used as an operand or an option value .
+time-options	REQUIRED	The following options are REQUIRED to be available on the function :time : precision hour minute (default) second timeZoneStyle long short Date/time override options If the timeZoneStyle option is not included in the expression , its formatted result will not include a timezone indicator.
+time-options	MUST	The precision and timeZoneStyle option values MUST each be set by a literal .
+time-resolved-value	MAY	An implementation MAY emit a Bad Operand or Bad Option error (as appropriate) when a variable annotated directly or indirectly by a :time annotation is used as an operand or an option value .
+date-and-time-operands	MAY	As implementations differ slightly in their parsing of such strings, ISO 8601 date and datetime values not matching the following regular expression MAY also be supported.
+date-and-time-operands	SHOULD	When the time is not present, implementations SHOULD use 00:00:00 as the time.
+date-and-time-operands	SHOULD	When the offset is not present, implementations SHOULD use a floating time type (such as Java's java.time.LocalDateTime ) to represent the time value.
+date/time-literal-value	REQUIRED	The following option is REQUIRED to be available on the functions :datetime , :date , and :time .
+date/time-literal-value	SHOULD	If the resolved value of the operand includes a time zone or offset, and the resolved value of the timeZone option is different from that, an implementation SHOULD convert the resolved value of the operand to the time zone indicated by the resolved value of the timeZone option .
+date/time-literal-value	MAY	If such conversion is not supported, an implementation MAY alternatively emit a Bad Option error and use a fallback value as the resolved value of the expression .
+date/time-literal-value	REQUIRED	The following option is REQUIRED to be available on the functions :datetime and :time : hour12 true false The following option is RECOMMENDED to be available on the functions :datetime , :date , and :time .
+uid	SHOULD	Implementations providing a formatting target other than a concatenated string SHOULD support this option.
+uid	MUST	The u:id option value MUST be a literal or a variable whose resolved value is either a string or can be resolved to a string without error.
+udir	SHOULD	Implementations SHOULD support this option.
+udir	MUST	During processing, the u:dir option MUST be removed from the resolved mapping of options before calling the function handler .
+udir	MUST	The u:dir option value MUST be one of the following literal values or a variable whose resolved value is one of the following strings: ltr : left-to-right directionality rtl : right-to-left directionality auto : directionality determined from expression contents inherit (default): directionality inherited from the message or from the resolved value of the operand without requiring isolation of the expression value.
+message-model	MUST	The name of an InputDeclaration MUST be the same as the name in the VariableRef of its VariableExpression value .
+pattern-model	MUST	Each element of the Pattern MUST either be a non-empty string, an Expression , or a Markup object.
+pattern-model	MUST NOT	Implementations MUST NOT rely on the set of Expression and Markup interfaces defined in this document being exhaustive.
+model-extensions	MAY	Implementations MAY extend this data model with additional interfaces, as well as adding new fields to existing interfaces.
+model-extensions	MUST	When encountering an unfamiliar field, an implementation MUST ignore it.
+model-extensions	MUST NOT	In general, implementations MUST NOT extend the sets of values for any defined field or type when representing a valid message.
+model-extensions	MAY	However, when using this data model to represent an invalid message, an implementation MAY do so.
+FILE references/tr35-modifications.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-appendix-a-modifications		Unicode Common Locale Data & Rules (CLDR) Appendix A: Modifications
+summary	unicode-common-locale-data-rules-cldr-appendix-a-modifications	   Summary 
+contents-of-appendix-a-modifications	unicode-common-locale-data-rules-cldr-appendix-a-modifications	 Contents of Appendix A, Modifications 
+modifications	unicode-common-locale-data-rules-cldr-appendix-a-modifications	  Modifications
+changes-in-cldr-version-49-differences-from-version-480	modifications	Changes in CLDR Version 49 (Differences from Version 48.0)
+general	modifications	  General
+locales	modifications	  Locales
+date-and-time	locales	  Date and Time
+messageformat	locales	  MessageFormat
+numbers	modifications	  Numbers
+units	modifications	  Units
+collation	modifications	  Collation
+keyboard	modifications	  Keyboard
+segmentation	modifications	  Segmentation
+PRODUCTIONS
+PROVISIONS
+FILE references/tr35-numbers.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-3-numbers		Unicode Common Locale Data & Rules (CLDR) Part 3: Numbers
+summary	unicode-common-locale-data-rules-cldr-part-3-numbers	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-3-numbers	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-3-numbers	  Parts
+contents-of-part-3-numbers	unicode-common-locale-data-rules-cldr-part-3-numbers	 Contents of Part 3, Numbers 
+numbering-systems	unicode-common-locale-data-rules-cldr-part-3-numbers	 Numbering Systems 
+hant	unicode-common-locale-data-rules-cldr-part-3-numbers	 Number Elements 
+default-numbering-system	hant	   Default Numbering System 
+other-numbering-systems	hant	   Other Numbering Systems 
+number-symbols	hant	 Number Symbols 
+decimal	number-symbols	decimal
+group	number-symbols	group
+list	number-symbols	list
+percentsign	number-symbols	  percentSign
+nativezerodigit	number-symbols	   nativeZeroDigit 
+patterndigit	number-symbols	   patternDigit 
+minussign	number-symbols	  minusSign
+plussign	number-symbols	  plusSign
+approximatelysign	number-symbols	  approximatelySign
+exponential	number-symbols	exponential
+superscriptingexponent	number-symbols	  superscriptingExponent
+permille	number-symbols	  perMille
+infinity	number-symbols	infinity
+nan---not-a-number	number-symbols	  nan - Not a number
+currencydecimal	number-symbols	  currencyDecimal
+currencygroup	number-symbols	  currencyGroup
+timeseparator	number-symbols	  timeSeparator
+number-formats	hant	 Number Formats 
+decimalformats	number-formats	  decimalFormats
+percentformats	number-formats	  percentFormats
+scientificformats	number-formats	  scientificFormats
+compact-number-formats	number-formats	 Compact Number Formats 
+currency-formats	number-formats	 Currency Formats 
+standard-and-accounting-currency-format-types	currency-formats	  Standard and Accounting Currency Format Types
+the-altalphanexttonumber-pattern-variant	currency-formats	The  alt="alphaNextToNumber"  Pattern Variant
+the-altnocurrency-pattern-variant	currency-formats	The  alt="noCurrency"  Pattern Variant
+combining-currency-symbols-and-iso-codes-currencypatternappendiso	currency-formats	Combining Currency Symbols and ISO Codes ( currencyPatternAppendISO )
+miscellaneous-patterns	hant	 Miscellaneous Patterns 
+approximately	miscellaneous-patterns	approximately
+atmost	miscellaneous-patterns	  atMost
+atleast	miscellaneous-patterns	  atLeast
+range	miscellaneous-patterns	range
+minimal-pairs	hant	 Minimal Pairs 
+number-format-patterns	unicode-common-locale-data-rules-cldr-part-3-numbers	 Number Format Patterns 
+number-patterns	number-format-patterns	 Number Patterns 
+special-pattern-characters	number-format-patterns	 Special Pattern Characters 
+examples-of-minimumgroupingdigits	special-pattern-characters	 Examples of minimumGroupingDigits 
+explicit-plus-signs	special-pattern-characters	   Explicit Plus Signs 
+formatting	number-format-patterns	 Formatting 
+special-values	formatting	  Special Values
+scientific-notation	number-format-patterns	   Scientific Notation 
+significant-digits	number-format-patterns	   Significant Digits 
+padding	number-format-patterns	 Padding 
+rounding	number-format-patterns	 Rounding 
+quoting-rules	number-format-patterns	 Quoting Rules 
+rational-numbers	unicode-common-locale-data-rules-cldr-part-3-numbers	  Rational Numbers
+currencies	unicode-common-locale-data-rules-cldr-part-3-numbers	 Currencies 
+formatting-currency-display-names-unitpattern	currencies	Formatting Currency Display Names ( unitPattern )
+currency-boundary-spacing-currencyspacing	currencies	Currency Boundary Spacing ( currencySpacing )
+currency-specific-decimal-and-grouping-overrides	currencies	  Currency-Specific Decimal and Grouping Overrides
+currency-codes-and-currency-amounts	currencies	  Currency Codes and Currency Amounts
+supplemental-currency-data	currencies	 Supplemental Currency Data 
+currency-fraction-digits-and-rounding-fractions	supplemental-currency-data	Currency Fraction Digits and Rounding ( fractions )
+regional-currency-mappings-region	supplemental-currency-data	Regional Currency Mappings ( region )
+language-plural-rules	unicode-common-locale-data-rules-cldr-part-3-numbers	 Language Plural Rules 
+explicit-0-and-1-rules	language-plural-rules	 Explicit 0 and 1 rules 
+plural-rules-syntax	language-plural-rules	 Plural rules syntax 
+operands	plural-rules-syntax	 Operands 
+relations	plural-rules-syntax	 Relations 
+samples	plural-rules-syntax	 Samples 
+using-cardinals	plural-rules-syntax	   Using Cardinals 
+plural-ranges	language-plural-rules	 Plural Ranges 
+rule-based-number-formatting	unicode-common-locale-data-rules-cldr-part-3-numbers	 Rule-Based Number Formatting 
+rule-based-number-formatting-scope	rule-based-number-formatting	 Rule-Based Number Formatting Scope 
+spelloutrules	rule-based-number-formatting-scope	 SpelloutRules 
+numbering	spelloutrules	numbering
+numbering-year	spelloutrules	numbering-year
+cardinal	spelloutrules	cardinal
+ordinal	spelloutrules	ordinal
+numberingsystemrules	rule-based-number-formatting-scope	 NumberingSystemRules 
+ordinalrules	rule-based-number-formatting-scope	 OrdinalRules 
+limitations	rule-based-number-formatting	   Limitations 
+syntax-of-rbnfrules	rule-based-number-formatting	   Syntax of  rbnfRules  
+rule-sets	rule-based-number-formatting	   Rule Sets 
+planned-removal-of-ruleset-and-rule-tags	rule-based-number-formatting	   Planned removal of ruleset and rule tags 
+parsing-numbers	unicode-common-locale-data-rules-cldr-part-3-numbers	 Parsing Numbers 
+number-range-formatting	unicode-common-locale-data-rules-cldr-part-3-numbers	 Number Range Formatting 
+approximate-number-formatting	number-range-formatting	 Approximate Number Formatting 
+collapsing-number-ranges	number-range-formatting	 Collapsing Number Ranges 
+range-pattern-processing	number-range-formatting	 Range Pattern Processing 
+PRODUCTIONS
+PROVISIONS
+numbering-systems	REQUIRED	<!ELEMENT numberingSystems ( numberingSystem* ) > <!ELEMENT numberingSystem EMPTY > <!ATTLIST numberingSystem id NMTOKEN #REQUIRED > <!ATTLIST numberingSystem type ( numeric | algorithmic ) #REQUIRED > <!ATTLIST numberingSystem radix NMTOKEN #IMPLIED > <!ATTLIST numberingSystem digits CDATA #IMPLIED > <!ATTLIST numberingSystem rules CDATA #IMPLIED > Numbering systems information is used to define different representations for numeric values to an end user.
+minimal-pairs	REQUIRED	<!ELEMENT minimalPairs ( alias | ( pluralMinimalPairs*, ordinalMinimalPairs*, caseMinimalPairs*, genderMinimalPairs*, special* ) ) > <!ELEMENT pluralMinimalPairs ( #PCDATA ) > <!ATTLIST pluralMinimalPairs count NMTOKEN #IMPLIED > <!ELEMENT ordinalMinimalPairs ( #PCDATA ) > <!ATTLIST ordinalMinimalPairs ordinal NMTOKEN #IMPLIED > <!ELEMENT caseMinimalPairs ( #PCDATA ) > <!ATTLIST caseMinimalPairs case NMTOKEN #REQUIRED > <!ELEMENT genderMinimalPairs ( #PCDATA ) > <!ATTLIST genderMinimalPairs gender NMTOKEN #REQUIRED > Minimal pairs provide examples that justify why multiple plural or ordinal categories exist, and for providing contextual examples for verifying consistency of translations.
+rational-numbers	REQUIRED	<!ELEMENT rationalFormats ( alias | ( rationalPattern*, integerAndRationalPattern*, rationalUsage*, special* ) ) > <!ATTLIST rationalFormats numberSystem CDATA #REQUIRED > <!ELEMENT rationalPattern ( #PCDATA ) > <!ATTLIST rationalPattern alt NMTOKENS #IMPLIED > <!ATTLIST rationalPattern draft (approved | contributed | provisional | unconfirmed) #IMPLIED > <!ELEMENT integerAndRationalPattern ( #PCDATA ) > <!ATTLIST integerAndRationalPattern alt NMTOKENS #IMPLIED > <!ATTLIST integerAndRationalPattern draft (approved | contributed | provisional | unconfirmed) #IMPLIED > <!ELEMENT rationalUsage ( #PCDATA ) > <!ATTLIST rationalUsage alt NMTOKENS #IMPLIED > <!ATTLIST rationalUsage draft (approved | contributed | provisional | unconfirmed) #IMPLIED > For example: <rationalFormats numberSystem="latn"> <rationalPattern>{0}⁄{1}</rationalPattern> <integerAndRationalPattern>{0} {1}</integerAndRationalPattern> <integerAndRationalPattern alt="superSub">{0}⁠{1}</integerAndRationalPattern> <rationalUsage>sometimes</rationalUsage> </rationalFormats> The rational number patterns specify the formatting of rational fractions in different languages.
+supplemental-currency-data	REQUIRED	<!ELEMENT currencyData ( fractions*, region+ ) > <!ELEMENT fractions ( info+ ) > <!ELEMENT info EMPTY > <!ATTLIST info iso4217 NMTOKEN #REQUIRED > <!ATTLIST info digits NMTOKEN #IMPLIED > <!ATTLIST info rounding NMTOKEN #IMPLIED > <!ATTLIST info cashDigits NMTOKEN #IMPLIED > <!ATTLIST info cashRounding NMTOKEN #IMPLIED > <!ELEMENT region ( currency* ) > <!ATTLIST region iso3166 NMTOKEN #REQUIRED > <!ELEMENT currency ( alternate* ) > <!ATTLIST currency iso4217 NMTOKEN #REQUIRED > <!ATTLIST currency from NMTOKEN #IMPLIED > <!ATTLIST currency to NMTOKEN #IMPLIED > <!ATTLIST currency tz CDATA #IMPLIED > <!ATTLIST currency to-tz CDATA #IMPLIED > <!ATTLIST currency tender ( true | false ) #IMPLIED > Each currencyData element contains one fractions element followed by one or more region elements.
+language-plural-rules	REQUIRED	<!ELEMENT plurals (pluralRules*, pluralRanges*) > <!ATTLIST plurals type ( ordinal | cardinal ) #IMPLIED > <!-- default is cardinal --> <!ELEMENT pluralRules (pluralRule*) > <!ATTLIST pluralRules locales NMTOKENS #REQUIRED > <!ELEMENT pluralRule ( #PCDATA ) > <!ATTLIST pluralRule count (zero | one | two | few | many | other) #REQUIRED > The plural categories are used to format messages with numeric placeholders, expressed as decimal numbers.
+plural-ranges	REQUIRED	<!ELEMENT pluralRanges (pluralRange*) > <!ATTLIST pluralRanges locales NMTOKENS #REQUIRED > <!ELEMENT pluralRange ( #PCDATA ) > <!ATTLIST pluralRange start (zero|one|two|few|many|other) #IMPLIED > <!ATTLIST pluralRange end (zero|one|two|few|many|other) #IMPLIED > <!ATTLIST pluralRange result (zero|one|two|few|many|other) #REQUIRED > Often ranges of numbers are presented to users, such as in “Length: 3.2–4.5 centimeters”.
+rule-based-number-formatting	REQUIRED	ruleset*) > <!ATTLIST rulesetGrouping type NMTOKEN #REQUIRED> <!ELEMENT rbnfRules ( #PCDATA )> <!ELEMENT ruleset ( alias | rbnfrule*) > <!ATTLIST ruleset type NMTOKEN #REQUIRED> <!ATTLIST ruleset access ( public | private ) #IMPLIED > <!ELEMENT rbnfrule ( #PCDATA ) > <!ATTLIST rbnfrule value CDATA #REQUIRED > <!ATTLIST rbnfrule radix CDATA #IMPLIED > <!ATTLIST rbnfrule decexp CDATA #IMPLIED > The rule-based number format (RBNF) encapsulates a set of rules for transforming numeric values to and from a representation words that represent a number.
+FILE references/tr35-personNames.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-8-person-names		Unicode Common Locale Data & Rules (CLDR) Part 8: Person Names
+summary	unicode-common-locale-data-rules-cldr-part-8-person-names	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-8-person-names	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-8-person-names	  Parts
+contents-of-part-8-person-names	unicode-common-locale-data-rules-cldr-part-8-person-names	 Contents of Part 8, Person Names 
+cldr-person-names	unicode-common-locale-data-rules-cldr-part-8-person-names	  CLDR Person Names
+introduction	cldr-person-names	  Introduction
+not-in-scope	introduction	  Not in scope
+api-implementation	cldr-person-names	  API Implementation
+person-name-formatting-overview	cldr-person-names	  Person Name Formatting Overview
+example-usage	cldr-person-names	  Example Usage
+xml-structure	unicode-common-locale-data-rules-cldr-part-8-person-names	  XML Structure
+personnames-element	xml-structure	  personNames Element
+personname-element	xml-structure	  personName Element
+nameorderlocales-element	xml-structure	  nameOrderLocales Element
+parameterdefault-element	xml-structure	  parameterDefault Element
+foreignspacereplacement-element	xml-structure	  foreignSpaceReplacement Element
+nativespacereplacement-element	xml-structure	  nativeSpaceReplacement Element
+initialpattern-element	xml-structure	  initialPattern Element
+syntax	initialpattern-element	Syntax
+person-name-object	unicode-common-locale-data-rules-cldr-part-8-person-names	  Person Name Object
+person-name-attributes	unicode-common-locale-data-rules-cldr-part-8-person-names	  Person Name Attributes
+order	person-name-attributes	order
+length	person-name-attributes	length
+usage	person-name-attributes	usage
+formality	person-name-attributes	formality
+namepattern-syntax	unicode-common-locale-data-rules-cldr-part-8-person-names	  namePattern Syntax
+fields	namepattern-syntax	  Fields
+modifiers	namepattern-syntax	  Modifiers
+grammatical-modifiers-for-names	modifiers	  Grammatical Modifiers for Names
+future-modifiers	modifiers	  Future Modifiers
+formatting-process	unicode-common-locale-data-rules-cldr-part-8-person-names	  Formatting Process
+derive-the-name-locale	formatting-process	  Derive the name locale
+derive-the-formatting-locale	formatting-process	  Derive the formatting locale
+switch-the-formatting-locale-if-necessary	derive-the-formatting-locale	  Switch the formatting locale if necessary
+derive-the-name-order	formatting-process	  Derive the name order
+choose-a-personname-element	formatting-process	  Choose a personName element
+choose-a-namepattern	formatting-process	  Choose a namePattern
+access-personname-object	formatting-process	  Access PersonName object
+handle-missing-surname	access-personname-object	  Handle missing surname
+handle-core-and-prefix	access-personname-object	  Handle core and prefix
+derive-initials	access-personname-object	  Derive initials
+process-a-namepattern	formatting-process	  Process a namePattern
+handling-foreign-names	process-a-namepattern	  Handling foreign names
+setting-the-spacereplacement	process-a-namepattern	  Setting the spaceReplacement
+examples-of-space-replacement	process-a-namepattern	  Examples of space replacement
+formatting-examples	formatting-process	  Formatting examples
+sample-name	unicode-common-locale-data-rules-cldr-part-8-person-names	  Sample Name
+syntax	sample-name	  Syntax
+expected-values	sample-name	  Expected values
+person-name-validation	unicode-common-locale-data-rules-cldr-part-8-person-names	  Person Name Validation
+letters	person-name-validation	  Letters
+non-letters	person-name-validation	  Non-Letters
+normalization	person-name-validation	  Normalization
+additional-possible-constraints	person-name-validation	  Additional possible constraints
+personname-data-interface-examples	unicode-common-locale-data-rules-cldr-part-8-person-names	  PersonName Data Interface Examples
+example-1	personname-data-interface-examples	Example 1
+example-2	personname-data-interface-examples	Example 2
+PRODUCTIONS
+PROVISIONS
+nameorderlocales-element	REQUIRED	It has a structure as follows: <!ELEMENT nameOrderLocales `( #PCDATA )`> <!ATTLIST nameOrderLocales order ( givenFirst | surnameFirst ) #REQUIRED > #PCDATA is a space delimited list of one or more unicode_locale_id s.
+parameterdefault-element	REQUIRED	<!ELEMENT parameterDefault ( #PCDATA ) > <!ATTLIST parameterDefault parameter (length | formality) #REQUIRED > Many clients of the person-names functionality don’t really care about formal versus informal; they just want whatever the “normal” formality level is for the user’s language.
+foreignspacereplacement-element	REQUIRED	<!ELEMENT foreignSpaceReplacement ( #PCDATA ) > <!ATTLIST foreignSpaceReplacement xml:space preserve #REQUIRED > xml:space must be set to 'preserve' so that actual spaces in the pattern are preserved.
+nativespacereplacement-element	REQUIRED	<!ELEMENT nativeSpaceReplacement ( #PCDATA ) > <!ATTLIST nativeSpaceReplacement xml:space preserve #REQUIRED > xml:space must be set to 'preserve' so that actual spaces in the pattern are preserved.
+syntax	REQUIRED	<!ELEMENT initialPattern ( #PCDATA ) > <!ATTLIST initialPattern type ( initial | initialSequence) #REQUIRED > The type="initial" is used to specify the pattern for how single initials are created, for example “Wolcott” => “W.” would have an entry of <initialPattern type="initial">{0}.</initialPattern> type="initialSequence ” is used to specify how a series of initials should appear, for example “Wolcott Janus” => “W.
+syntax	REQUIRED	<!ELEMENT sampleName ( nameField+ ) > <!ATTLIST sampleName item NMTOKEN #REQUIRED > NMTOKEN must be one of ( nativeG, nativeGS, nativeGGS, nativeFull, foreignG, foreignGS, foreignGGS, foreignFull ) .
+FILE references/tr35.html
+SECTIONS
+searchbutton		Unicode Technical Standard #35
+unicode-common-locale-data-rules-cldr-part-1-core		Unicode Common Locale Data & Rules (CLDR) Part 1: Core
+summary	unicode-common-locale-data-rules-cldr-part-1-core	   Summary 
+status	unicode-common-locale-data-rules-cldr-part-1-core	   Status 
+parts	unicode-common-locale-data-rules-cldr-part-1-core	  Parts
+contents-of-part-1-core	unicode-common-locale-data-rules-cldr-part-1-core	 Contents of Part 1, Core 
+introduction	unicode-common-locale-data-rules-cldr-part-1-core	 Introduction 
+conformance	introduction	 Conformance 
+unicode-locale-identifiers	conformance	  Unicode Locale Identifiers
+unicode-locale-inheritance-and-matching	conformance	  Unicode Locale Inheritance and Matching
+units-of-measurement	conformance	  Units of Measurement
+number-formatting	conformance	  Number Formatting
+date-formatting	conformance	  Date Formatting
+collation	conformance	  Collation
+grammar	conformance	  Grammar
+miscellaneous	conformance	  Miscellaneous
+customization	introduction	  Customization
+omitting-data	customization	  Omitting data
+adding-data	customization	  Adding data
+overriding-data	customization	  Overriding data
+testing	customization	  Testing
+ebnf	introduction	  EBNF
+what-is-a-locale	unicode-common-locale-data-rules-cldr-part-1-core	 What is a Locale? 
+unicode-language-and-locale-identifiers	unicode-common-locale-data-rules-cldr-part-1-core	 Unicode Language and Locale Identifiers 
+unicode-language-identifier	unicode-language-and-locale-identifiers	    Unicode Language Identifier  
+unicode-locale-identifier	unicode-language-and-locale-identifiers	    Unicode Locale Identifier  
+canonical-unicode-locale-identifiers	unicode-locale-identifier	 Canonical Unicode Locale Identifiers 
+bcp-47-conformance	unicode-language-and-locale-identifiers	 BCP 47 Conformance 
+bcp-47-language-tag-conversion	bcp-47-conformance	 BCP 47 Language Tag Conversion 
+table-bcp-47-language-tag-to-unicode-bcp-47-locale-identifier-examples	bcp-47-language-tag-conversion	 Unicode Locale Identifier: CLDR to BCP 47 
+unicode-locale-identifier-bcp-47-to-cldr	bcp-47-language-tag-conversion	 Unicode Locale Identifier: BCP 47 to CLDR 
+truncation	bcp-47-language-tag-conversion	  Truncation
+language-identifier-field-definitions	unicode-language-and-locale-identifiers	   Language Identifier Field Definitions 
+unicode_language_subtag-also-known-as-a-unicode-base-language-code	language-identifier-field-definitions	  unicode_language_subtag   (also known as a  Unicode base language code )
+unicode-script-subtag-also-known-as-a-unicode-script-code	language-identifier-field-definitions	  unicode_script_subtag   (also known as a  Unicode script code )
+unicode_region_subtag-also-known-as-a-unicode-region-code-or-a-unicode-territory-code	language-identifier-field-definitions	  unicode_region_subtag   (also known as a  Unicode region code,  or a  Unicode territory code )
+unicode_variant_subtag-also-known-as-a-unicode-language-variant-code	language-identifier-field-definitions	  unicode_variant_subtag   (also known as a  Unicode language variant code )
+special-codes	unicode-language-and-locale-identifiers	 Special Codes 
+unknown-or-invalid-identifiers	special-codes	 Unknown or Invalid Identifiers 
+numeric-codes	special-codes	 Numeric Codes 
+private-use-codes	special-codes	 Private Use Codes 
+special-script-codes	unicode-language-and-locale-identifiers	  Special Script Codes
+unicode-bcp-47-u-extension	unicode-language-and-locale-identifiers	 Unicode BCP 47 U Extension 
+key-and-type-definitions	unicode-bcp-47-u-extension	 Key And Type Definitions 
+unicode-calendar-identifier	key-and-type-definitions	  Unicode Calendar Identifier
+unicode-currency-format-identifier	key-and-type-definitions	  Unicode Currency Format Identifier
+unicode-collation-identifier	key-and-type-definitions	  Unicode Collation Identifier
+unicode-currency-identifier	key-and-type-definitions	  Unicode Currency Identifier
+unicode-dictionary-break-exclusion-identifier	key-and-type-definitions	  Unicode Dictionary Break Exclusion Identifier
+unicode-emoji-presentation-style-identifier	key-and-type-definitions	  Unicode Emoji Presentation Style Identifier
+unicode-first-day-identifier	key-and-type-definitions	  Unicode First Day Identifier
+unicode-hour-cycle-identifier	key-and-type-definitions	  Unicode Hour Cycle Identifier
+unicode-line-break-style-identifier	key-and-type-definitions	  Unicode Line Break Style Identifier
+unicode-line-break-word-identifier	key-and-type-definitions	  Unicode Line Break Word Identifier
+unicode-measurement-system-identifier	key-and-type-definitions	  Unicode Measurement System Identifier
+measurement-unit-preference-override	key-and-type-definitions	  Measurement Unit Preference Override
+unicode-number-system-identifier	key-and-type-definitions	  Unicode Number System Identifier
+region-override	key-and-type-definitions	  Region Override
+unicode-subdivision-identifier	key-and-type-definitions	  Unicode Subdivision Identifier
+unicode-sentence-break-suppressions-identifier	key-and-type-definitions	  Unicode Sentence Break Suppressions Identifier
+unicode-timezone-identifier	key-and-type-definitions	  Unicode Timezone Identifier
+unicode-variant-identifier	key-and-type-definitions	  Unicode Variant Identifier
+numbering-system-data	unicode-bcp-47-u-extension	   Numbering System Data 
+time-zone-identifiers	unicode-bcp-47-u-extension	 Time Zone Identifiers 
+u-extension-data-files	unicode-bcp-47-u-extension	   U Extension Data Files 
+codepoints	u-extension-data-files	 CODEPOINTS 
+reorder-code	u-extension-data-files	 REORDER_CODE 
+rg-key-value	u-extension-data-files	 RG_KEY_VALUE 
+script-code	u-extension-data-files	 SCRIPT_CODE 
+subdivision-code	u-extension-data-files	 SUBDIVISION_CODE 
+private-use	u-extension-data-files	 PRIVATE_USE 
+subdivision-codes	unicode-bcp-47-u-extension	   Subdivision Codes 
+validity	subdivision-codes	 Validity 
+unicode-bcp-47-t-extension	unicode-language-and-locale-identifiers	 Unicode BCP 47 T Extension 
+t-extension-data-files	unicode-bcp-47-t-extension	   T Extension Data Files 
+compatibility-with-older-identifiers	unicode-language-and-locale-identifiers	 Compatibility with Older Identifiers 
+old-locale-extension-syntax	compatibility-with-older-identifiers	 Old Locale Extension Syntax 
+legacy-variants	compatibility-with-older-identifiers	 Legacy Variants 
+relation-to-openi18n	compatibility-with-older-identifiers	 Relation to OpenI18n 
+transmitting-locale-information	unicode-language-and-locale-identifiers	 Transmitting Locale Information 
+message-formatting-and-exceptions	transmitting-locale-information	 Message Formatting and Exceptions 
+unicode-language-and-locale-ids	unicode-language-and-locale-identifiers	   Unicode Language and Locale IDs 
+written-language	unicode-language-and-locale-ids	 Written Language 
+hybrid-locale-identifiers	unicode-language-and-locale-ids	   Hybrid Locale Identifiers 
+validity-data	unicode-language-and-locale-identifiers	 Validity Data 
+locale-inheritance-and-matching	unicode-common-locale-data-rules-cldr-part-1-core	   Locale Inheritance and Matching 
+lookup	locale-inheritance-and-matching	 Lookup 
+bundle-vs-item-lookup	lookup	 Bundle vs Item Lookup 
+lateral-inheritance	lookup	 Lateral Inheritance 
+inheritance-marker	lookup	  Inheritance Marker
+parent-locales	lookup	 Parent Locales 
+region-priority-inheritance	lookup	   Region-Priority Inheritance 
+inheritance-and-validity	locale-inheritance-and-matching	 Inheritance and Validity 
+definitions	inheritance-and-validity	 Definitions 
+resolved-data-file	inheritance-and-validity	 Resolved Data File 
+valid-data	inheritance-and-validity	 Valid Data 
+checking-for-draft-status	inheritance-and-validity	 Checking for Draft Status 
+keyword-and-default-resolution	inheritance-and-validity	 Keyword and Default Resolution 
+inheritance-vs-related-information	inheritance-and-validity	   Inheritance vs Related Information 
+likely-subtags	locale-inheritance-and-matching	 Likely Subtags 
+language-matching	locale-inheritance-and-matching	   Language Matching 
+language-matching-variables	language-matching	  Language Matching Variables
+$maghreb	unicode-common-locale-data-rules-cldr-part-1-core	 XML Format 
+common-elements	$maghreb	 Common Elements 
+element-special	common-elements	   Element special 
+sample-special-elements	element-special	 Sample Special Elements 
+element-alias	common-elements	   Element alias 
+table-inheritance-with-sourcelocale	common-elements	 Element displayName 
+escaping-characters	common-elements	 Escaping Characters 
+common-attributes	$maghreb	 Common Attributes 
+attribute-type	common-attributes	 Attribute type 
+attribute-draft	common-attributes	 Attribute draft 
+attribute-alt	common-attributes	   Attribute alt 
+attribute-references	common-attributes	   Attribute references 
+common-structures	$maghreb	 Common Structures 
+date-and-date-ranges	common-structures	   Date and Date Ranges 
+text-directionality	common-structures	 Text Directionality 
+unicode-sets	common-structures	 Unicode Sets 
+unicodeset-syntax	unicode-sets	  UnicodeSet syntax
+syntax-special-case-examples	unicodeset-syntax	  Syntax Special Case Examples
+lists-of-code-points	unicode-sets	 Lists of Code Points 
+backslash-escapes	unicode-sets	 Backslash Escapes 
+unicode-properties	unicode-sets	 Unicode Properties 
+boolean-operations	unicode-sets	 Boolean Operations 
+variables-in-unicodesets	unicode-sets	 Variables in UnicodeSets 
+unicodeset-examples	unicode-sets	 UnicodeSet Examples 
+string-range	common-structures	 String Range 
+identity-elements	$maghreb	 Identity Elements 
+valid-attribute-values	$maghreb	 Valid Attribute Values 
+canonical-form	$maghreb	 Canonical Form 
+content	canonical-form	 Content 
+ordering	canonical-form	 Ordering 
+comments	canonical-form	 Comments 
+dtd-annotations	$maghreb	 DTD Annotations 
+property-data	unicode-common-locale-data-rules-cldr-part-1-core	 Property Data 
+script-metadata	property-data	 Script Metadata 
+extended-pictographic	property-data	 Extended Pictographic 
+labelstxt	property-data	 Labels.txt 
+segmentation-tests	property-data	 Segmentation Tests 
+issues-in-formatting-and-parsing	unicode-common-locale-data-rules-cldr-part-1-core	   Issues in Formatting and Parsing 
+lenient-parsing	issues-in-formatting-and-parsing	 Lenient Parsing 
+motivation	lenient-parsing	 Motivation 
+loose-matching	lenient-parsing	 Loose Matching 
+handling-invalid-patterns	issues-in-formatting-and-parsing	   Handling Invalid Patterns 
+data-size-reduction	unicode-common-locale-data-rules-cldr-part-1-core	   Data Size Reduction 
+vertical-slicing	data-size-reduction	 Vertical Slicing 
+horizontal-slicing	data-size-reduction	 Horizontal Slicing 
+annex-a-deprecated-structure	unicode-common-locale-data-rules-cldr-part-1-core	   Annex A Deprecated Structure 
+a1-element-fallback	annex-a-deprecated-structure	 A.1 Element fallback 
+a2-bcp-47-keyword-mapping	annex-a-deprecated-structure	 A.2 BCP 47 Keyword Mapping 
+a3-choice-patterns	annex-a-deprecated-structure	 A.3 Choice Patterns 
+a4-element-default	annex-a-deprecated-structure	 A.4 Element default 
+a5-deprecated-common-attributes	annex-a-deprecated-structure	 A.5 Deprecated Common Attributes 
+a51-attribute-standard	a5-deprecated-common-attributes	 A.5.1 Attribute standard 
+a52-attribute-draft-in-non-leaf-elements	a5-deprecated-common-attributes	 A.5.2 Attribute draft in non-leaf elements 
+a6-element-base	annex-a-deprecated-structure	 A.6 Element base 
+a7-element-rules	annex-a-deprecated-structure	 A.7 Element rules 
+a8-deprecated-subelements-of-dates	annex-a-deprecated-structure	 A.8 Deprecated subelements of  <dates>  
+a9-deprecated-subelements-of-calendars	annex-a-deprecated-structure	 A.9 Deprecated subelements of  <calendars>  
+a10-deprecated-subelements-of-timezonenames	annex-a-deprecated-structure	 A.10 Deprecated subelements of  <timeZoneNames>  
+a11-deprecated-subelements-of-zone-and-metazone	annex-a-deprecated-structure	 A.11 Deprecated subelements of  <zone>  and  <metazone>  
+a12-renamed-attribute-values-for-contexttransformusage-element	annex-a-deprecated-structure	 A.12 Renamed attribute values for  <contextTransformUsage>  element 
+a13-deprecated-subelements-of-segmentations	annex-a-deprecated-structure	 A.13 Deprecated subelements of  <segmentations>  
+a14-element-cp	annex-a-deprecated-structure	 A.14 Element cp 
+a15-attribute-validsublocales	annex-a-deprecated-structure	 A.15 Attribute validSubLocales 
+a16-elements-postalcodedata-postcoderegex	annex-a-deprecated-structure	 A.16 Elements postalCodeData, postCodeRegex 
+a17-element-telephonecodedata	annex-a-deprecated-structure	 A.17 Element telephoneCodeData 
+a18-deprecated-attribute-of-supplemental-languagedatalanguage	annex-a-deprecated-structure	 A.18 Deprecated attribute of supplemental languageData/language 
+annex-b-links-to-other-parts	unicode-common-locale-data-rules-cldr-part-1-core	   Annex B Links to Other Parts 
+table-part-3-links-numbers-number--currency-formatting	annex-b-links-to-other-parts	Table:  Part 7 Links :  Keyboards  (keyboard mappings)
+annex-c-localeid-canonicalization	unicode-common-locale-data-rules-cldr-part-1-core	 Annex C. LocaleId Canonicalization 
+localeid-definitions	annex-c-localeid-canonicalization	 LocaleId Definitions 
+1-multimap-interpretation	localeid-definitions	 1. Multimap interpretation 
+2-alias-elements	localeid-definitions	 2. Alias elements 
+matches	localeid-definitions	   Matches 
+4-replacement	localeid-definitions	 4. Replacement 
+territory-exception	4-replacement	  Territory Exception
+5-canonicalizing-syntax	localeid-definitions	 5. Canonicalizing Syntax 
+preprocessing	annex-c-localeid-canonicalization	   Preprocessing 
+processing-languageids	annex-c-localeid-canonicalization	   Processing LanguageIds 
+processing-localeids	annex-c-localeid-canonicalization	   Processing LocaleIds 
+optimizations	annex-c-localeid-canonicalization	   Optimizations 
+references	unicode-common-locale-data-rules-cldr-part-1-core	 References 
+acknowledgments	unicode-common-locale-data-rules-cldr-part-1-core	  Acknowledgments
+modifications	unicode-common-locale-data-rules-cldr-part-1-core	  Modifications
+PRODUCTIONS
+PROVISIONS
+canonical-unicode-locale-identifiers	MAY	Moreover, Section 4.5 states that “If more than one variant appears within a tag, processors MAY reorder the variants to obtain better matching behavior or more consistent presentation.” The best practices for internationalization have moved well beyond some of the guidelines and recommendations in BCP 47, especially for language matching and language fallback.
+u-extension-data-files	REQUIRED	<!ELEMENT keyword ( key* )> <!ELEMENT key ( type* )> <!ATTLIST key extension NMTOKEN #IMPLIED> <!ATTLIST key name NMTOKEN #REQUIRED> <!ATTLIST key description CDATA #IMPLIED> <!ATTLIST key deprecated ( true | false ) "false"> <!ATTLIST key preferred NMTOKEN #IMPLIED> <!ATTLIST key alias NMTOKEN #IMPLIED> <!ATTLIST key valueType (single | multiple | incremental | any) #IMPLIED > <!ATTLIST key since CDATA #IMPLIED> <!ELEMENT type EMPTY> <!ATTLIST type name NMTOKEN #REQUIRED> <!ATTLIST type description CDATA #IMPLIED> <!ATTLIST type deprecated ( true | false ) "false"> <!ATTLIST type preferred NMTOKEN #IMPLIED> <!ATTLIST type alias CDATA #IMPLIED> <!ATTLIST type since CDATA #IMPLIED> <!ATTLIST type iana CDATA #IMPLIED > <!ELEMENT attribute EMPTY> <!ATTLIST attribute name NMTOKEN #REQUIRED> <!ATTLIST attribute description CDATA #IMPLIED> <!ATTLIST attribute deprecated ( true | false ) "false"> <!ATTLIST attribute preferred NMTOKEN #IMPLIED> <!ATTLIST attribute since CDATA #IMPLIED> The extension attribute in <key> element specifies the BCP 47 language tag extension type.
+validity-data	REQUIRED	<!ELEMENT idValidity (id*) > <!ELEMENT id ( #PCDATA ) > <!ATTLIST id type NMTOKEN #REQUIRED > <!ATTLIST id idStatus NMTOKEN #REQUIRED > The directory common/validity contains machine-readable data for validating the language, region, script, and variant subtags, as well as currency, subdivisions and measure units.
+parent-locales	REQUIRED	<!ELEMENT parentLocales ( parentLocale* ) > <!ATTLIST parentLocales component NMTOKENS #IMPLIED > <!ELEMENT parentLocale EMPTY > <!ATTLIST parentLocale parent NMTOKEN #REQUIRED > <!ATTLIST parentLocale localeRules NMTOKENS #IMPLIED > <!ATTLIST parentLocale locales NMTOKENS #REQUIRED > When the component does not occur, that is referred to as the ‘main’ component.
+likely-subtags	REQUIRED	<!ELEMENT likelySubtag EMPTY > <!ATTLIST likelySubtag from NMTOKEN #REQUIRED> <!ATTLIST likelySubtag to NMTOKEN #REQUIRED> There are a number of situations where it is useful to be able to find the most likely language, script, or region.
+language-matching	REQUIRED	<!ELEMENT languageMatching ( languageMatches* ) > <!ELEMENT languageMatches ( paradigmLocales*, matchVariable*, languageMatch* ) > <!ATTLIST languageMatches type NMTOKEN #REQUIRED > <!ELEMENT languageMatch EMPTY > <!ATTLIST languageMatch desired CDATA #REQUIRED > <!ATTLIST languageMatch supported CDATA #REQUIRED > <!ATTLIST languageMatch percent NMTOKEN #REQUIRED > <!ATTLIST languageMatch distance NMTOKEN #IMPLIED > <!ATTLIST languageMatch oneway ( true | false ) #IMPLIED > <!ELEMENT languageMatches ( paradigmLocales*, matchVariable*, languageMatch* ) > <!ATTLIST languageMatches type NMTOKEN #REQUIRED > <!ELEMENT paradigmLocales EMPTY > <!ATTLIST paradigmLocales locales NMTOKENS #REQUIRED > Implementers are often faced with the issue of how to match the user's requested locales with their product's supported locales.
+$maghreb	MUST NOT	An element that has value attributes MUST NOT also have have child elements.
+element-alias	REQUIRED	<!ELEMENT alias (special*) > <!ATTLIST alias source NMTOKEN #REQUIRED > <!ATTLIST alias path CDATA #IMPLIED> The contents of any element in root can be replaced by an alias, which points to the path where the data can be found.

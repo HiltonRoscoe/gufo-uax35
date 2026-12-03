@@ -1,0 +1,297 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Same decisions as the spine and
+# docs/clause-map.md. This module imports only the spine.
+# BCP 47 is alignment in ontology/alignment.ttl, not a subclass and not an import.
+# A BCP 47 language tag may contain an extlang or be an irregular grandfathered
+# tag. A Unicode locale identifier may not. root and underscore are not BCP 47.
+# Unicode BCP 47 locale identifiers and Unicode CLDR locale identifiers are not
+# disjoint: an identifier such as "en" is both.
+# RFC 6067 and RFC 6497 are citation only. ukey is narrower than RFC 6067.
+# ukey and tkey are classes in this namespace. Their patterns are disjoint.
+# UAX #15, XPath 1.0, XML, and XML Schema are not constructs of this module.
+
+<https://hiltonroscoe.com/ns/gufo/uax35#identifiers> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language identifiers"@en ;
+    rdfs:comment """
+        Phase 2. Locale-data language, the conformance claim, Unicode language
+        identifiers, Unicode locale identifiers, and the BCP 47 and CLDR
+        constraints on those identifiers. Extension order, duplicate variants,
+        and subtag character length are not axioms. They are named in
+        docs/clause-map.md.
+    """@en .
+
+uax35:hasLanguageSubtag a owl:ObjectProperty ;
+    rdfs:label "has language subtag"@en ;
+    skos:definition "Relates an identifier to a language subtag that occupies the language position."@en ;
+    rdfs:range uax35:LanguageSubtag .
+
+uax35:hasScriptSubtag a owl:ObjectProperty ;
+    rdfs:label "has script subtag"@en ;
+    skos:definition "Relates an identifier to a script subtag."@en ;
+    rdfs:range uax35:ScriptSubtag .
+
+uax35:hasRegionSubtag a owl:ObjectProperty ;
+    rdfs:label "has region subtag"@en ;
+    skos:definition "Relates an identifier to a region subtag. The specification also calls this position a territory."@en ;
+    rdfs:range uax35:RegionSubtag .
+
+uax35:hasVariantSubtag a owl:ObjectProperty ;
+    rdfs:label "has variant subtag"@en ;
+    skos:definition "Relates an identifier to a variant subtag. More than one variant may occur. A repeated variant is a sequence constraint and is not a cardinality axiom."@en ;
+    rdfs:range uax35:VariantSubtag .
+
+uax35:hasLanguageIdentifier a owl:ObjectProperty ;
+    rdfs:label "has language identifier"@en ;
+    skos:definition "Relates a locale identifier to the one language identifier it contains."@en ;
+    rdfs:range uax35:UnicodeLanguageIdentifier .
+
+uax35:hasExtension a owl:ObjectProperty ;
+    rdfs:label "has extension"@en ;
+    skos:definition "Relates a locale identifier to an extension. Order among extensions is a sequence and is not a cardinality axiom."@en ;
+    rdfs:range uax35:LocaleExtension .
+
+uax35:hasKey a owl:ObjectProperty ;
+    rdfs:label "has key"@en ;
+    skos:definition "Relates an extension to a key subtag of that extension."@en .
+
+# ---------------------------------------------------------------------------
+# Language
+# ---------------------------------------------------------------------------
+
+uax35:LocaleDataLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "locale data language"@en ;
+    skos:definition "The rule-set of Unicode Technical Standard #35 for locale identifiers and LDML documents. The publication that states the rules is a different individual."@en ;
+    rdfs:comment "Abstract individual. The host publication defines this language."@en .
+
+uax35:SpecificationConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "specification conformance"@en ;
+    skos:definition "The rule that an implementation which claims conformance names the sections it follows, reads CLDR elements as those sections describe, states which CLDR data it uses, and states when it overrides that data."@en ;
+    rdfs:comment "UAX35-C1. The note in the conformance section replaces UAX35-C2, so C2 is not a second current constraint."@en .
+
+# ---------------------------------------------------------------------------
+# Subtags
+# ---------------------------------------------------------------------------
+
+uax35:LanguageSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "language subtag"@en ;
+    skos:definition "A subtag in the language position, including the special subtag root."@en ;
+    rdfs:comment "Not disjoint with a region subtag. The same two letters can occupy either position. The position, not the character length, chooses the class."@en .
+
+uax35:Bcp47LanguageSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LanguageSubtag ;
+    rdfs:label "BCP 47 language subtag"@en ;
+    skos:definition "A language subtag other than root. root is not a BCP 47 primary language subtag."@en .
+
+uax35:RootSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LanguageSubtag ;
+    owl:disjointWith uax35:Bcp47LanguageSubtag ;
+    rdfs:label "root subtag"@en ;
+    skos:definition "The language subtag root. It marks the base locale data, and it is not a BCP 47 language subtag."@en .
+
+uax35:UndSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:Bcp47LanguageSubtag ;
+    owl:disjointWith uax35:RootSubtag ;
+    rdfs:label "und subtag"@en ;
+    skos:definition "The BCP 47 primary language subtag und. A Unicode CLDR locale identifier uses root in that position instead."@en .
+
+uax35:ScriptSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "script subtag"@en ;
+    skos:definition "A subtag in the script position. A Unicode language identifier may consist of a script subtag and no language subtag."@en .
+
+uax35:RegionSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "region subtag"@en ;
+    skos:definition "A subtag in the region position. The specification also calls this position a territory."@en .
+
+uax35:VariantSubtag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "variant subtag"@en ;
+    skos:definition "A subtag in a variant position. Whether two variant subtags are the same string is a sequence constraint and is not a cardinality axiom."@en .
+
+# ---------------------------------------------------------------------------
+# Identifiers
+# ---------------------------------------------------------------------------
+
+uax35:UnicodeLanguageIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageSubtag ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:LanguageSubtag
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasScriptSubtag ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:ScriptSubtag
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasRegionSubtag ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:RegionSubtag
+    ] ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:unionOf (
+            [
+                a owl:Restriction ;
+                owl:onProperty uax35:hasLanguageSubtag ;
+                owl:someValuesFrom uax35:LanguageSubtag
+            ]
+            [
+                a owl:Restriction ;
+                owl:onProperty uax35:hasScriptSubtag ;
+                owl:someValuesFrom uax35:ScriptSubtag
+            ]
+        )
+    ] ;
+    rdfs:label "Unicode language identifier"@en ;
+    skos:definition "An identifier that is root, or that has a language subtag or a script subtag, with at most one script and at most one region. Variants may repeat as a sequence. Character length is a numeric pattern and is not a cardinality axiom."@en .
+
+uax35:LocaleExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "locale extension"@en ;
+    skos:definition "An extension inside a Unicode locale identifier, distinguished by its singleton."@en .
+
+uax35:UnicodeLocaleExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LocaleExtension ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasKey ;
+        owl:allValuesFrom uax35:UKey
+    ] ;
+    rdfs:label "Unicode locale extension"@en ;
+    skos:definition "The extension whose singleton is u. Its keys are ukey subtags."@en .
+
+uax35:TransformedExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LocaleExtension ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasKey ;
+        owl:allValuesFrom uax35:TKey
+    ] ;
+    rdfs:label "transformed extension"@en ;
+    skos:definition "The extension whose singleton is t. Its keys are tkey subtags."@en .
+
+uax35:PrivateUseExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LocaleExtension ;
+    rdfs:label "private-use extension"@en ;
+    skos:definition "The extension whose singleton is x."@en .
+
+uax35:OtherExtension a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:LocaleExtension ;
+    rdfs:label "other extension"@en ;
+    skos:definition "An extension whose singleton is neither u, t, nor x. Two such extensions with different singletons may both occur. That letter uniqueness is a sequence constraint and is not a cardinality axiom."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        uax35:UnicodeLocaleExtension
+        uax35:TransformedExtension
+        uax35:PrivateUseExtension
+        uax35:OtherExtension
+    ) .
+
+uax35:UKey a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uax35:TKey ;
+    rdfs:label "ukey"@en ;
+    skos:definition "A key of the u extension. The production is narrower than the key syntax of RFC 6067. RFC 6067 is cited and not imported."@en .
+
+uax35:TKey a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "tkey"@en ;
+    skos:definition "A key of the t extension. Its shape, a letter followed by a digit, is disjoint from a ukey. RFC 6497 is cited and not imported."@en .
+
+uax35:UnicodeLocaleIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageIdentifier ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:UnicodeLanguageIdentifier
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasExtension ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:UnicodeLocaleExtension
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasExtension ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:TransformedExtension
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasExtension ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:PrivateUseExtension
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasExtension ;
+        owl:allValuesFrom uax35:LocaleExtension
+    ] ;
+    rdfs:label "Unicode locale identifier"@en ;
+    skos:definition "A locale, in this model: one Unicode language identifier plus extensions. A locale is this identifier, not a second class of data collections. At most one u extension, one t extension, and one x extension occur. Their order is not a cardinality axiom."@en ;
+    rdfs:comment "what-is-a-locale. Not a subclass of a BCP 47 language tag."@en .
+
+uax35:UnicodeBcp47LocaleIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:UnicodeLocaleIdentifier ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageSubtag ;
+        owl:someValuesFrom uax35:Bcp47LanguageSubtag
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageSubtag ;
+        owl:allValuesFrom uax35:Bcp47LanguageSubtag
+    ] ;
+    rdfs:label "Unicode BCP 47 locale identifier"@en ;
+    skos:definition "A Unicode locale identifier whose language subtag is a BCP 47 language subtag. root, a leading script with no language subtag, an extlang, a grandfathered tag, and an initial x are outside this class."@en ;
+    rdfs:comment "Not disjoint with a Unicode CLDR locale identifier."@en .
+
+uax35:UnicodeCldrLocaleIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uax35:UnicodeLocaleIdentifier ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageSubtag ;
+        owl:someValuesFrom [
+            a owl:Class ;
+            owl:intersectionOf (
+                uax35:LanguageSubtag
+                [ a owl:Class ; owl:complementOf uax35:UndSubtag ]
+            )
+        ]
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageSubtag ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:intersectionOf (
+                uax35:LanguageSubtag
+                [ a owl:Class ; owl:complementOf uax35:UndSubtag ]
+            )
+        ]
+    ] ;
+    rdfs:label "Unicode CLDR locale identifier"@en ;
+    skos:definition "A Unicode locale identifier whose language subtag is not und. The CLDR form uses root where BCP 47 uses und."@en ;
+    rdfs:comment "Not disjoint with a Unicode BCP 47 locale identifier. An identifier such as en is both."@en .

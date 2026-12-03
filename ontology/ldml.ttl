@@ -1,0 +1,591 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Same decisions as the spine and
+# docs/clause-map.md. This module imports the spine and the identifiers module.
+# XML document and element are alignment in ontology/alignment.ttl, not subclasses
+# and not imports. An XML element may carry a value attribute and child elements
+# together. An LDML structure element must not.
+# Namespaces in XML are citation only. The special element carries a namespace
+# name. This module declares no namespace class.
+# XPath 1.0 is citation only. Uniqueness of a content path is not an axiom.
+# File-name equality with the identity is not an axiom.
+# The known-and-stable check on an identity is the recorded validity-data leaf.
+
+<https://hiltonroscoe.com/ns/gufo/uax35#ldml> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#> ,
+                <https://hiltonroscoe.com/ns/gufo/uax35#identifiers> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language documents"@en ;
+    rdfs:comment """
+        Phase 3. An LDML document has one ldml root. The root has one identity.
+        The identity is an alias or a description. A description has one version
+        and one language element and identifies one Unicode locale identifier.
+        A structure element does not carry a value attribute together with a
+        child element. The top-level content model after identity is one alias
+        or the optional slots named in the ldml element declaration.
+    """@en .
+
+uax35:hasRoot a owl:ObjectProperty ;
+    rdfs:label "has root"@en ;
+    skos:definition "Relates an LDML document to its root element."@en ;
+    rdfs:range uax35:LdmlRoot .
+
+uax35:hasIdentity a owl:ObjectProperty ;
+    rdfs:label "has identity"@en ;
+    skos:definition "Relates an ldml root to its identity element."@en ;
+    rdfs:range uax35:IdentityElement .
+
+uax35:hasDirectChild a owl:ObjectProperty ;
+    rdfs:label "has direct child"@en ;
+    skos:definition "Relates an ldml root to an element in the content model that follows identity."@en ;
+    rdfs:range uax35:LdmlElement .
+
+uax35:hasChild a owl:ObjectProperty ;
+    rdfs:label "has child"@en ;
+    skos:definition "Relates an element to a child element. No domain: a rule element may have children, and the value-attribute prohibition is stated only on a structure element."@en ;
+    rdfs:range uax35:LdmlElement .
+
+uax35:hasVersionElement a owl:ObjectProperty ;
+    rdfs:label "has version element"@en ;
+    skos:definition "Relates an identity description to its version element. This is not the version attribute of the ldml element."@en ;
+    rdfs:range uax35:VersionElement .
+
+uax35:hasGenerationElement a owl:ObjectProperty ;
+    rdfs:label "has generation element"@en ;
+    skos:definition "Relates an identity description to a generation element."@en ;
+    rdfs:range uax35:GenerationElement .
+
+uax35:hasLanguageElement a owl:ObjectProperty ;
+    rdfs:label "has language element"@en ;
+    skos:definition "Relates an identity description to its language element."@en ;
+    rdfs:range uax35:LanguageElement .
+
+uax35:hasScriptElement a owl:ObjectProperty ;
+    rdfs:label "has script element"@en ;
+    skos:definition "Relates an identity description to a script element."@en ;
+    rdfs:range uax35:ScriptElement .
+
+uax35:hasTerritoryElement a owl:ObjectProperty ;
+    rdfs:label "has territory element"@en ;
+    skos:definition "Relates an identity description to a territory element."@en ;
+    rdfs:range uax35:TerritoryElement .
+
+uax35:hasVariantElement a owl:ObjectProperty ;
+    rdfs:label "has variant element"@en ;
+    skos:definition "Relates an identity description to a variant element. The identity content model allows at most one."@en ;
+    rdfs:range uax35:VariantElement .
+
+uax35:hasIdentityAlias a owl:ObjectProperty ;
+    rdfs:label "has identity alias"@en ;
+    skos:definition "Relates an alias-form identity to its alias element."@en ;
+    rdfs:range uax35:AliasElement .
+
+uax35:identifies a owl:ObjectProperty ;
+    rdfs:label "identifies"@en ;
+    skos:definition "Relates an identity description to the one Unicode locale identifier formed by its language, script, territory, and variant elements. Whether that identifier is known and stable is a lookup in validity data and is not a cardinality axiom."@en ;
+    rdfs:range uax35:UnicodeLocaleIdentifier .
+
+uax35:languageType a owl:ObjectProperty ;
+    rdfs:label "language type"@en ;
+    skos:definition "Relates a language element to the language subtag in its type attribute."@en ;
+    rdfs:range uax35:LanguageSubtag .
+
+uax35:scriptType a owl:ObjectProperty ;
+    rdfs:label "script type"@en ;
+    skos:definition "Relates a script element to the script subtag in its type attribute."@en ;
+    rdfs:range uax35:ScriptSubtag .
+
+uax35:territoryType a owl:ObjectProperty ;
+    rdfs:label "territory type"@en ;
+    skos:definition "Relates a territory element to the region subtag in its type attribute."@en ;
+    rdfs:range uax35:RegionSubtag .
+
+uax35:variantType a owl:ObjectProperty ;
+    rdfs:label "variant type"@en ;
+    skos:definition "Relates a variant element to the variant subtag in its type attribute."@en ;
+    rdfs:range uax35:VariantSubtag .
+
+uax35:versionNumber a owl:DatatypeProperty ;
+    rdfs:label "version number"@en ;
+    skos:definition "The number attribute of a version element."@en ;
+    rdfs:range xsd:string .
+
+uax35:aliasSource a owl:DatatypeProperty ;
+    rdfs:label "alias source"@en ;
+    skos:definition "The source attribute of an alias element."@en ;
+    rdfs:range xsd:string .
+
+uax35:aliasPath a owl:DatatypeProperty ;
+    rdfs:label "alias path"@en ;
+    skos:definition "The optional path attribute of an alias element."@en ;
+    rdfs:range xsd:string .
+
+uax35:namespaceName a owl:DatatypeProperty ;
+    rdfs:label "namespace name"@en ;
+    skos:definition "The namespace name carried by a special element. Namespaces in XML are cited and not imported. This is not a class of that ontology."@en ;
+    rdfs:range xsd:string .
+
+uax35:valueAttribute a owl:DatatypeProperty ;
+    rdfs:label "value attribute"@en ;
+    skos:definition "A value attribute on an element. No domain: the prohibition against combining it with a child applies to a structure element, not to every element."@en ;
+    rdfs:range xsd:string .
+
+# ---------------------------------------------------------------------------
+# Documents and elements
+# ---------------------------------------------------------------------------
+
+uax35:CldrElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "CLDR element"@en ;
+    skos:definition "An element of a CLDR document. The ldml root and the supplemental roots are different subkinds."@en .
+
+uax35:LdmlElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:CldrElement ;
+    owl:disjointWith uax35:SupplementalDataElement ,
+                    uax35:LdmlBcp47Element ,
+                    uax35:KeyboardElement ,
+                    uax35:PlatformElement ;
+    rdfs:label "LDML element"@en ;
+    skos:definition "An element of an LDML document, whose root is ldml."@en .
+
+uax35:LdmlDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasRoot ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:LdmlRoot
+    ] ;
+    rdfs:label "LDML document"@en ;
+    skos:definition "A document whose root element is ldml. Equality of the file name with the identity, and uniqueness of a path to content, are string relations and are not cardinality axioms."@en ;
+    rdfs:comment "Not a subclass of an XML document. Alignment is ontology/alignment.ttl."@en .
+
+uax35:LdmlRoot a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasIdentity ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:IdentityElement
+    ] ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( uax35:AliasedLdml uax35:StructuredLdml )
+    ] ;
+    rdfs:label "ldml root"@en ;
+    skos:definition "The ldml element. It has one identity, then either one alias or the structured slots."@en .
+
+uax35:AliasedLdml a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlRoot ;
+    owl:disjointWith uax35:StructuredLdml ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasDirectChild ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:AliasElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasDirectChild ;
+        owl:allValuesFrom uax35:AliasElement
+    ] ;
+    rdfs:label "aliased ldml"@en ;
+    skos:definition "An ldml root whose content after identity is an alias."@en .
+
+uax35:StructuredLdml a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlRoot ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasDirectChild ;
+        owl:allValuesFrom [
+            a owl:Class ;
+            owl:unionOf (
+                uax35:FallbackElement
+                uax35:LocaleDisplayNamesElement
+                uax35:LayoutElement
+                uax35:ContextTransformsElement
+                uax35:CharactersElement
+                uax35:DelimitersElement
+                uax35:MeasurementElement
+                uax35:DatesElement
+                uax35:NumbersElement
+                uax35:UnitsElement
+                uax35:ListPatternsElement
+                uax35:CollationsElement
+                uax35:PosixElement
+                uax35:SegmentationsElement
+                uax35:RbnfElement
+                uax35:AnnotationsElement
+                uax35:MetadataElement
+                uax35:ReferencesElement
+                uax35:SpecialElement
+            )
+        ]
+    ] ;
+    rdfs:label "structured ldml"@en ;
+    skos:definition "An ldml root whose content after identity is the optional top-level slots. fallback and special may repeat. Each other slot occurs at most once."@en .
+
+uax35:StructureElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    owl:disjointWith uax35:RuleElement ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:complementOf [
+            a owl:Class ;
+            owl:intersectionOf (
+                [
+                    a owl:Restriction ;
+                    owl:onProperty uax35:valueAttribute ;
+                    owl:someValuesFrom xsd:string
+                ]
+                [
+                    a owl:Restriction ;
+                    owl:onProperty uax35:hasChild ;
+                    owl:someValuesFrom uax35:LdmlElement
+                ]
+            )
+        ]
+    ] ;
+    rdfs:label "structure element"@en ;
+    skos:definition "An LDML element that does not carry a value attribute and a child element together. A rule element is the other kind and is not under this prohibition."@en .
+
+uax35:RuleElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "rule element"@en ;
+    skos:definition "An LDML element whose content is a rule block. It is not a structure element. The value-attribute prohibition is not stated of this class."@en .
+
+uax35:SupplementalDataElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:CldrElement ;
+    rdfs:label "supplementalData element"@en ;
+    skos:definition "A supplemental document root named supplementalData. It is not an ldml element."@en .
+
+uax35:LdmlBcp47Element a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:CldrElement ;
+    rdfs:label "ldmlBCP47 element"@en ;
+    skos:definition "A supplemental document root named ldmlBCP47. It is not an ldml element."@en .
+
+uax35:KeyboardElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:CldrElement ;
+    rdfs:label "keyboard element"@en ;
+    skos:definition "A supplemental document root named keyboard. Keyboard files and platform files are distinct roots."@en .
+
+uax35:PlatformElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:CldrElement ;
+    rdfs:label "platform element"@en ;
+    skos:definition "A supplemental document root named platform. It is distinct from a keyboard root."@en .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        uax35:SupplementalDataElement
+        uax35:LdmlBcp47Element
+        uax35:KeyboardElement
+        uax35:PlatformElement
+    ) .
+
+# ---------------------------------------------------------------------------
+# Identity, alias, special
+# ---------------------------------------------------------------------------
+
+uax35:IdentityElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( uax35:IdentityByAlias uax35:IdentityByDescription )
+    ] ;
+    rdfs:label "identity element"@en ;
+    skos:definition "The identity element of an ldml root. It is an alias, or it is a description of one locale identifier."@en .
+
+uax35:IdentityByAlias a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:IdentityElement ;
+    owl:disjointWith uax35:IdentityByDescription ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasIdentityAlias ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:AliasElement
+    ] ;
+    rdfs:label "identity by alias"@en ;
+    skos:definition "An identity whose content is an alias."@en .
+
+uax35:IdentityByDescription a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:IdentityElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasVersionElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:VersionElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasGenerationElement ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:GenerationElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasLanguageElement ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:LanguageElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasScriptElement ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:ScriptElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasTerritoryElement ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:TerritoryElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasVariantElement ;
+        owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:VariantElement
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:identifies ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:UnicodeLocaleIdentifier
+    ] ;
+    rdfs:label "identity by description"@en ;
+    skos:definition "An identity with one version element and one language element, and at most one script, territory, and variant. Together they identify one Unicode locale identifier."@en .
+
+uax35:VersionElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:versionNumber ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:label "version element"@en ;
+    skos:definition "The version element of an identity description. Its number is the file version, not the version attribute of the ldml element."@en .
+
+uax35:GenerationElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "generation element"@en ;
+    skos:definition "The generation element. The specification marks it deprecated. The content model still allows one. It carried a last-modified date."@en .
+
+uax35:LanguageElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:languageType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:LanguageSubtag
+    ] ;
+    rdfs:label "language element"@en ;
+    skos:definition "The language element of an identity. Its type is one language subtag."@en .
+
+uax35:ScriptElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:scriptType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:ScriptSubtag
+    ] ;
+    rdfs:label "script element"@en ;
+    skos:definition "The script element of an identity. Its type is one script subtag."@en .
+
+uax35:TerritoryElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:territoryType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:RegionSubtag
+    ] ;
+    rdfs:label "territory element"@en ;
+    skos:definition "The territory element of an identity. Its type is one region subtag."@en .
+
+uax35:VariantElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:variantType ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass uax35:VariantSubtag
+    ] ;
+    rdfs:label "variant element"@en ;
+    skos:definition "The variant element of an identity. Its type is one variant subtag."@en .
+
+uax35:AliasElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:aliasSource ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:hasChild ;
+        owl:allValuesFrom uax35:SpecialElement
+    ] ;
+    rdfs:label "alias element"@en ;
+    skos:definition "An alias element. source is required. path is optional. A child of an alias is a special element."@en .
+
+uax35:SpecialElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty uax35:namespaceName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
+    rdfs:label "special element"@en ;
+    skos:definition "A special element. It carries one namespace name. Sample elements from other organizations are not this class and are not part of the specification."@en .
+
+# Top-level slots of a structured ldml root. Internal content of each slot
+# belongs to a later part and is not a leaf of this claim.
+
+uax35:FallbackElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "fallback element"@en ;
+    skos:definition "A fallback element. A structured ldml root may contain more than one."@en .
+
+uax35:LocaleDisplayNamesElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "localeDisplayNames element"@en ;
+    skos:definition "The localeDisplayNames slot of a structured ldml root. At most one."@en .
+
+uax35:LayoutElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "layout element"@en ;
+    skos:definition "The layout slot of a structured ldml root. At most one."@en .
+
+uax35:ContextTransformsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "contextTransforms element"@en ;
+    skos:definition "The contextTransforms slot of a structured ldml root. At most one."@en .
+
+uax35:CharactersElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "characters element"@en ;
+    skos:definition "The characters slot of a structured ldml root. At most one."@en .
+
+uax35:DelimitersElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "delimiters element"@en ;
+    skos:definition "The delimiters slot of a structured ldml root. At most one."@en .
+
+uax35:MeasurementElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "measurement element"@en ;
+    skos:definition "The measurement slot of a structured ldml root. At most one."@en .
+
+uax35:DatesElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "dates element"@en ;
+    skos:definition "The dates slot of a structured ldml root. At most one. Date patterns are a later part and are not classes of this module."@en .
+
+uax35:NumbersElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "numbers element"@en ;
+    skos:definition "The numbers slot of a structured ldml root. At most one. Number patterns are a later part and are not classes of this module."@en .
+
+uax35:UnitsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "units element"@en ;
+    skos:definition "The units slot of a structured ldml root. At most one."@en .
+
+uax35:ListPatternsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "listPatterns element"@en ;
+    skos:definition "The listPatterns slot of a structured ldml root. At most one."@en .
+
+uax35:CollationsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "collations element"@en ;
+    skos:definition "The collations slot of a structured ldml root. At most one. Collation rules are a later part and are not classes of this module."@en .
+
+uax35:PosixElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "posix element"@en ;
+    skos:definition "The posix slot of a structured ldml root. At most one."@en .
+
+uax35:SegmentationsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "segmentations element"@en ;
+    skos:definition "The segmentations slot of a structured ldml root. At most one."@en .
+
+uax35:RbnfElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "rbnf element"@en ;
+    skos:definition "The rbnf slot of a structured ldml root. At most one."@en .
+
+uax35:AnnotationsElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "annotations element"@en ;
+    skos:definition "The annotations slot of a structured ldml root. At most one."@en .
+
+uax35:MetadataElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "metadata element"@en ;
+    skos:definition "The metadata slot of a structured ldml root. At most one."@en .
+
+uax35:ReferencesElement a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf uax35:LdmlElement ;
+    rdfs:label "references element"@en ;
+    skos:definition "The references slot of a structured ldml root. At most one. This is an element, not the bibliographic references of the standard."@en .
+
+uax35:StructuredLdml rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:LocaleDisplayNamesElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:LayoutElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:ContextTransformsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:CharactersElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:DelimitersElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:MeasurementElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:DatesElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:NumbersElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:UnitsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:ListPatternsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:CollationsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:PosixElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:SegmentationsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:RbnfElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:AnnotationsElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:MetadataElement ] ,
+    [ a owl:Restriction ; owl:onProperty uax35:hasDirectChild ; owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass uax35:ReferencesElement ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        uax35:LdmlRoot
+        uax35:IdentityElement
+        uax35:VersionElement
+        uax35:GenerationElement
+        uax35:LanguageElement
+        uax35:ScriptElement
+        uax35:TerritoryElement
+        uax35:VariantElement
+        uax35:AliasElement
+        uax35:SpecialElement
+        uax35:FallbackElement
+        uax35:LocaleDisplayNamesElement
+        uax35:LayoutElement
+        uax35:ContextTransformsElement
+        uax35:CharactersElement
+        uax35:DelimitersElement
+        uax35:MeasurementElement
+        uax35:DatesElement
+        uax35:NumbersElement
+        uax35:UnitsElement
+        uax35:ListPatternsElement
+        uax35:CollationsElement
+        uax35:PosixElement
+        uax35:SegmentationsElement
+        uax35:RbnfElement
+        uax35:AnnotationsElement
+        uax35:MetadataElement
+        uax35:ReferencesElement
+    ) .

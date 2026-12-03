@@ -1,0 +1,47 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Edition, before any axiom.
+# CLDR version 49, Unicode Common Locale Data & Rules (CLDR), UTS #35,
+# 2026-10-21, directory tr35-79. The former name Unicode Locale Data Markup
+# Language and the acronym LDML remain names of this publication.
+# No separate corrigendum is in force. Appendix A is part of this edition.
+# The undated latest URL is not the pin.
+#
+# Reference rows, before any axiom. The full table is docs/clause-map.md.
+# Import http://purl.org/nemo/gufo# and https://hiltonroscoe.com/ns/gufo/markup#.
+# Publication, formal language, constraint, and alignsWith stay in markup.
+# This spine does not redeclare alignsWith and does not import
+# https://hiltonroscoe.com/ns/gufo/citation#.
+# BCP 47, XML, Namespaces in XML, XPath 1.0, UAX #15, and XML Schema are
+# citation or alignment. None of those ontologies is imported: each cited
+# edition string differs from the modeled edition.
+# Unicode Standard Version 13.0.0 (2020), DUCET, UTS #18, RFC 6067, RFC 6497,
+# the ISO code lists, UN M.49, Olson/TZ, and UAX #41 are citation only.
+# This spine does not import https://hiltonroscoe.com/ns/gufo/grove#,
+# https://hiltonroscoe.com/ns/gufo/xdm#,
+# https://hiltonroscoe.com/ns/gufo/xpath-functions#,
+# or https://hiltonroscoe.com/ns/gufo/serialization#.
+# No domain class is declared in this module.
+
+<https://hiltonroscoe.com/ns/gufo/uax35#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for CLDR version 49, UTS #35, 2026-10-21, directory tr35-79.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Reference rows are the comment above
+        and docs/clause-map.md. uax35:specQuote is declared and unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+uax35:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed Turtle contains zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
