@@ -1,0 +1,20 @@
+context ParentLocale /* One truncation step, an explicit parent, the nonlikely-script parent, and a component parent. The sets are machine state. They are not gUFO classes and they do not copy an OWL enumeration. */
+
+sets
+  LocaleSource /* One locale identifier whose parent is being chosen. Machine state, not a class. */
+  Step /* Phase or witness values for this development. */
+  Witness /* Enabling conditions named by this development. */
+
+constants
+  waiting
+  finished
+  truncationDue /* The locale still has a subtag that truncation can remove, and no parentLocale element selects it for this component. */
+  listedChild /* A parentLocale element lists this locale for the component being read. */
+  nonlikelyScript /* The locale is lang_script and the script is not the likely script for the language. */
+  componentListed /* The lookup component has its own parentLocale for this locale. */
+
+axioms
+  @cells_Step partition(Step,{waiting},{finished}) /* The values are distinct and exhaust Step. */
+  @cells_Witness partition(Witness,{truncationDue},{listedChild},{nonlikelyScript},{componentListed}) /* Each enabling condition is one distinct witness. */
+
+end

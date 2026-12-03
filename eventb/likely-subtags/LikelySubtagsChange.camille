@@ -1,0 +1,163 @@
+machine LikelySubtagsChange /* Abstract events for likely-subtags. Each event has one after-state. No class is redeclared. */
+
+sees LikelySubtags
+
+variables
+  removeZzzzPhase
+  removeZZPhase
+  likelyWalk
+  fillEmptyPhase
+  macroregionCountryPhase
+  stripTrialPhase
+  reducePhase
+  trialScriptFirstPhase
+
+invariants
+  @typing_removeZzzzPhase removeZzzzPhase∈Step
+  @typing_removeZZPhase removeZZPhase∈Step
+  @typing_likelyWalk likelyWalk∈Walk
+  @typing_fillEmptyPhase fillEmptyPhase∈Step
+  @typing_macroregionCountryPhase macroregionCountryPhase∈Step
+  @typing_stripTrialPhase stripTrialPhase∈Step
+  @typing_reducePhase reducePhase∈Reduce
+  @typing_trialScriptFirstPhase trialScriptFirstPhase∈Step
+
+events
+  event INITIALISATION
+  then
+  @init_removeZzzzPhase removeZzzzPhase ≔ waiting
+  @init_removeZZPhase removeZZPhase ≔ waiting
+  @init_likelyWalk likelyWalk ≔ walkOpen
+  @init_fillEmptyPhase fillEmptyPhase ≔ waiting
+  @init_macroregionCountryPhase macroregionCountryPhase ≔ waiting
+  @init_stripTrialPhase stripTrialPhase ≔ waiting
+  @init_reducePhase reducePhase ≔ reduceOpen
+  @init_trialScriptFirstPhase trialScriptFirstPhase ≔ waiting
+  end
+
+  event removeZzzz /* Add Likely Subtags removes the script code Zzzz when it occurs. */
+  any item mark
+  where
+  @grd_phase removeZzzzPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptZzzz
+  then
+  @act_phase removeZzzzPhase ≔ finished
+  end
+
+  event removeZZ /* Add Likely Subtags removes the region code ZZ when it occurs. */
+  any item mark
+  where
+  @grd_phase removeZZPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionZZ
+  then
+  @act_phase removeZZPhase ≔ finished
+  end
+
+  event returnComplete /* When the language is not und and script and region are both present, Add Likely Subtags returns that triple plus the original variants and extensions and does not consult the table. */
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=fullTriple
+  then
+  @act_phase likelyWalk ≔ walkComplete
+  end
+
+  event lookupHit /* Otherwise the table is searched in the order language-script-region, language-script, language-region, language, and the first listed key is the match. */
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstListedKey
+  then
+  @act_phase likelyWalk ≔ walkHit
+  end
+
+  event lookupMiss /* When none of those four keys is listed, Add Likely Subtags has no match. How that miss is reported is not a single value. */
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noListedKey
+  then
+  @act_phase likelyWalk ≔ walkMiss
+  end
+
+  event fillEmpty /* After a match, a field that is missing or und takes the match field, and any other field stays. Variants and extensions are kept. A macroregion is a separate step. */
+  any item mark
+  where
+  @grd_phase fillEmptyPhase=waiting
+  @grd_also0 likelyWalk=walkHit
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=emptyOrUnd
+  then
+  @act_phase fillEmptyPhase ≔ finished
+  end
+
+  event macroregionCountry /* A macroregion may be replaced by a specific country from the likely-subtag data. That is the stated exception to keeping a nonempty region. */
+  any item mark
+  where
+  @grd_phase macroregionCountryPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macroregion
+  then
+  @act_phase macroregionCountryPhase ≔ finished
+  end
+
+  event stripTrial /* Remove Likely Subtags first maximizes, then drops variants and extensions from that maximization before trying shorter forms. */
+  any item mark
+  where
+  @grd_phase stripTrialPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=maxReady
+  then
+  @act_phase stripTrialPhase ≔ finished
+  end
+
+  event trialRegionFirst /* The default removal tries language, then language plus region, then language plus script, and returns the first trial that maximizes back to the max, with the original variants and extensions. */
+  any item mark
+  where
+  @grd_phase reducePhase=reduceOpen
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionTrialFits
+  then
+  @act_phase reducePhase ≔ reduceTrial
+  end
+
+  event trialNone /* When no trial maximizes back to the max, Remove Likely Subtags returns the max plus the original variants and extensions. */
+  any item mark
+  where
+  @grd_phase reducePhase=reduceOpen
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noTrialFits
+  then
+  @act_phase reducePhase ≔ reduceMax
+  end
+
+  event trialScriptFirst /* The script-favoring removal uses the order language, then language plus script, then language plus region, and returns the first trial that maximizes back to the max. */
+  any item mark
+  where
+  @grd_phase trialScriptFirstPhase=waiting
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptTrialFits
+  then
+  @act_phase trialScriptFirstPhase ≔ finished
+  end
+
+end

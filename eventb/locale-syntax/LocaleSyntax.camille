@@ -1,0 +1,29 @@
+context LocaleSyntax /* Syntax rewrites of a locale identifier. Each event is one step with one after-state. The sets are machine state. They are not gUFO classes and they do not copy an OWL enumeration. */
+
+sets
+  LocaleText /* One locale-identifier text. Machine state, not a class. */
+  Step /* Phase or witness values for this development. */
+  Witness /* Enabling conditions named by this development. */
+
+constants
+  waiting
+  finished
+  sepUnderscore /* The field separator is the underscore. */
+  sepHyphen /* The field separator is the hyphen. */
+  langRoot /* The language subtag is root. */
+  bareUnd /* The language subtag is und and no script, region, or variant is present. */
+  firstScript /* The first subtag is a four-letter script. */
+  scriptInside /* A script subtag inside the language identifier is not in title case. */
+  regionInside /* A region subtag inside the language identifier is not in uppercase. */
+  otherSubtag /* A subtag other than a language-identifier script or region is not in lowercase. */
+  variantsUnsorted /* The variant subtags are not in alphabetical order. */
+  extensionsUnsorted /* The extensions are not in alphabetical order by singleton. */
+  attributesUnsorted /* The attributes are not in alphabetical order. */
+  fieldsUnsorted /* The ufields or tfields are not in alphabetical order by key. */
+  uvalueTrue /* A ufield value is true. A tfield value of true is not this witness. */
+
+axioms
+  @cells_Step partition(Step,{waiting},{finished}) /* The values are distinct and exhaust Step. */
+  @cells_Witness partition(Witness,{sepUnderscore},{sepHyphen},{langRoot},{bareUnd},{firstScript},{scriptInside},{regionInside},{otherSubtag},{variantsUnsorted},{extensionsUnsorted},{attributesUnsorted},{fieldsUnsorted},{uvalueTrue}) /* Each enabling condition is one distinct witness. */
+
+end

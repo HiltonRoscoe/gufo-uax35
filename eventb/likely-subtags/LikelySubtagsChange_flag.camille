@@ -1,0 +1,239 @@
+machine LikelySubtagsChange_flag /* Each abstract event is repeated and raises or clears the flag of its after-state. */
+
+refines LikelySubtagsChange
+
+sees LikelySubtags
+
+variables
+  removeZzzzPhase
+  removeZZPhase
+  likelyWalk
+  fillEmptyPhase
+  macroregionCountryPhase
+  stripTrialPhase
+  reducePhase
+  trialScriptFirstPhase
+  removeZzzzPhase_finished
+  removeZZPhase_finished
+  walkCompleteFlag
+  walkHitFlag
+  walkMissFlag
+  fillEmptyPhase_finished
+  macroregionCountryPhase_finished
+  stripTrialPhase_finished
+  reduceTrialFlag
+  reduceMaxFlag
+  trialScriptFirstPhase_finished
+
+invariants
+  @typing_removeZzzzPhase removeZzzzPhase∈Step
+  @typing_removeZZPhase removeZZPhase∈Step
+  @typing_likelyWalk likelyWalk∈Walk
+  @typing_fillEmptyPhase fillEmptyPhase∈Step
+  @typing_macroregionCountryPhase macroregionCountryPhase∈Step
+  @typing_stripTrialPhase stripTrialPhase∈Step
+  @typing_reducePhase reducePhase∈Reduce
+  @typing_trialScriptFirstPhase trialScriptFirstPhase∈Step
+  @typing_removeZzzzPhase_finished removeZzzzPhase_finished∈BOOL
+  @typing_removeZZPhase_finished removeZZPhase_finished∈BOOL
+  @typing_walkCompleteFlag walkCompleteFlag∈BOOL
+  @typing_walkHitFlag walkHitFlag∈BOOL
+  @typing_walkMissFlag walkMissFlag∈BOOL
+  @typing_fillEmptyPhase_finished fillEmptyPhase_finished∈BOOL
+  @typing_macroregionCountryPhase_finished macroregionCountryPhase_finished∈BOOL
+  @typing_stripTrialPhase_finished stripTrialPhase_finished∈BOOL
+  @typing_reduceTrialFlag reduceTrialFlag∈BOOL
+  @typing_reduceMaxFlag reduceMaxFlag∈BOOL
+  @typing_trialScriptFirstPhase_finished trialScriptFirstPhase_finished∈BOOL
+  @glue_removeZzzzPhase_finished removeZzzzPhase=finished⇔removeZzzzPhase_finished=TRUE /* Gluing invariant. */
+  @glue_removeZZPhase_finished removeZZPhase=finished⇔removeZZPhase_finished=TRUE /* Gluing invariant. */
+  @glue_walkCompleteFlag likelyWalk=walkComplete⇔walkCompleteFlag=TRUE /* Gluing invariant. */
+  @glue_walkHitFlag likelyWalk=walkHit⇔walkHitFlag=TRUE /* Gluing invariant. */
+  @glue_walkMissFlag likelyWalk=walkMiss⇔walkMissFlag=TRUE /* Gluing invariant. */
+  @glue_fillEmptyPhase_finished fillEmptyPhase=finished⇔fillEmptyPhase_finished=TRUE /* Gluing invariant. */
+  @glue_macroregionCountryPhase_finished macroregionCountryPhase=finished⇔macroregionCountryPhase_finished=TRUE /* Gluing invariant. */
+  @glue_stripTrialPhase_finished stripTrialPhase=finished⇔stripTrialPhase_finished=TRUE /* Gluing invariant. */
+  @glue_reduceTrialFlag reducePhase=reduceTrial⇔reduceTrialFlag=TRUE /* Gluing invariant. */
+  @glue_reduceMaxFlag reducePhase=reduceMax⇔reduceMaxFlag=TRUE /* Gluing invariant. */
+  @glue_trialScriptFirstPhase_finished trialScriptFirstPhase=finished⇔trialScriptFirstPhase_finished=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_removeZzzzPhase removeZzzzPhase ≔ waiting
+  @init_removeZZPhase removeZZPhase ≔ waiting
+  @init_likelyWalk likelyWalk ≔ walkOpen
+  @init_fillEmptyPhase fillEmptyPhase ≔ waiting
+  @init_macroregionCountryPhase macroregionCountryPhase ≔ waiting
+  @init_stripTrialPhase stripTrialPhase ≔ waiting
+  @init_reducePhase reducePhase ≔ reduceOpen
+  @init_trialScriptFirstPhase trialScriptFirstPhase ≔ waiting
+  @init_removeZzzzPhase_finished removeZzzzPhase_finished ≔ FALSE
+  @init_removeZZPhase_finished removeZZPhase_finished ≔ FALSE
+  @init_walkCompleteFlag walkCompleteFlag ≔ FALSE
+  @init_walkHitFlag walkHitFlag ≔ FALSE
+  @init_walkMissFlag walkMissFlag ≔ FALSE
+  @init_fillEmptyPhase_finished fillEmptyPhase_finished ≔ FALSE
+  @init_macroregionCountryPhase_finished macroregionCountryPhase_finished ≔ FALSE
+  @init_stripTrialPhase_finished stripTrialPhase_finished ≔ FALSE
+  @init_reduceTrialFlag reduceTrialFlag ≔ FALSE
+  @init_reduceMaxFlag reduceMaxFlag ≔ FALSE
+  @init_trialScriptFirstPhase_finished trialScriptFirstPhase_finished ≔ FALSE
+  end
+
+  event removeZzzz /* Same guards as LikelySubtagsChange.removeZzzz. The flag witnesses the after-state. */
+  refines removeZzzz
+  any item mark
+  where
+  @grd_phase removeZzzzPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptZzzz
+  then
+  @act_phase removeZzzzPhase ≔ finished
+  @act_flag1 removeZzzzPhase_finished ≔ TRUE
+  end
+
+  event removeZZ /* Same guards as LikelySubtagsChange.removeZZ. The flag witnesses the after-state. */
+  refines removeZZ
+  any item mark
+  where
+  @grd_phase removeZZPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionZZ
+  then
+  @act_phase removeZZPhase ≔ finished
+  @act_flag1 removeZZPhase_finished ≔ TRUE
+  end
+
+  event returnComplete /* Same guards as LikelySubtagsChange.returnComplete. The flag witnesses the after-state. */
+  refines returnComplete
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=fullTriple
+  then
+  @act_phase likelyWalk ≔ walkComplete
+  @act_flag1 walkCompleteFlag ≔ TRUE
+  @act_flag2 walkHitFlag ≔ FALSE
+  @act_flag3 walkMissFlag ≔ FALSE
+  end
+
+  event lookupHit /* Same guards as LikelySubtagsChange.lookupHit. The flag witnesses the after-state. */
+  refines lookupHit
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstListedKey
+  then
+  @act_phase likelyWalk ≔ walkHit
+  @act_flag1 walkCompleteFlag ≔ FALSE
+  @act_flag2 walkHitFlag ≔ TRUE
+  @act_flag3 walkMissFlag ≔ FALSE
+  end
+
+  event lookupMiss /* Same guards as LikelySubtagsChange.lookupMiss. The flag witnesses the after-state. */
+  refines lookupMiss
+  any item mark
+  where
+  @grd_phase likelyWalk=walkOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noListedKey
+  then
+  @act_phase likelyWalk ≔ walkMiss
+  @act_flag1 walkCompleteFlag ≔ FALSE
+  @act_flag2 walkHitFlag ≔ FALSE
+  @act_flag3 walkMissFlag ≔ TRUE
+  end
+
+  event fillEmpty /* Same guards as LikelySubtagsChange.fillEmpty. The flag witnesses the after-state. */
+  refines fillEmpty
+  any item mark
+  where
+  @grd_phase fillEmptyPhase=waiting
+  @grd_also0 likelyWalk=walkHit
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=emptyOrUnd
+  then
+  @act_phase fillEmptyPhase ≔ finished
+  @act_flag1 fillEmptyPhase_finished ≔ TRUE
+  end
+
+  event macroregionCountry /* Same guards as LikelySubtagsChange.macroregionCountry. The flag witnesses the after-state. */
+  refines macroregionCountry
+  any item mark
+  where
+  @grd_phase macroregionCountryPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macroregion
+  then
+  @act_phase macroregionCountryPhase ≔ finished
+  @act_flag1 macroregionCountryPhase_finished ≔ TRUE
+  end
+
+  event stripTrial /* Same guards as LikelySubtagsChange.stripTrial. The flag witnesses the after-state. */
+  refines stripTrial
+  any item mark
+  where
+  @grd_phase stripTrialPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=maxReady
+  then
+  @act_phase stripTrialPhase ≔ finished
+  @act_flag1 stripTrialPhase_finished ≔ TRUE
+  end
+
+  event trialRegionFirst /* Same guards as LikelySubtagsChange.trialRegionFirst. The flag witnesses the after-state. */
+  refines trialRegionFirst
+  any item mark
+  where
+  @grd_phase reducePhase=reduceOpen
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionTrialFits
+  then
+  @act_phase reducePhase ≔ reduceTrial
+  @act_flag1 reduceTrialFlag ≔ TRUE
+  @act_flag2 reduceMaxFlag ≔ FALSE
+  end
+
+  event trialNone /* Same guards as LikelySubtagsChange.trialNone. The flag witnesses the after-state. */
+  refines trialNone
+  any item mark
+  where
+  @grd_phase reducePhase=reduceOpen
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noTrialFits
+  then
+  @act_phase reducePhase ≔ reduceMax
+  @act_flag1 reduceTrialFlag ≔ FALSE
+  @act_flag2 reduceMaxFlag ≔ TRUE
+  end
+
+  event trialScriptFirst /* Same guards as LikelySubtagsChange.trialScriptFirst. The flag witnesses the after-state. */
+  refines trialScriptFirst
+  any item mark
+  where
+  @grd_phase trialScriptFirstPhase=waiting
+  @grd_also0 stripTrialPhase=finished
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptTrialFits
+  then
+  @act_phase trialScriptFirstPhase ≔ finished
+  @act_flag1 trialScriptFirstPhase_finished ≔ TRUE
+  end
+
+end

@@ -1,0 +1,248 @@
+machine LanguageMatchChange_flag /* Each abstract event is repeated and raises or clears the flag of its after-state. */
+
+refines LanguageMatchChange
+
+sees LanguageMatch
+
+variables
+  undPhase
+  readyPhase
+  maxPhase
+  distPhase
+  matchWildcardPhase
+  matchOnewayPhase
+  matchEitherPhase
+  expandPhase
+  complementRegionPhase
+  adoptBestPhase
+  undPhase_finished
+  readyPhase_finished
+  maxPhase_finished
+  distFiredFlag
+  matchWildcardPhase_finished
+  matchOnewayPhase_finished
+  matchEitherPhase_finished
+  expandFiredFlag
+  complementRegionPhase_finished
+  adoptBestPhase_finished
+
+invariants
+  @typing_undPhase undPhase∈Step
+  @typing_readyPhase readyPhase∈Step
+  @typing_maxPhase maxPhase∈Step
+  @typing_distPhase distPhase∈Loop
+  @typing_matchWildcardPhase matchWildcardPhase∈Step
+  @typing_matchOnewayPhase matchOnewayPhase∈Step
+  @typing_matchEitherPhase matchEitherPhase∈Step
+  @typing_expandPhase expandPhase∈Loop
+  @typing_complementRegionPhase complementRegionPhase∈Step
+  @typing_adoptBestPhase adoptBestPhase∈Step
+  @typing_undPhase_finished undPhase_finished∈BOOL
+  @typing_readyPhase_finished readyPhase_finished∈BOOL
+  @typing_maxPhase_finished maxPhase_finished∈BOOL
+  @typing_distFiredFlag distFiredFlag∈BOOL
+  @typing_matchWildcardPhase_finished matchWildcardPhase_finished∈BOOL
+  @typing_matchOnewayPhase_finished matchOnewayPhase_finished∈BOOL
+  @typing_matchEitherPhase_finished matchEitherPhase_finished∈BOOL
+  @typing_expandFiredFlag expandFiredFlag∈BOOL
+  @typing_complementRegionPhase_finished complementRegionPhase_finished∈BOOL
+  @typing_adoptBestPhase_finished adoptBestPhase_finished∈BOOL
+  @glue_undPhase_finished undPhase=finished⇔undPhase_finished=TRUE /* Gluing invariant. */
+  @glue_readyPhase_finished readyPhase=finished⇔readyPhase_finished=TRUE /* Gluing invariant. */
+  @glue_maxPhase_finished maxPhase=finished⇔maxPhase_finished=TRUE /* Gluing invariant. */
+  @glue_distFiredFlag distPhase=fired⇔distFiredFlag=TRUE /* Gluing invariant. */
+  @glue_matchWildcardPhase_finished matchWildcardPhase=finished⇔matchWildcardPhase_finished=TRUE /* Gluing invariant. */
+  @glue_matchOnewayPhase_finished matchOnewayPhase=finished⇔matchOnewayPhase_finished=TRUE /* Gluing invariant. */
+  @glue_matchEitherPhase_finished matchEitherPhase=finished⇔matchEitherPhase_finished=TRUE /* Gluing invariant. */
+  @glue_expandFiredFlag expandPhase=fired⇔expandFiredFlag=TRUE /* Gluing invariant. */
+  @glue_complementRegionPhase_finished complementRegionPhase=finished⇔complementRegionPhase_finished=TRUE /* Gluing invariant. */
+  @glue_adoptBestPhase_finished adoptBestPhase=finished⇔adoptBestPhase_finished=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_undPhase undPhase ≔ waiting
+  @init_readyPhase readyPhase ≔ waiting
+  @init_maxPhase maxPhase ≔ waiting
+  @init_distPhase distPhase ≔ idle
+  @init_matchWildcardPhase matchWildcardPhase ≔ waiting
+  @init_matchOnewayPhase matchOnewayPhase ≔ waiting
+  @init_matchEitherPhase matchEitherPhase ≔ waiting
+  @init_expandPhase expandPhase ≔ idle
+  @init_complementRegionPhase complementRegionPhase ≔ waiting
+  @init_adoptBestPhase adoptBestPhase ≔ waiting
+  @init_undPhase_finished undPhase_finished ≔ FALSE
+  @init_readyPhase_finished readyPhase_finished ≔ FALSE
+  @init_maxPhase_finished maxPhase_finished ≔ FALSE
+  @init_distFiredFlag distFiredFlag ≔ FALSE
+  @init_matchWildcardPhase_finished matchWildcardPhase_finished ≔ FALSE
+  @init_matchOnewayPhase_finished matchOnewayPhase_finished ≔ FALSE
+  @init_matchEitherPhase_finished matchEitherPhase_finished ≔ FALSE
+  @init_expandFiredFlag expandFiredFlag ≔ FALSE
+  @init_complementRegionPhase_finished complementRegionPhase_finished ≔ FALSE
+  @init_adoptBestPhase_finished adoptBestPhase_finished ≔ FALSE
+  end
+
+  event keepUnd /* Same guards as LanguageMatchChange.keepUnd. The flag witnesses the after-state. */
+  refines keepUnd
+  any item mark
+  where
+  @grd_phase undPhase=waiting
+  @grd_also0 readyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=desiredUnd
+  then
+  @act_phase undPhase ≔ finished
+  @act_flag1 undPhase_finished ≔ TRUE
+  @act_phase2 readyPhase ≔ finished
+  @act_flag3 readyPhase_finished ≔ TRUE
+  end
+
+  event maximizePair /* Same guards as LanguageMatchChange.maximizePair. The flag witnesses the after-state. */
+  refines maximizePair
+  any item mark
+  where
+  @grd_phase maxPhase=waiting
+  @grd_also0 readyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=desiredLanguage
+  then
+  @act_phase maxPhase ≔ finished
+  @act_flag1 maxPhase_finished ≔ TRUE
+  @act_phase2 readyPhase ≔ finished
+  @act_flag3 readyPhase_finished ≔ TRUE
+  end
+
+  event dropIdentical /* Same guards as LanguageMatchChange.dropIdentical. The flag witnesses the after-state. */
+  refines dropIdentical
+  any item mark
+  where
+  @grd_phase distPhase=idle
+  @grd_also0 readyPhase=finished
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sameSubtag
+  then
+  @act_phase distPhase ≔ fired
+  @act_flag1 distFiredFlag ≔ TRUE
+  end
+
+  event addDistance /* Same guards as LanguageMatchChange.addDistance. The flag witnesses the after-state. */
+  refines addDistance
+  any item mark
+  where
+  @grd_phase distPhase=idle
+  @grd_also0 readyPhase=finished
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rowMatched
+  then
+  @act_phase distPhase ≔ fired
+  @act_flag1 distFiredFlag ≔ TRUE
+  end
+
+  event nextField /* Same guards as LanguageMatchChange.nextField. The flag witnesses the after-state. */
+  refines nextField
+  any item mark
+  where
+  @grd_phase distPhase=fired
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=subtagRemains
+  then
+  @act_phase distPhase ≔ idle
+  @act_flag1 distFiredFlag ≔ FALSE
+  end
+
+  event matchWildcard /* Same guards as LanguageMatchChange.matchWildcard. The flag witnesses the after-state. */
+  refines matchWildcard
+  any item mark
+  where
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=starField
+  then
+  @act_phase matchWildcardPhase ≔ finished
+  @act_flag1 matchWildcardPhase_finished ≔ TRUE
+  end
+
+  event matchOneway /* Same guards as LanguageMatchChange.matchOneway. The flag witnesses the after-state. */
+  refines matchOneway
+  any item mark
+  where
+  @grd_phase matchOnewayPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=onewaySet
+  then
+  @act_phase matchOnewayPhase ≔ finished
+  @act_flag1 matchOnewayPhase_finished ≔ TRUE
+  end
+
+  event matchEither /* Same guards as LanguageMatchChange.matchEither. The flag witnesses the after-state. */
+  refines matchEither
+  any item mark
+  where
+  @grd_phase matchEitherPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=onewayClear
+  then
+  @act_phase matchEitherPhase ≔ finished
+  @act_flag1 matchEitherPhase_finished ≔ TRUE
+  end
+
+  event expandMacro /* Same guards as LanguageMatchChange.expandMacro. The flag witnesses the after-state. */
+  refines expandMacro
+  any item mark
+  where
+  @grd_phase expandPhase=idle
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macroCode
+  then
+  @act_phase expandPhase ≔ fired
+  @act_flag1 expandFiredFlag ≔ TRUE
+  end
+
+  event expandAgain /* Same guards as LanguageMatchChange.expandAgain. The flag witnesses the after-state. */
+  refines expandAgain
+  any item mark
+  where
+  @grd_phase expandPhase=fired
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=nestedMacro
+  then
+  @act_phase expandPhase ≔ idle
+  @act_flag1 expandFiredFlag ≔ FALSE
+  end
+
+  event complementRegion /* Same guards as LanguageMatchChange.complementRegion. The flag witnesses the after-state. */
+  refines complementRegion
+  any item mark
+  where
+  @grd_phase complementRegionPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=variableDefined
+  then
+  @act_phase complementRegionPhase ≔ finished
+  @act_flag1 complementRegionPhase_finished ≔ TRUE
+  end
+
+  event adoptBest /* Same guards as LanguageMatchChange.adoptBest. The flag witnesses the after-state. */
+  refines adoptBest
+  any item mark
+  where
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=closer
+  then
+  @act_phase adoptBestPhase ≔ finished
+  @act_flag1 adoptBestPhase_finished ≔ TRUE
+  end
+
+end

@@ -1,0 +1,196 @@
+machine LocaleSyntaxChange /* Abstract events for locale-syntax. Each event has one after-state. No class is redeclared. */
+
+sees LocaleSyntax
+
+variables
+  hyphenatePhase
+  underscorePhase
+  rootToUndPhase
+  undToRootPhase
+  prependScriptPhase
+  titleScriptPhase
+  upperRegionPhase
+  lowerOtherPhase
+  orderVariantsPhase
+  orderExtensionsPhase
+  orderAttributesPhase
+  orderFieldsPhase
+  removeUvalueTruePhase
+
+invariants
+  @typing_hyphenatePhase hyphenatePhase∈Step
+  @typing_underscorePhase underscorePhase∈Step
+  @typing_rootToUndPhase rootToUndPhase∈Step
+  @typing_undToRootPhase undToRootPhase∈Step
+  @typing_prependScriptPhase prependScriptPhase∈Step
+  @typing_titleScriptPhase titleScriptPhase∈Step
+  @typing_upperRegionPhase upperRegionPhase∈Step
+  @typing_lowerOtherPhase lowerOtherPhase∈Step
+  @typing_orderVariantsPhase orderVariantsPhase∈Step
+  @typing_orderExtensionsPhase orderExtensionsPhase∈Step
+  @typing_orderAttributesPhase orderAttributesPhase∈Step
+  @typing_orderFieldsPhase orderFieldsPhase∈Step
+  @typing_removeUvalueTruePhase removeUvalueTruePhase∈Step
+
+events
+  event INITIALISATION
+  then
+  @init_hyphenatePhase hyphenatePhase ≔ waiting
+  @init_underscorePhase underscorePhase ≔ waiting
+  @init_rootToUndPhase rootToUndPhase ≔ waiting
+  @init_undToRootPhase undToRootPhase ≔ waiting
+  @init_prependScriptPhase prependScriptPhase ≔ waiting
+  @init_titleScriptPhase titleScriptPhase ≔ waiting
+  @init_upperRegionPhase upperRegionPhase ≔ waiting
+  @init_lowerOtherPhase lowerOtherPhase ≔ waiting
+  @init_orderVariantsPhase orderVariantsPhase ≔ waiting
+  @init_orderExtensionsPhase orderExtensionsPhase ≔ waiting
+  @init_orderAttributesPhase orderAttributesPhase ≔ waiting
+  @init_orderFieldsPhase orderFieldsPhase ≔ waiting
+  @init_removeUvalueTruePhase removeUvalueTruePhase ≔ waiting
+  end
+
+  event hyphenate /* Where a locale identifier uses the underscore as its field separator, canonical form, the CLDR-to-BCP-47 conversion, and Annex C replace that separator with the hyphen. */
+  any item mark
+  where
+  @grd_phase hyphenatePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sepUnderscore
+  then
+  @act_phase hyphenatePhase ≔ finished
+  end
+
+  event underscore /* The BCP-47-to-CLDR conversion replaces each hyphen separator with an underscore. */
+  any item mark
+  where
+  @grd_phase underscorePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sepHyphen
+  then
+  @act_phase underscorePhase ≔ finished
+  end
+
+  event rootToUnd /* The CLDR-to-BCP-47 conversion replaces the language subtag root with und. */
+  any item mark
+  where
+  @grd_phase rootToUndPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=langRoot
+  then
+  @act_phase rootToUndPhase ≔ finished
+  end
+
+  event undToRoot /* The BCP-47-to-CLDR conversion replaces und with root only when no script, region, or variant is present. und-US is not this case. */
+  any item mark
+  where
+  @grd_phase undToRootPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=bareUnd
+  then
+  @act_phase undToRootPhase ≔ finished
+  end
+
+  event prependScript /* Canonical syntax starts with a language subtag. Annex C and the CLDR-to-BCP-47 conversion prepend und when the first subtag is a four-letter script. */
+  any item mark
+  where
+  @grd_phase prependScriptPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstScript
+  then
+  @act_phase prependScriptPhase ≔ finished
+  end
+
+  event titleScript /* A script subtag inside the language identifier is put into title case. A script subtag outside that identifier is not this step. */
+  any item mark
+  where
+  @grd_phase titleScriptPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptInside
+  then
+  @act_phase titleScriptPhase ≔ finished
+  end
+
+  event upperRegion /* A region subtag inside the language identifier is put into uppercase. */
+  any item mark
+  where
+  @grd_phase upperRegionPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionInside
+  then
+  @act_phase upperRegionPhase ≔ finished
+  end
+
+  event lowerOther /* Every subtag other than a language-identifier script or region is put into lowercase. The note that latn and final are not title case is this step. */
+  any item mark
+  where
+  @grd_phase lowerOtherPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=otherSubtag
+  then
+  @act_phase lowerOtherPhase ≔ finished
+  end
+
+  event orderVariants /* Variant subtags are put into alphabetical order. That order is the canonical order; the BCP 47 importance order is not used. */
+  any item mark
+  where
+  @grd_phase orderVariantsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=variantsUnsorted
+  then
+  @act_phase orderVariantsPhase ≔ finished
+  end
+
+  event orderExtensions /* Extensions are put into alphabetical order by their singleton. */
+  any item mark
+  where
+  @grd_phase orderExtensionsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=extensionsUnsorted
+  then
+  @act_phase orderExtensionsPhase ≔ finished
+  end
+
+  event orderAttributes /* Attributes are put into alphabetical order. */
+  any item mark
+  where
+  @grd_phase orderAttributesPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=attributesUnsorted
+  then
+  @act_phase orderAttributesPhase ≔ finished
+  end
+
+  event orderFields /* ufields and tfields are put into alphabetical order by key, inside their own extension. */
+  any item mark
+  where
+  @grd_phase orderFieldsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=fieldsUnsorted
+  then
+  @act_phase orderFieldsPhase ≔ finished
+  end
+
+  event removeUvalueTrue /* A ufield value true is removed. Both the canonical-syntax section and Annex C require that removal. */
+  any item mark
+  where
+  @grd_phase removeUvalueTruePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=uvalueTrue
+  then
+  @act_phase removeUvalueTruePhase ≔ finished
+  end
+
+end

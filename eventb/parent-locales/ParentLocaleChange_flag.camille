@@ -1,0 +1,95 @@
+machine ParentLocaleChange_flag /* Each abstract event is repeated and raises or clears the flag of its after-state. */
+
+refines ParentLocaleChange
+
+sees ParentLocale
+
+variables
+  truncatePhase
+  namedParentPhase
+  nonlikelyRootPhase
+  componentParentPhase
+  truncatePhase_finished
+  namedParentPhase_finished
+  nonlikelyRootPhase_finished
+  componentParentPhase_finished
+
+invariants
+  @typing_truncatePhase truncatePhase∈Step
+  @typing_namedParentPhase namedParentPhase∈Step
+  @typing_nonlikelyRootPhase nonlikelyRootPhase∈Step
+  @typing_componentParentPhase componentParentPhase∈Step
+  @typing_truncatePhase_finished truncatePhase_finished∈BOOL
+  @typing_namedParentPhase_finished namedParentPhase_finished∈BOOL
+  @typing_nonlikelyRootPhase_finished nonlikelyRootPhase_finished∈BOOL
+  @typing_componentParentPhase_finished componentParentPhase_finished∈BOOL
+  @glue_truncatePhase_finished truncatePhase=finished⇔truncatePhase_finished=TRUE /* Gluing invariant. */
+  @glue_namedParentPhase_finished namedParentPhase=finished⇔namedParentPhase_finished=TRUE /* Gluing invariant. */
+  @glue_nonlikelyRootPhase_finished nonlikelyRootPhase=finished⇔nonlikelyRootPhase_finished=TRUE /* Gluing invariant. */
+  @glue_componentParentPhase_finished componentParentPhase=finished⇔componentParentPhase_finished=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_truncatePhase truncatePhase ≔ waiting
+  @init_namedParentPhase namedParentPhase ≔ waiting
+  @init_nonlikelyRootPhase nonlikelyRootPhase ≔ waiting
+  @init_componentParentPhase componentParentPhase ≔ waiting
+  @init_truncatePhase_finished truncatePhase_finished ≔ FALSE
+  @init_namedParentPhase_finished namedParentPhase_finished ≔ FALSE
+  @init_nonlikelyRootPhase_finished nonlikelyRootPhase_finished ≔ FALSE
+  @init_componentParentPhase_finished componentParentPhase_finished ≔ FALSE
+  end
+
+  event truncate /* Same guards as ParentLocaleChange.truncate. The flag witnesses the after-state. */
+  refines truncate
+  any item mark
+  where
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=truncationDue
+  then
+  @act_phase truncatePhase ≔ finished
+  @act_flag1 truncatePhase_finished ≔ TRUE
+  end
+
+  event namedParent /* Same guards as ParentLocaleChange.namedParent. The flag witnesses the after-state. */
+  refines namedParent
+  any item mark
+  where
+  @grd_phase namedParentPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=listedChild
+  then
+  @act_phase namedParentPhase ≔ finished
+  @act_flag1 namedParentPhase_finished ≔ TRUE
+  end
+
+  event nonlikelyRoot /* Same guards as ParentLocaleChange.nonlikelyRoot. The flag witnesses the after-state. */
+  refines nonlikelyRoot
+  any item mark
+  where
+  @grd_phase nonlikelyRootPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=nonlikelyScript
+  then
+  @act_phase nonlikelyRootPhase ≔ finished
+  @act_flag1 nonlikelyRootPhase_finished ≔ TRUE
+  end
+
+  event componentParent /* Same guards as ParentLocaleChange.componentParent. The flag witnesses the after-state. */
+  refines componentParent
+  any item mark
+  where
+  @grd_phase componentParentPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=componentListed
+  then
+  @act_phase componentParentPhase ≔ finished
+  @act_flag1 componentParentPhase_finished ≔ TRUE
+  end
+
+end

@@ -1,0 +1,69 @@
+machine ParentLocaleChange /* Abstract events for parent-locales. Each event has one after-state. No class is redeclared. */
+
+sees ParentLocale
+
+variables
+  truncatePhase
+  namedParentPhase
+  nonlikelyRootPhase
+  componentParentPhase
+
+invariants
+  @typing_truncatePhase truncatePhase∈Step
+  @typing_namedParentPhase namedParentPhase∈Step
+  @typing_nonlikelyRootPhase nonlikelyRootPhase∈Step
+  @typing_componentParentPhase componentParentPhase∈Step
+
+events
+  event INITIALISATION
+  then
+  @init_truncatePhase truncatePhase ≔ waiting
+  @init_namedParentPhase namedParentPhase ≔ waiting
+  @init_nonlikelyRootPhase nonlikelyRootPhase ≔ waiting
+  @init_componentParentPhase componentParentPhase ≔ waiting
+  end
+
+  event truncate /* Default inheritance drops the u and t extensions, drops the last subtag, and restores those extensions. The step repeats while a removable subtag remains and no parentLocale override applies. */
+  any item mark
+  where
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=truncationDue
+  then
+  @act_phase truncatePhase ≔ finished
+  end
+
+  event namedParent /* When a parentLocale element lists the locale, the parent is that element's parent rather than the truncation. */
+  any item mark
+  where
+  @grd_phase namedParentPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=listedChild
+  then
+  @act_phase namedParentPhase ≔ finished
+  end
+
+  event nonlikelyRoot /* localeRules nonlikelyScript selects every lang_script whose script is not the likely script, and the parent of that selection is root. */
+  any item mark
+  where
+  @grd_phase nonlikelyRootPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=nonlikelyScript
+  then
+  @act_phase nonlikelyRootPhase ≔ finished
+  end
+
+  event componentParent /* A component-specific parentLocale supplies the parent for that component. It is not merged into the main parent chain. */
+  any item mark
+  where
+  @grd_phase componentParentPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=componentListed
+  then
+  @act_phase componentParentPhase ≔ finished
+  end
+
+end

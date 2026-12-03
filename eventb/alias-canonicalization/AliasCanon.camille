@@ -1,0 +1,51 @@
+context AliasCanon /* Annex C alias, legacy, and extension rewrites. The rule loop alternates applied and open. The sets are machine state. They are not gUFO classes and they do not copy an OWL enumeration. */
+
+sets
+  LocaleSource /* One source locale identifier being canonicalized. Machine state, not a class. */
+  RuleSource /* One alias or legacy rule. Machine state, not a class. */
+  Step /* Phase or witness values for this development. */
+  Branch /* Phase or witness values for this development. */
+  Round /* Phase or witness values for this development. */
+  TerritoryChoice /* Phase or witness values for this development. */
+  Witness /* Enabling conditions named by this development. */
+
+constants
+  waiting
+  finished
+  branchOpen
+  branchLegacy
+  branchExtlang
+  branchPrivate
+  roundOpen
+  roundApplied
+  roundReturned
+  territoryOpen
+  territoryLikely
+  territoryFirst
+  legacyType /* After syntax canonicalization, the source equals a legacy-rule type. */
+  extlangNotLegacy /* An extlang is present and the source is not a legacy-rule type. */
+  privateTail /* The first subtag is x, the source is not a legacy-rule type, and no extlang is present. */
+  typeCovered /* Every field of the rule type is a subset of the same source field. */
+  typeNotCovered /* Some field of the rule type is not a subset of the same source field. */
+  firstMatchNonempty /* Syntax is already canonical, this is the first matching rule, and the type field is not empty. */
+  firstMatchFill /* Syntax is already canonical, this is the first matching rule, the type field is empty, the source field is empty, and the replacement field is not. */
+  anotherMatch /* A further alias rule matches the source after one replacement. */
+  noRule /* No alias rule matches the source. */
+  likelyListed /* The field is territory, the replacement has several values, and the likely territory is one of them. */
+  likelyMissing /* The field is territory, the replacement has several values, and the likely territory is not one of them. */
+  rawAliasRule /* An alias rule has not yet had its underscores replaced or its type prefixed. */
+  invalidLanguageAlias /* A languageAlias type is not a valid language identifier. */
+  invalidAliasType /* A rule type is not a valid language identifier. */
+  rulesUnordered /* The alias rules are not yet in the Annex C field order. */
+  tlangPresent /* The language-identifier portion is already canonical and a tlang remains. */
+  aliasName /* A key, type, tfield, or tvalue still carries an alias. */
+  macrolanguage /* The language subtag is a macrolanguage being canonicalized. */
+
+axioms
+  @cells_Step partition(Step,{waiting},{finished}) /* The values are distinct and exhaust Step. */
+  @cells_Branch partition(Branch,{branchOpen},{branchLegacy},{branchExtlang},{branchPrivate}) /* The values are distinct and exhaust Branch. */
+  @cells_Round partition(Round,{roundOpen},{roundApplied},{roundReturned}) /* The values are distinct and exhaust Round. */
+  @cells_TerritoryChoice partition(TerritoryChoice,{territoryOpen},{territoryLikely},{territoryFirst}) /* The values are distinct and exhaust TerritoryChoice. */
+  @cells_Witness partition(Witness,{legacyType},{extlangNotLegacy},{privateTail},{typeCovered},{typeNotCovered},{firstMatchNonempty},{firstMatchFill},{anotherMatch},{noRule},{likelyListed},{likelyMissing},{rawAliasRule},{invalidLanguageAlias},{invalidAliasType},{rulesUnordered},{tlangPresent},{aliasName},{macrolanguage}) /* Each enabling condition is one distinct witness. */
+
+end

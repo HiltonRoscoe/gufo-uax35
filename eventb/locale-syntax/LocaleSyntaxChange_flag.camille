@@ -1,0 +1,276 @@
+machine LocaleSyntaxChange_flag /* Each abstract event is repeated and raises or clears the flag of its after-state. */
+
+refines LocaleSyntaxChange
+
+sees LocaleSyntax
+
+variables
+  hyphenatePhase
+  underscorePhase
+  rootToUndPhase
+  undToRootPhase
+  prependScriptPhase
+  titleScriptPhase
+  upperRegionPhase
+  lowerOtherPhase
+  orderVariantsPhase
+  orderExtensionsPhase
+  orderAttributesPhase
+  orderFieldsPhase
+  removeUvalueTruePhase
+  hyphenatePhase_finished
+  underscorePhase_finished
+  rootToUndPhase_finished
+  undToRootPhase_finished
+  prependScriptPhase_finished
+  titleScriptPhase_finished
+  upperRegionPhase_finished
+  lowerOtherPhase_finished
+  orderVariantsPhase_finished
+  orderExtensionsPhase_finished
+  orderAttributesPhase_finished
+  orderFieldsPhase_finished
+  removeUvalueTruePhase_finished
+
+invariants
+  @typing_hyphenatePhase hyphenatePhase∈Step
+  @typing_underscorePhase underscorePhase∈Step
+  @typing_rootToUndPhase rootToUndPhase∈Step
+  @typing_undToRootPhase undToRootPhase∈Step
+  @typing_prependScriptPhase prependScriptPhase∈Step
+  @typing_titleScriptPhase titleScriptPhase∈Step
+  @typing_upperRegionPhase upperRegionPhase∈Step
+  @typing_lowerOtherPhase lowerOtherPhase∈Step
+  @typing_orderVariantsPhase orderVariantsPhase∈Step
+  @typing_orderExtensionsPhase orderExtensionsPhase∈Step
+  @typing_orderAttributesPhase orderAttributesPhase∈Step
+  @typing_orderFieldsPhase orderFieldsPhase∈Step
+  @typing_removeUvalueTruePhase removeUvalueTruePhase∈Step
+  @typing_hyphenatePhase_finished hyphenatePhase_finished∈BOOL
+  @typing_underscorePhase_finished underscorePhase_finished∈BOOL
+  @typing_rootToUndPhase_finished rootToUndPhase_finished∈BOOL
+  @typing_undToRootPhase_finished undToRootPhase_finished∈BOOL
+  @typing_prependScriptPhase_finished prependScriptPhase_finished∈BOOL
+  @typing_titleScriptPhase_finished titleScriptPhase_finished∈BOOL
+  @typing_upperRegionPhase_finished upperRegionPhase_finished∈BOOL
+  @typing_lowerOtherPhase_finished lowerOtherPhase_finished∈BOOL
+  @typing_orderVariantsPhase_finished orderVariantsPhase_finished∈BOOL
+  @typing_orderExtensionsPhase_finished orderExtensionsPhase_finished∈BOOL
+  @typing_orderAttributesPhase_finished orderAttributesPhase_finished∈BOOL
+  @typing_orderFieldsPhase_finished orderFieldsPhase_finished∈BOOL
+  @typing_removeUvalueTruePhase_finished removeUvalueTruePhase_finished∈BOOL
+  @glue_hyphenatePhase_finished hyphenatePhase=finished⇔hyphenatePhase_finished=TRUE /* Gluing invariant. */
+  @glue_underscorePhase_finished underscorePhase=finished⇔underscorePhase_finished=TRUE /* Gluing invariant. */
+  @glue_rootToUndPhase_finished rootToUndPhase=finished⇔rootToUndPhase_finished=TRUE /* Gluing invariant. */
+  @glue_undToRootPhase_finished undToRootPhase=finished⇔undToRootPhase_finished=TRUE /* Gluing invariant. */
+  @glue_prependScriptPhase_finished prependScriptPhase=finished⇔prependScriptPhase_finished=TRUE /* Gluing invariant. */
+  @glue_titleScriptPhase_finished titleScriptPhase=finished⇔titleScriptPhase_finished=TRUE /* Gluing invariant. */
+  @glue_upperRegionPhase_finished upperRegionPhase=finished⇔upperRegionPhase_finished=TRUE /* Gluing invariant. */
+  @glue_lowerOtherPhase_finished lowerOtherPhase=finished⇔lowerOtherPhase_finished=TRUE /* Gluing invariant. */
+  @glue_orderVariantsPhase_finished orderVariantsPhase=finished⇔orderVariantsPhase_finished=TRUE /* Gluing invariant. */
+  @glue_orderExtensionsPhase_finished orderExtensionsPhase=finished⇔orderExtensionsPhase_finished=TRUE /* Gluing invariant. */
+  @glue_orderAttributesPhase_finished orderAttributesPhase=finished⇔orderAttributesPhase_finished=TRUE /* Gluing invariant. */
+  @glue_orderFieldsPhase_finished orderFieldsPhase=finished⇔orderFieldsPhase_finished=TRUE /* Gluing invariant. */
+  @glue_removeUvalueTruePhase_finished removeUvalueTruePhase=finished⇔removeUvalueTruePhase_finished=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_hyphenatePhase hyphenatePhase ≔ waiting
+  @init_underscorePhase underscorePhase ≔ waiting
+  @init_rootToUndPhase rootToUndPhase ≔ waiting
+  @init_undToRootPhase undToRootPhase ≔ waiting
+  @init_prependScriptPhase prependScriptPhase ≔ waiting
+  @init_titleScriptPhase titleScriptPhase ≔ waiting
+  @init_upperRegionPhase upperRegionPhase ≔ waiting
+  @init_lowerOtherPhase lowerOtherPhase ≔ waiting
+  @init_orderVariantsPhase orderVariantsPhase ≔ waiting
+  @init_orderExtensionsPhase orderExtensionsPhase ≔ waiting
+  @init_orderAttributesPhase orderAttributesPhase ≔ waiting
+  @init_orderFieldsPhase orderFieldsPhase ≔ waiting
+  @init_removeUvalueTruePhase removeUvalueTruePhase ≔ waiting
+  @init_hyphenatePhase_finished hyphenatePhase_finished ≔ FALSE
+  @init_underscorePhase_finished underscorePhase_finished ≔ FALSE
+  @init_rootToUndPhase_finished rootToUndPhase_finished ≔ FALSE
+  @init_undToRootPhase_finished undToRootPhase_finished ≔ FALSE
+  @init_prependScriptPhase_finished prependScriptPhase_finished ≔ FALSE
+  @init_titleScriptPhase_finished titleScriptPhase_finished ≔ FALSE
+  @init_upperRegionPhase_finished upperRegionPhase_finished ≔ FALSE
+  @init_lowerOtherPhase_finished lowerOtherPhase_finished ≔ FALSE
+  @init_orderVariantsPhase_finished orderVariantsPhase_finished ≔ FALSE
+  @init_orderExtensionsPhase_finished orderExtensionsPhase_finished ≔ FALSE
+  @init_orderAttributesPhase_finished orderAttributesPhase_finished ≔ FALSE
+  @init_orderFieldsPhase_finished orderFieldsPhase_finished ≔ FALSE
+  @init_removeUvalueTruePhase_finished removeUvalueTruePhase_finished ≔ FALSE
+  end
+
+  event hyphenate /* Same guards as LocaleSyntaxChange.hyphenate. The flag witnesses the after-state. */
+  refines hyphenate
+  any item mark
+  where
+  @grd_phase hyphenatePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sepUnderscore
+  then
+  @act_phase hyphenatePhase ≔ finished
+  @act_flag1 hyphenatePhase_finished ≔ TRUE
+  end
+
+  event underscore /* Same guards as LocaleSyntaxChange.underscore. The flag witnesses the after-state. */
+  refines underscore
+  any item mark
+  where
+  @grd_phase underscorePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sepHyphen
+  then
+  @act_phase underscorePhase ≔ finished
+  @act_flag1 underscorePhase_finished ≔ TRUE
+  end
+
+  event rootToUnd /* Same guards as LocaleSyntaxChange.rootToUnd. The flag witnesses the after-state. */
+  refines rootToUnd
+  any item mark
+  where
+  @grd_phase rootToUndPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=langRoot
+  then
+  @act_phase rootToUndPhase ≔ finished
+  @act_flag1 rootToUndPhase_finished ≔ TRUE
+  end
+
+  event undToRoot /* Same guards as LocaleSyntaxChange.undToRoot. The flag witnesses the after-state. */
+  refines undToRoot
+  any item mark
+  where
+  @grd_phase undToRootPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=bareUnd
+  then
+  @act_phase undToRootPhase ≔ finished
+  @act_flag1 undToRootPhase_finished ≔ TRUE
+  end
+
+  event prependScript /* Same guards as LocaleSyntaxChange.prependScript. The flag witnesses the after-state. */
+  refines prependScript
+  any item mark
+  where
+  @grd_phase prependScriptPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstScript
+  then
+  @act_phase prependScriptPhase ≔ finished
+  @act_flag1 prependScriptPhase_finished ≔ TRUE
+  end
+
+  event titleScript /* Same guards as LocaleSyntaxChange.titleScript. The flag witnesses the after-state. */
+  refines titleScript
+  any item mark
+  where
+  @grd_phase titleScriptPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=scriptInside
+  then
+  @act_phase titleScriptPhase ≔ finished
+  @act_flag1 titleScriptPhase_finished ≔ TRUE
+  end
+
+  event upperRegion /* Same guards as LocaleSyntaxChange.upperRegion. The flag witnesses the after-state. */
+  refines upperRegion
+  any item mark
+  where
+  @grd_phase upperRegionPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=regionInside
+  then
+  @act_phase upperRegionPhase ≔ finished
+  @act_flag1 upperRegionPhase_finished ≔ TRUE
+  end
+
+  event lowerOther /* Same guards as LocaleSyntaxChange.lowerOther. The flag witnesses the after-state. */
+  refines lowerOther
+  any item mark
+  where
+  @grd_phase lowerOtherPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=otherSubtag
+  then
+  @act_phase lowerOtherPhase ≔ finished
+  @act_flag1 lowerOtherPhase_finished ≔ TRUE
+  end
+
+  event orderVariants /* Same guards as LocaleSyntaxChange.orderVariants. The flag witnesses the after-state. */
+  refines orderVariants
+  any item mark
+  where
+  @grd_phase orderVariantsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=variantsUnsorted
+  then
+  @act_phase orderVariantsPhase ≔ finished
+  @act_flag1 orderVariantsPhase_finished ≔ TRUE
+  end
+
+  event orderExtensions /* Same guards as LocaleSyntaxChange.orderExtensions. The flag witnesses the after-state. */
+  refines orderExtensions
+  any item mark
+  where
+  @grd_phase orderExtensionsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=extensionsUnsorted
+  then
+  @act_phase orderExtensionsPhase ≔ finished
+  @act_flag1 orderExtensionsPhase_finished ≔ TRUE
+  end
+
+  event orderAttributes /* Same guards as LocaleSyntaxChange.orderAttributes. The flag witnesses the after-state. */
+  refines orderAttributes
+  any item mark
+  where
+  @grd_phase orderAttributesPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=attributesUnsorted
+  then
+  @act_phase orderAttributesPhase ≔ finished
+  @act_flag1 orderAttributesPhase_finished ≔ TRUE
+  end
+
+  event orderFields /* Same guards as LocaleSyntaxChange.orderFields. The flag witnesses the after-state. */
+  refines orderFields
+  any item mark
+  where
+  @grd_phase orderFieldsPhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=fieldsUnsorted
+  then
+  @act_phase orderFieldsPhase ≔ finished
+  @act_flag1 orderFieldsPhase_finished ≔ TRUE
+  end
+
+  event removeUvalueTrue /* Same guards as LocaleSyntaxChange.removeUvalueTrue. The flag witnesses the after-state. */
+  refines removeUvalueTrue
+  any item mark
+  where
+  @grd_phase removeUvalueTruePhase=waiting
+  @grd_item item∈LocaleText
+  @grd_mark mark∈Witness
+  @grd_enabled mark=uvalueTrue
+  then
+  @act_phase removeUvalueTruePhase ≔ finished
+  @act_flag1 removeUvalueTruePhase_finished ≔ TRUE
+  end
+
+end

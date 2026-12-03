@@ -1,0 +1,246 @@
+machine AliasCanonChange /* Abstract events for alias-canonicalization. Each event has one after-state. No class is redeclared. */
+
+sees AliasCanon
+
+variables
+  branchPhase
+  aliasMatchPhase
+  aliasMissPhase
+  aliasPhase
+  territoryPhase
+  normalizeRulePhase
+  captureLegacyPhase
+  discardInvalidPhase
+  orderRulesPhase
+  canonicalizeTlangPhase
+  canonicalizeKeyPhase
+  replaceMacrolanguagePhase
+
+invariants
+  @typing_branchPhase branchPhase∈Branch
+  @typing_aliasMatchPhase aliasMatchPhase∈Step
+  @typing_aliasMissPhase aliasMissPhase∈Step
+  @typing_aliasPhase aliasPhase∈Round
+  @typing_territoryPhase territoryPhase∈TerritoryChoice
+  @typing_normalizeRulePhase normalizeRulePhase∈Step
+  @typing_captureLegacyPhase captureLegacyPhase∈Step
+  @typing_discardInvalidPhase discardInvalidPhase∈Step
+  @typing_orderRulesPhase orderRulesPhase∈Step
+  @typing_canonicalizeTlangPhase canonicalizeTlangPhase∈Step
+  @typing_canonicalizeKeyPhase canonicalizeKeyPhase∈Step
+  @typing_replaceMacrolanguagePhase replaceMacrolanguagePhase∈Step
+
+events
+  event INITIALISATION
+  then
+  @init_branchPhase branchPhase ≔ branchOpen
+  @init_aliasMatchPhase aliasMatchPhase ≔ waiting
+  @init_aliasMissPhase aliasMissPhase ≔ waiting
+  @init_aliasPhase aliasPhase ≔ roundOpen
+  @init_territoryPhase territoryPhase ≔ territoryOpen
+  @init_normalizeRulePhase normalizeRulePhase ≔ waiting
+  @init_captureLegacyPhase captureLegacyPhase ≔ waiting
+  @init_discardInvalidPhase discardInvalidPhase ≔ waiting
+  @init_orderRulesPhase orderRulesPhase ≔ waiting
+  @init_canonicalizeTlangPhase canonicalizeTlangPhase ≔ waiting
+  @init_canonicalizeKeyPhase canonicalizeKeyPhase ≔ waiting
+  @init_replaceMacrolanguagePhase replaceMacrolanguagePhase ≔ waiting
+  end
+
+  event legacyReplace /* When the source equals a legacy-rule type, the whole source becomes that rule's replacement. The conversion table's und-x- prefix for a grandfathered tag is that replacement. */
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=legacyType
+  then
+  @act_phase branchPhase ≔ branchLegacy
+  end
+
+  event removeExtlang /* Otherwise, when an extlang is present, that subtag is removed and the language subtag may be adjusted. No other BCP 47 canonicalization step is applied. */
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=extlangNotLegacy
+  then
+  @act_phase branchPhase ≔ branchExtlang
+  end
+
+  event prefixPrivate /* Otherwise, when the first subtag is x, the source is prefixed with und-. The x-abc row of the conversion table is this step. */
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=privateTail
+  then
+  @act_phase branchPhase ≔ branchPrivate
+  end
+
+  event aliasMatch /* A rule matches a source when every source field contains the corresponding type field. Variant order does not matter. und contributes an empty language field. */
+  any item mark
+  where
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=typeCovered
+  then
+  @act_phase aliasMatchPhase ≔ finished
+  end
+
+  event aliasMiss /* A rule does not match when some source field does not contain the corresponding type field. */
+  any item mark
+  where
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=typeNotCovered
+  then
+  @act_phase aliasMissPhase ≔ finished
+  end
+
+  event aliasSubtract /* For a nonempty type field of the first matching rule, the source field becomes the source field without the type field, united with the replacement field. */
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstMatchNonempty
+  then
+  @act_phase aliasPhase ≔ roundApplied
+  end
+
+  event aliasFill /* When the type field is empty, the source field is empty, and the replacement field is not, the source field becomes the replacement field. */
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstMatchFill
+  then
+  @act_phase aliasPhase ≔ roundApplied
+  end
+
+  event repeatRule /* After one replacement the search starts again at the first matching rule. The edition repeats that search until no rule matches. */
+  any item mark
+  where
+  @grd_phase aliasPhase=roundApplied
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=anotherMatch
+  then
+  @act_phase aliasPhase ≔ roundOpen
+  end
+
+  event returnSource /* When no alias rule matches, the source is returned unchanged. */
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noRule
+  then
+  @act_phase aliasPhase ≔ roundReturned
+  end
+
+  event territoryLikely /* When a territory replacement has several values and the likely territory for the language, and script if any, is among them, that likely territory is used. */
+  any item mark
+  where
+  @grd_phase territoryPhase=territoryOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=likelyListed
+  then
+  @act_phase territoryPhase ≔ territoryLikely
+  end
+
+  event territoryFirst /* When a territory replacement has several values and the likely territory is not among them, the first territory in the list is used. */
+  any item mark
+  where
+  @grd_phase territoryPhase=territoryOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=likelyMissing
+  then
+  @act_phase territoryPhase ≔ territoryFirst
+  end
+
+  event normalizeRule /* Loading the supplemental alias data replaces underscores with hyphens and prefixes script, region, and variant types with und-. */
+  any item mark
+  where
+  @grd_phase normalizeRulePhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rawAliasRule
+  then
+  @act_phase normalizeRulePhase ≔ finished
+  end
+
+  event captureLegacy /* A languageAlias whose type is not a valid language identifier is kept in the legacy-rule set. */
+  any item mark
+  where
+  @grd_phase captureLegacyPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=invalidLanguageAlias
+  then
+  @act_phase captureLegacyPhase ≔ finished
+  end
+
+  event discardInvalid /* A rule whose type is not a valid language identifier is then dropped from the working alias rules. */
+  any item mark
+  where
+  @grd_phase discardInvalidPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=invalidAliasType
+  then
+  @act_phase discardInvalidPhase ≔ finished
+  end
+
+  event orderRules /* The remaining rules are ordered by how many field values they carry, then by nonempty language, script, region, and variant, then by code point. */
+  any item mark
+  where
+  @grd_phase orderRulesPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rulesUnordered
+  then
+  @act_phase orderRulesPhase ≔ finished
+  end
+
+  event canonicalizeTlang /* After the language-identifier portion is canonical, each tlang is replaced by the canonical form of that language identifier. */
+  any item mark
+  where
+  @grd_phase canonicalizeTlangPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=tlangPresent
+  then
+  @act_phase canonicalizeTlangPhase ≔ finished
+  end
+
+  event canonicalizeKey /* A key, type, tfield, or tvalue that still has an alias is replaced by the canonical name from the extension data. */
+  any item mark
+  where
+  @grd_phase canonicalizeKeyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=aliasName
+  then
+  @act_phase canonicalizeKeyPhase ≔ finished
+  end
+
+  event replaceMacrolanguage /* While canonicalizing, a macrolanguage subtag is replaced by its primary encompassed language. That replacement is the language-alias case of Annex C. */
+  any item mark
+  where
+  @grd_phase replaceMacrolanguagePhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macrolanguage
+  then
+  @act_phase replaceMacrolanguagePhase ≔ finished
+  end
+
+end

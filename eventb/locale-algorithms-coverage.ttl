@@ -1,0 +1,2623 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Behavioral sentences of CLDR 49 / UTS #35 considered for Event-B.
+# Not part of the reasoned ontology. This document imports the Event-B
+# coverage vocabulary and does not import the locale-identifier modules.
+
+<https://hiltonroscoe.com/ns/gufo/uax35#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "UTS #35 Event-B coverage"@en ;
+    rdfs:comment "One row per behavioral sentence of the locale-identifier algorithms. Grammars and data-file catalogs are not events and have no row. Developments are the directories under eventb/."@en .
+
+uax35:EventB-LocaleSyntax-LocaleText a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LocaleSyntax.buc" ;
+    ebcov:rodinElement "LocaleText" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One locale-identifier text. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocaleText"@en .
+
+uax35:EventB-LocaleSyntax-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LocaleSyntax.buc" ;
+    ebcov:rodinElement "Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Step"@en .
+
+uax35:EventB-LocaleSyntax-cells-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LocaleSyntax.buc" ;
+    ebcov:rodinElement "cells_Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Step"@en .
+
+uax35:EventB-LocaleSyntax-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LocaleSyntax.buc" ;
+    ebcov:rodinElement "Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration sepUnderscore sepHyphen langRoot bareUnd firstScript scriptInside regionInside otherSubtag variantsUnsorted extensionsUnsorted attributesUnsorted fieldsUnsorted uvalueTrue. Each constant is an enabling condition of one event. carrier: none."@en ;
+    rdfs:label "Witness"@en .
+
+uax35:EventB-LocaleSyntax-cells-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LocaleSyntax.buc" ;
+    ebcov:rodinElement "cells_Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration sepUnderscore sepHyphen langRoot bareUnd firstScript scriptInside regionInside otherSubtag variantsUnsorted extensionsUnsorted attributesUnsorted fieldsUnsorted uvalueTrue. The witnesses are distinct."@en ;
+    rdfs:label "cells_Witness"@en .
+
+uax35:EventB-hyphenate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "hyphenate" ;
+    ebcov:guard "hyphenatePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sepUnderscore" ;
+    ebcov:action "hyphenatePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sepUnderscore and hyphenatePhase=finished. Where a locale identifier uses the underscore as its field separator, canonical form, the CLDR-to-BCP-47 conversion, and Annex C replace that separator with the hyphen. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "hyphenate"@en .
+
+uax35:EventB-hyphenate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "hyphenate" ;
+    ebcov:refines "hyphenate" ;
+    ebcov:guard "hyphenatePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sepUnderscore" ;
+    ebcov:action "hyphenatePhase ≔ finished" ;
+    ebcov:action "hyphenatePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sepUnderscore and hyphenatePhase=finished. The concrete event refines hyphenate and sets the flag of that after-state."@en ;
+    rdfs:label "hyphenate flag"@en .
+
+uax35:EventB-underscore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "underscore" ;
+    ebcov:guard "underscorePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sepHyphen" ;
+    ebcov:action "underscorePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sepHyphen and underscorePhase=finished. The BCP-47-to-CLDR conversion replaces each hyphen separator with an underscore. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "underscore"@en .
+
+uax35:EventB-underscore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "underscore" ;
+    ebcov:refines "underscore" ;
+    ebcov:guard "underscorePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sepHyphen" ;
+    ebcov:action "underscorePhase ≔ finished" ;
+    ebcov:action "underscorePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sepHyphen and underscorePhase=finished. The concrete event refines underscore and sets the flag of that after-state."@en ;
+    rdfs:label "underscore flag"@en .
+
+uax35:EventB-rootToUnd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "rootToUnd" ;
+    ebcov:guard "rootToUndPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=langRoot" ;
+    ebcov:action "rootToUndPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=langRoot and rootToUndPhase=finished. The CLDR-to-BCP-47 conversion replaces the language subtag root with und. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "rootToUnd"@en .
+
+uax35:EventB-rootToUnd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "rootToUnd" ;
+    ebcov:refines "rootToUnd" ;
+    ebcov:guard "rootToUndPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=langRoot" ;
+    ebcov:action "rootToUndPhase ≔ finished" ;
+    ebcov:action "rootToUndPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=langRoot and rootToUndPhase=finished. The concrete event refines rootToUnd and sets the flag of that after-state."@en ;
+    rdfs:label "rootToUnd flag"@en .
+
+uax35:EventB-undToRoot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "undToRoot" ;
+    ebcov:guard "undToRootPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=bareUnd" ;
+    ebcov:action "undToRootPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=bareUnd and undToRootPhase=finished. The BCP-47-to-CLDR conversion replaces und with root only when no script, region, or variant is present. und-US is not this case. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "undToRoot"@en .
+
+uax35:EventB-undToRoot-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "undToRoot" ;
+    ebcov:refines "undToRoot" ;
+    ebcov:guard "undToRootPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=bareUnd" ;
+    ebcov:action "undToRootPhase ≔ finished" ;
+    ebcov:action "undToRootPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=bareUnd and undToRootPhase=finished. The concrete event refines undToRoot and sets the flag of that after-state."@en ;
+    rdfs:label "undToRoot flag"@en .
+
+uax35:EventB-prependScript a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "prependScript" ;
+    ebcov:guard "prependScriptPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstScript" ;
+    ebcov:action "prependScriptPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstScript and prependScriptPhase=finished. Canonical syntax starts with a language subtag. Annex C and the CLDR-to-BCP-47 conversion prepend und when the first subtag is a four-letter script. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "prependScript"@en .
+
+uax35:EventB-prependScript-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "prependScript" ;
+    ebcov:refines "prependScript" ;
+    ebcov:guard "prependScriptPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstScript" ;
+    ebcov:action "prependScriptPhase ≔ finished" ;
+    ebcov:action "prependScriptPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstScript and prependScriptPhase=finished. The concrete event refines prependScript and sets the flag of that after-state."@en ;
+    rdfs:label "prependScript flag"@en .
+
+uax35:EventB-titleScript a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "titleScript" ;
+    ebcov:guard "titleScriptPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptInside" ;
+    ebcov:action "titleScriptPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptInside and titleScriptPhase=finished. A script subtag inside the language identifier is put into title case. A script subtag outside that identifier is not this step. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "titleScript"@en .
+
+uax35:EventB-titleScript-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "titleScript" ;
+    ebcov:refines "titleScript" ;
+    ebcov:guard "titleScriptPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptInside" ;
+    ebcov:action "titleScriptPhase ≔ finished" ;
+    ebcov:action "titleScriptPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptInside and titleScriptPhase=finished. The concrete event refines titleScript and sets the flag of that after-state."@en ;
+    rdfs:label "titleScript flag"@en .
+
+uax35:EventB-upperRegion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "upperRegion" ;
+    ebcov:guard "upperRegionPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionInside" ;
+    ebcov:action "upperRegionPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionInside and upperRegionPhase=finished. A region subtag inside the language identifier is put into uppercase. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "upperRegion"@en .
+
+uax35:EventB-upperRegion-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "upperRegion" ;
+    ebcov:refines "upperRegion" ;
+    ebcov:guard "upperRegionPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionInside" ;
+    ebcov:action "upperRegionPhase ≔ finished" ;
+    ebcov:action "upperRegionPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionInside and upperRegionPhase=finished. The concrete event refines upperRegion and sets the flag of that after-state."@en ;
+    rdfs:label "upperRegion flag"@en .
+
+uax35:EventB-lowerOther a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "lowerOther" ;
+    ebcov:guard "lowerOtherPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=otherSubtag" ;
+    ebcov:action "lowerOtherPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=otherSubtag and lowerOtherPhase=finished. Every subtag other than a language-identifier script or region is put into lowercase. The note that latn and final are not title case is this step. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "lowerOther"@en .
+
+uax35:EventB-lowerOther-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "lowerOther" ;
+    ebcov:refines "lowerOther" ;
+    ebcov:guard "lowerOtherPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=otherSubtag" ;
+    ebcov:action "lowerOtherPhase ≔ finished" ;
+    ebcov:action "lowerOtherPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=otherSubtag and lowerOtherPhase=finished. The concrete event refines lowerOther and sets the flag of that after-state."@en ;
+    rdfs:label "lowerOther flag"@en .
+
+uax35:EventB-orderVariants a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "orderVariants" ;
+    ebcov:guard "orderVariantsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=variantsUnsorted" ;
+    ebcov:action "orderVariantsPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=variantsUnsorted and orderVariantsPhase=finished. Variant subtags are put into alphabetical order. That order is the canonical order; the BCP 47 importance order is not used. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "orderVariants"@en .
+
+uax35:EventB-orderVariants-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "orderVariants" ;
+    ebcov:refines "orderVariants" ;
+    ebcov:guard "orderVariantsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=variantsUnsorted" ;
+    ebcov:action "orderVariantsPhase ≔ finished" ;
+    ebcov:action "orderVariantsPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=variantsUnsorted and orderVariantsPhase=finished. The concrete event refines orderVariants and sets the flag of that after-state."@en ;
+    rdfs:label "orderVariants flag"@en .
+
+uax35:EventB-orderExtensions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "orderExtensions" ;
+    ebcov:guard "orderExtensionsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=extensionsUnsorted" ;
+    ebcov:action "orderExtensionsPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=extensionsUnsorted and orderExtensionsPhase=finished. Extensions are put into alphabetical order by their singleton. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "orderExtensions"@en .
+
+uax35:EventB-orderExtensions-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "orderExtensions" ;
+    ebcov:refines "orderExtensions" ;
+    ebcov:guard "orderExtensionsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=extensionsUnsorted" ;
+    ebcov:action "orderExtensionsPhase ≔ finished" ;
+    ebcov:action "orderExtensionsPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=extensionsUnsorted and orderExtensionsPhase=finished. The concrete event refines orderExtensions and sets the flag of that after-state."@en ;
+    rdfs:label "orderExtensions flag"@en .
+
+uax35:EventB-orderAttributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "orderAttributes" ;
+    ebcov:guard "orderAttributesPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=attributesUnsorted" ;
+    ebcov:action "orderAttributesPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=attributesUnsorted and orderAttributesPhase=finished. Attributes are put into alphabetical order. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "orderAttributes"@en .
+
+uax35:EventB-orderAttributes-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "orderAttributes" ;
+    ebcov:refines "orderAttributes" ;
+    ebcov:guard "orderAttributesPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=attributesUnsorted" ;
+    ebcov:action "orderAttributesPhase ≔ finished" ;
+    ebcov:action "orderAttributesPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=attributesUnsorted and orderAttributesPhase=finished. The concrete event refines orderAttributes and sets the flag of that after-state."@en ;
+    rdfs:label "orderAttributes flag"@en .
+
+uax35:EventB-orderFields a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "orderFields" ;
+    ebcov:guard "orderFieldsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=fieldsUnsorted" ;
+    ebcov:action "orderFieldsPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=fieldsUnsorted and orderFieldsPhase=finished. ufields and tfields are put into alphabetical order by key, inside their own extension. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "orderFields"@en .
+
+uax35:EventB-orderFields-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "orderFields" ;
+    ebcov:refines "orderFields" ;
+    ebcov:guard "orderFieldsPhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=fieldsUnsorted" ;
+    ebcov:action "orderFieldsPhase ≔ finished" ;
+    ebcov:action "orderFieldsPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=fieldsUnsorted and orderFieldsPhase=finished. The concrete event refines orderFields and sets the flag of that after-state."@en ;
+    rdfs:label "orderFields flag"@en .
+
+uax35:EventB-removeUvalueTrue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LocaleSyntaxChange.bum" ;
+    ebcov:rodinElement "removeUvalueTrue" ;
+    ebcov:guard "removeUvalueTruePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=uvalueTrue" ;
+    ebcov:action "removeUvalueTruePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=uvalueTrue and removeUvalueTruePhase=finished. A ufield value true is removed. Both the canonical-syntax section and Annex C require that removal. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "removeUvalueTrue"@en .
+
+uax35:EventB-removeUvalueTrue-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "removeUvalueTrue" ;
+    ebcov:refines "removeUvalueTrue" ;
+    ebcov:guard "removeUvalueTruePhase=waiting" ;
+    ebcov:guard "item∈LocaleText" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=uvalueTrue" ;
+    ebcov:action "removeUvalueTruePhase ≔ finished" ;
+    ebcov:action "removeUvalueTruePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=uvalueTrue and removeUvalueTruePhase=finished. The concrete event refines removeUvalueTrue and sets the flag of that after-state."@en ;
+    rdfs:label "removeUvalueTrue flag"@en .
+
+uax35:EventB-glue-hyphenatePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_hyphenatePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: hyphenatePhase=finished exactly when hyphenatePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue hyphenatePhase_finished"@en .
+
+uax35:EventB-glue-underscorePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_underscorePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: underscorePhase=finished exactly when underscorePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue underscorePhase_finished"@en .
+
+uax35:EventB-glue-rootToUndPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_rootToUndPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: rootToUndPhase=finished exactly when rootToUndPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue rootToUndPhase_finished"@en .
+
+uax35:EventB-glue-undToRootPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_undToRootPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: undToRootPhase=finished exactly when undToRootPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue undToRootPhase_finished"@en .
+
+uax35:EventB-glue-prependScriptPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_prependScriptPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: prependScriptPhase=finished exactly when prependScriptPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue prependScriptPhase_finished"@en .
+
+uax35:EventB-glue-titleScriptPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_titleScriptPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: titleScriptPhase=finished exactly when titleScriptPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue titleScriptPhase_finished"@en .
+
+uax35:EventB-glue-upperRegionPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_upperRegionPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: upperRegionPhase=finished exactly when upperRegionPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue upperRegionPhase_finished"@en .
+
+uax35:EventB-glue-lowerOtherPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_lowerOtherPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: lowerOtherPhase=finished exactly when lowerOtherPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue lowerOtherPhase_finished"@en .
+
+uax35:EventB-glue-orderVariantsPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_orderVariantsPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: orderVariantsPhase=finished exactly when orderVariantsPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue orderVariantsPhase_finished"@en .
+
+uax35:EventB-glue-orderExtensionsPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_orderExtensionsPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: orderExtensionsPhase=finished exactly when orderExtensionsPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue orderExtensionsPhase_finished"@en .
+
+uax35:EventB-glue-orderAttributesPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_orderAttributesPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: orderAttributesPhase=finished exactly when orderAttributesPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue orderAttributesPhase_finished"@en .
+
+uax35:EventB-glue-orderFieldsPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_orderFieldsPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: orderFieldsPhase=finished exactly when orderFieldsPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue orderFieldsPhase_finished"@en .
+
+uax35:EventB-glue-removeUvalueTruePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LocaleSyntaxChange_flag.bum" ;
+    ebcov:rodinElement "glue_removeUvalueTruePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: removeUvalueTruePhase=finished exactly when removeUvalueTruePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue removeUvalueTruePhase_finished"@en .
+
+uax35:EventB-AliasCanon-LocaleSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "LocaleSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One source locale identifier being canonicalized. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocaleSource"@en .
+
+uax35:EventB-AliasCanon-RuleSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "RuleSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One alias or legacy rule. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "RuleSource"@en .
+
+uax35:EventB-AliasCanon-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Step"@en .
+
+uax35:EventB-AliasCanon-cells-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "cells_Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Step"@en .
+
+uax35:EventB-AliasCanon-Branch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "Branch" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration branchOpen branchLegacy branchExtlang branchPrivate. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Branch"@en .
+
+uax35:EventB-AliasCanon-cells-Branch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "cells_Branch" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration branchOpen branchLegacy branchExtlang branchPrivate. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Branch"@en .
+
+uax35:EventB-AliasCanon-Round a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "Round" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration roundOpen roundApplied roundReturned. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Round"@en .
+
+uax35:EventB-AliasCanon-cells-Round a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "cells_Round" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration roundOpen roundApplied roundReturned. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Round"@en .
+
+uax35:EventB-AliasCanon-TerritoryChoice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "TerritoryChoice" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration territoryOpen territoryLikely territoryFirst. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "TerritoryChoice"@en .
+
+uax35:EventB-AliasCanon-cells-TerritoryChoice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "cells_TerritoryChoice" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration territoryOpen territoryLikely territoryFirst. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_TerritoryChoice"@en .
+
+uax35:EventB-AliasCanon-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration legacyType extlangNotLegacy privateTail typeCovered typeNotCovered firstMatchNonempty firstMatchFill anotherMatch noRule likelyListed likelyMissing rawAliasRule invalidLanguageAlias invalidAliasType rulesUnordered tlangPresent aliasName macrolanguage. Each constant is an enabling condition of one event. carrier: none."@en ;
+    rdfs:label "Witness"@en .
+
+uax35:EventB-AliasCanon-cells-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AliasCanon.buc" ;
+    ebcov:rodinElement "cells_Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration legacyType extlangNotLegacy privateTail typeCovered typeNotCovered firstMatchNonempty firstMatchFill anotherMatch noRule likelyListed likelyMissing rawAliasRule invalidLanguageAlias invalidAliasType rulesUnordered tlangPresent aliasName macrolanguage. The witnesses are distinct."@en ;
+    rdfs:label "cells_Witness"@en .
+
+uax35:EventB-legacyReplace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "legacyReplace" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=legacyType" ;
+    ebcov:action "branchPhase ≔ branchLegacy" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=legacyType and branchPhase=branchLegacy. When the source equals a legacy-rule type, the whole source becomes that rule's replacement. The conversion table's und-x- prefix for a grandfathered tag is that replacement. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "legacyReplace"@en .
+
+uax35:EventB-legacyReplace-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "legacyReplace" ;
+    ebcov:refines "legacyReplace" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=legacyType" ;
+    ebcov:action "branchPhase ≔ branchLegacy" ;
+    ebcov:action "branchLegacyFlag ≔ TRUE" ;
+    ebcov:action "branchExtlangFlag ≔ FALSE" ;
+    ebcov:action "branchPrivateFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=legacyType and branchPhase=branchLegacy. The concrete event refines legacyReplace and sets the flag of that after-state."@en ;
+    rdfs:label "legacyReplace flag"@en .
+
+uax35:EventB-removeExtlang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "removeExtlang" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=extlangNotLegacy" ;
+    ebcov:action "branchPhase ≔ branchExtlang" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=extlangNotLegacy and branchPhase=branchExtlang. Otherwise, when an extlang is present, that subtag is removed and the language subtag may be adjusted. No other BCP 47 canonicalization step is applied. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "removeExtlang"@en .
+
+uax35:EventB-removeExtlang-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "removeExtlang" ;
+    ebcov:refines "removeExtlang" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=extlangNotLegacy" ;
+    ebcov:action "branchPhase ≔ branchExtlang" ;
+    ebcov:action "branchLegacyFlag ≔ FALSE" ;
+    ebcov:action "branchExtlangFlag ≔ TRUE" ;
+    ebcov:action "branchPrivateFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=extlangNotLegacy and branchPhase=branchExtlang. The concrete event refines removeExtlang and sets the flag of that after-state."@en ;
+    rdfs:label "removeExtlang flag"@en .
+
+uax35:EventB-prefixPrivate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "prefixPrivate" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=privateTail" ;
+    ebcov:action "branchPhase ≔ branchPrivate" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=privateTail and branchPhase=branchPrivate. Otherwise, when the first subtag is x, the source is prefixed with und-. The x-abc row of the conversion table is this step. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "prefixPrivate"@en .
+
+uax35:EventB-prefixPrivate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "prefixPrivate" ;
+    ebcov:refines "prefixPrivate" ;
+    ebcov:guard "branchPhase=branchOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=privateTail" ;
+    ebcov:action "branchPhase ≔ branchPrivate" ;
+    ebcov:action "branchLegacyFlag ≔ FALSE" ;
+    ebcov:action "branchExtlangFlag ≔ FALSE" ;
+    ebcov:action "branchPrivateFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=privateTail and branchPhase=branchPrivate. The concrete event refines prefixPrivate and sets the flag of that after-state."@en ;
+    rdfs:label "prefixPrivate flag"@en .
+
+uax35:EventB-aliasMatch a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "aliasMatch" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=typeCovered" ;
+    ebcov:action "aliasMatchPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=typeCovered and aliasMatchPhase=finished. A rule matches a source when every source field contains the corresponding type field. Variant order does not matter. und contributes an empty language field. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "aliasMatch"@en .
+
+uax35:EventB-aliasMatch-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "aliasMatch" ;
+    ebcov:refines "aliasMatch" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=typeCovered" ;
+    ebcov:action "aliasMatchPhase ≔ finished" ;
+    ebcov:action "aliasMatchPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=typeCovered and aliasMatchPhase=finished. The concrete event refines aliasMatch and sets the flag of that after-state."@en ;
+    rdfs:label "aliasMatch flag"@en .
+
+uax35:EventB-aliasMiss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "aliasMiss" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=typeNotCovered" ;
+    ebcov:action "aliasMissPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=typeNotCovered and aliasMissPhase=finished. A rule does not match when some source field does not contain the corresponding type field. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "aliasMiss"@en .
+
+uax35:EventB-aliasMiss-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "aliasMiss" ;
+    ebcov:refines "aliasMiss" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=typeNotCovered" ;
+    ebcov:action "aliasMissPhase ≔ finished" ;
+    ebcov:action "aliasMissPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=typeNotCovered and aliasMissPhase=finished. The concrete event refines aliasMiss and sets the flag of that after-state."@en ;
+    rdfs:label "aliasMiss flag"@en .
+
+uax35:EventB-aliasSubtract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "aliasSubtract" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstMatchNonempty" ;
+    ebcov:action "aliasPhase ≔ roundApplied" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstMatchNonempty and aliasPhase=roundApplied. For a nonempty type field of the first matching rule, the source field becomes the source field without the type field, united with the replacement field. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "aliasSubtract"@en .
+
+uax35:EventB-aliasSubtract-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "aliasSubtract" ;
+    ebcov:refines "aliasSubtract" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstMatchNonempty" ;
+    ebcov:action "aliasPhase ≔ roundApplied" ;
+    ebcov:action "roundAppliedFlag ≔ TRUE" ;
+    ebcov:action "roundReturnedFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstMatchNonempty and aliasPhase=roundApplied. The concrete event refines aliasSubtract and sets the flag of that after-state."@en ;
+    rdfs:label "aliasSubtract flag"@en .
+
+uax35:EventB-aliasFill a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "aliasFill" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstMatchFill" ;
+    ebcov:action "aliasPhase ≔ roundApplied" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstMatchFill and aliasPhase=roundApplied. When the type field is empty, the source field is empty, and the replacement field is not, the source field becomes the replacement field. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "aliasFill"@en .
+
+uax35:EventB-aliasFill-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "aliasFill" ;
+    ebcov:refines "aliasFill" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstMatchFill" ;
+    ebcov:action "aliasPhase ≔ roundApplied" ;
+    ebcov:action "roundAppliedFlag ≔ TRUE" ;
+    ebcov:action "roundReturnedFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstMatchFill and aliasPhase=roundApplied. The concrete event refines aliasFill and sets the flag of that after-state."@en ;
+    rdfs:label "aliasFill flag"@en .
+
+uax35:EventB-repeatRule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "repeatRule" ;
+    ebcov:guard "aliasPhase=roundApplied" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=anotherMatch" ;
+    ebcov:action "aliasPhase ≔ roundOpen" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=anotherMatch and aliasPhase=roundOpen. After one replacement the search starts again at the first matching rule. The edition repeats that search until no rule matches. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "repeatRule"@en .
+
+uax35:EventB-repeatRule-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "repeatRule" ;
+    ebcov:refines "repeatRule" ;
+    ebcov:guard "aliasPhase=roundApplied" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=anotherMatch" ;
+    ebcov:action "aliasPhase ≔ roundOpen" ;
+    ebcov:action "roundAppliedFlag ≔ FALSE" ;
+    ebcov:action "roundReturnedFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=anotherMatch and aliasPhase=roundOpen. The concrete event refines repeatRule and sets the flag of that after-state."@en ;
+    rdfs:label "repeatRule flag"@en .
+
+uax35:EventB-returnSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "returnSource" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noRule" ;
+    ebcov:action "aliasPhase ≔ roundReturned" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noRule and aliasPhase=roundReturned. When no alias rule matches, the source is returned unchanged. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "returnSource"@en .
+
+uax35:EventB-returnSource-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "returnSource" ;
+    ebcov:refines "returnSource" ;
+    ebcov:guard "aliasPhase=roundOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noRule" ;
+    ebcov:action "aliasPhase ≔ roundReturned" ;
+    ebcov:action "roundAppliedFlag ≔ FALSE" ;
+    ebcov:action "roundReturnedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noRule and aliasPhase=roundReturned. The concrete event refines returnSource and sets the flag of that after-state."@en ;
+    rdfs:label "returnSource flag"@en .
+
+uax35:EventB-territoryLikely a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "territoryLikely" ;
+    ebcov:guard "territoryPhase=territoryOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=likelyListed" ;
+    ebcov:action "territoryPhase ≔ territoryLikely" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=likelyListed and territoryPhase=territoryLikely. When a territory replacement has several values and the likely territory for the language, and script if any, is among them, that likely territory is used. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "territoryLikely"@en .
+
+uax35:EventB-territoryLikely-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "territoryLikely" ;
+    ebcov:refines "territoryLikely" ;
+    ebcov:guard "territoryPhase=territoryOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=likelyListed" ;
+    ebcov:action "territoryPhase ≔ territoryLikely" ;
+    ebcov:action "territoryLikelyFlag ≔ TRUE" ;
+    ebcov:action "territoryFirstFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=likelyListed and territoryPhase=territoryLikely. The concrete event refines territoryLikely and sets the flag of that after-state."@en ;
+    rdfs:label "territoryLikely flag"@en .
+
+uax35:EventB-territoryFirst a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "territoryFirst" ;
+    ebcov:guard "territoryPhase=territoryOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=likelyMissing" ;
+    ebcov:action "territoryPhase ≔ territoryFirst" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=likelyMissing and territoryPhase=territoryFirst. When a territory replacement has several values and the likely territory is not among them, the first territory in the list is used. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "territoryFirst"@en .
+
+uax35:EventB-territoryFirst-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "territoryFirst" ;
+    ebcov:refines "territoryFirst" ;
+    ebcov:guard "territoryPhase=territoryOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=likelyMissing" ;
+    ebcov:action "territoryPhase ≔ territoryFirst" ;
+    ebcov:action "territoryLikelyFlag ≔ FALSE" ;
+    ebcov:action "territoryFirstFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=likelyMissing and territoryPhase=territoryFirst. The concrete event refines territoryFirst and sets the flag of that after-state."@en ;
+    rdfs:label "territoryFirst flag"@en .
+
+uax35:EventB-normalizeRule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "normalizeRule" ;
+    ebcov:guard "normalizeRulePhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rawAliasRule" ;
+    ebcov:action "normalizeRulePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rawAliasRule and normalizeRulePhase=finished. Loading the supplemental alias data replaces underscores with hyphens and prefixes script, region, and variant types with und-. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "normalizeRule"@en .
+
+uax35:EventB-normalizeRule-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "normalizeRule" ;
+    ebcov:refines "normalizeRule" ;
+    ebcov:guard "normalizeRulePhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rawAliasRule" ;
+    ebcov:action "normalizeRulePhase ≔ finished" ;
+    ebcov:action "normalizeRulePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rawAliasRule and normalizeRulePhase=finished. The concrete event refines normalizeRule and sets the flag of that after-state."@en ;
+    rdfs:label "normalizeRule flag"@en .
+
+uax35:EventB-captureLegacy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "captureLegacy" ;
+    ebcov:guard "captureLegacyPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=invalidLanguageAlias" ;
+    ebcov:action "captureLegacyPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=invalidLanguageAlias and captureLegacyPhase=finished. A languageAlias whose type is not a valid language identifier is kept in the legacy-rule set. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "captureLegacy"@en .
+
+uax35:EventB-captureLegacy-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "captureLegacy" ;
+    ebcov:refines "captureLegacy" ;
+    ebcov:guard "captureLegacyPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=invalidLanguageAlias" ;
+    ebcov:action "captureLegacyPhase ≔ finished" ;
+    ebcov:action "captureLegacyPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=invalidLanguageAlias and captureLegacyPhase=finished. The concrete event refines captureLegacy and sets the flag of that after-state."@en ;
+    rdfs:label "captureLegacy flag"@en .
+
+uax35:EventB-discardInvalid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "discardInvalid" ;
+    ebcov:guard "discardInvalidPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=invalidAliasType" ;
+    ebcov:action "discardInvalidPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=invalidAliasType and discardInvalidPhase=finished. A rule whose type is not a valid language identifier is then dropped from the working alias rules. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "discardInvalid"@en .
+
+uax35:EventB-discardInvalid-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "discardInvalid" ;
+    ebcov:refines "discardInvalid" ;
+    ebcov:guard "discardInvalidPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=invalidAliasType" ;
+    ebcov:action "discardInvalidPhase ≔ finished" ;
+    ebcov:action "discardInvalidPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=invalidAliasType and discardInvalidPhase=finished. The concrete event refines discardInvalid and sets the flag of that after-state."@en ;
+    rdfs:label "discardInvalid flag"@en .
+
+uax35:EventB-orderRules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "orderRules" ;
+    ebcov:guard "orderRulesPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rulesUnordered" ;
+    ebcov:action "orderRulesPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rulesUnordered and orderRulesPhase=finished. The remaining rules are ordered by how many field values they carry, then by nonempty language, script, region, and variant, then by code point. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "orderRules"@en .
+
+uax35:EventB-orderRules-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "orderRules" ;
+    ebcov:refines "orderRules" ;
+    ebcov:guard "orderRulesPhase=waiting" ;
+    ebcov:guard "item∈RuleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rulesUnordered" ;
+    ebcov:action "orderRulesPhase ≔ finished" ;
+    ebcov:action "orderRulesPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rulesUnordered and orderRulesPhase=finished. The concrete event refines orderRules and sets the flag of that after-state."@en ;
+    rdfs:label "orderRules flag"@en .
+
+uax35:EventB-canonicalizeTlang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "canonicalizeTlang" ;
+    ebcov:guard "canonicalizeTlangPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=tlangPresent" ;
+    ebcov:action "canonicalizeTlangPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=tlangPresent and canonicalizeTlangPhase=finished. After the language-identifier portion is canonical, each tlang is replaced by the canonical form of that language identifier. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "canonicalizeTlang"@en .
+
+uax35:EventB-canonicalizeTlang-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "canonicalizeTlang" ;
+    ebcov:refines "canonicalizeTlang" ;
+    ebcov:guard "canonicalizeTlangPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=tlangPresent" ;
+    ebcov:action "canonicalizeTlangPhase ≔ finished" ;
+    ebcov:action "canonicalizeTlangPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=tlangPresent and canonicalizeTlangPhase=finished. The concrete event refines canonicalizeTlang and sets the flag of that after-state."@en ;
+    rdfs:label "canonicalizeTlang flag"@en .
+
+uax35:EventB-canonicalizeKey a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "canonicalizeKey" ;
+    ebcov:guard "canonicalizeKeyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=aliasName" ;
+    ebcov:action "canonicalizeKeyPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=aliasName and canonicalizeKeyPhase=finished. A key, type, tfield, or tvalue that still has an alias is replaced by the canonical name from the extension data. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "canonicalizeKey"@en .
+
+uax35:EventB-canonicalizeKey-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "canonicalizeKey" ;
+    ebcov:refines "canonicalizeKey" ;
+    ebcov:guard "canonicalizeKeyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=aliasName" ;
+    ebcov:action "canonicalizeKeyPhase ≔ finished" ;
+    ebcov:action "canonicalizeKeyPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=aliasName and canonicalizeKeyPhase=finished. The concrete event refines canonicalizeKey and sets the flag of that after-state."@en ;
+    rdfs:label "canonicalizeKey flag"@en .
+
+uax35:EventB-replaceMacrolanguage a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AliasCanonChange.bum" ;
+    ebcov:rodinElement "replaceMacrolanguage" ;
+    ebcov:guard "replaceMacrolanguagePhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macrolanguage" ;
+    ebcov:action "replaceMacrolanguagePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macrolanguage and replaceMacrolanguagePhase=finished. While canonicalizing, a macrolanguage subtag is replaced by its primary encompassed language. That replacement is the language-alias case of Annex C. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "replaceMacrolanguage"@en .
+
+uax35:EventB-replaceMacrolanguage-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "replaceMacrolanguage" ;
+    ebcov:refines "replaceMacrolanguage" ;
+    ebcov:guard "replaceMacrolanguagePhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macrolanguage" ;
+    ebcov:action "replaceMacrolanguagePhase ≔ finished" ;
+    ebcov:action "replaceMacrolanguagePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macrolanguage and replaceMacrolanguagePhase=finished. The concrete event refines replaceMacrolanguage and sets the flag of that after-state."@en ;
+    rdfs:label "replaceMacrolanguage flag"@en .
+
+uax35:EventB-glue-branchLegacyFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_branchLegacyFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: branchPhase=branchLegacy exactly when branchLegacyFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue branchLegacyFlag"@en .
+
+uax35:EventB-glue-branchExtlangFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_branchExtlangFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: branchPhase=branchExtlang exactly when branchExtlangFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue branchExtlangFlag"@en .
+
+uax35:EventB-glue-branchPrivateFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_branchPrivateFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: branchPhase=branchPrivate exactly when branchPrivateFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue branchPrivateFlag"@en .
+
+uax35:EventB-glue-aliasMatchPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_aliasMatchPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: aliasMatchPhase=finished exactly when aliasMatchPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue aliasMatchPhase_finished"@en .
+
+uax35:EventB-glue-aliasMissPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_aliasMissPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: aliasMissPhase=finished exactly when aliasMissPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue aliasMissPhase_finished"@en .
+
+uax35:EventB-glue-roundAppliedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_roundAppliedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: aliasPhase=roundApplied exactly when roundAppliedFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue roundAppliedFlag"@en .
+
+uax35:EventB-glue-roundReturnedFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_roundReturnedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: aliasPhase=roundReturned exactly when roundReturnedFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue roundReturnedFlag"@en .
+
+uax35:EventB-glue-territoryLikelyFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_territoryLikelyFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: territoryPhase=territoryLikely exactly when territoryLikelyFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue territoryLikelyFlag"@en .
+
+uax35:EventB-glue-territoryFirstFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_territoryFirstFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: territoryPhase=territoryFirst exactly when territoryFirstFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue territoryFirstFlag"@en .
+
+uax35:EventB-glue-normalizeRulePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_normalizeRulePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: normalizeRulePhase=finished exactly when normalizeRulePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue normalizeRulePhase_finished"@en .
+
+uax35:EventB-glue-captureLegacyPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_captureLegacyPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: captureLegacyPhase=finished exactly when captureLegacyPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue captureLegacyPhase_finished"@en .
+
+uax35:EventB-glue-discardInvalidPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_discardInvalidPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: discardInvalidPhase=finished exactly when discardInvalidPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue discardInvalidPhase_finished"@en .
+
+uax35:EventB-glue-orderRulesPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_orderRulesPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: orderRulesPhase=finished exactly when orderRulesPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue orderRulesPhase_finished"@en .
+
+uax35:EventB-glue-canonicalizeTlangPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_canonicalizeTlangPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: canonicalizeTlangPhase=finished exactly when canonicalizeTlangPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue canonicalizeTlangPhase_finished"@en .
+
+uax35:EventB-glue-canonicalizeKeyPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_canonicalizeKeyPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: canonicalizeKeyPhase=finished exactly when canonicalizeKeyPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue canonicalizeKeyPhase_finished"@en .
+
+uax35:EventB-glue-replaceMacrolanguagePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:clauseNumber "bcp-47-language-tag-conversion" ;
+    ebcov:clauseNumber "bcp-47-conformance" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AliasCanonChange_flag.bum" ;
+    ebcov:rodinElement "glue_replaceMacrolanguagePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: replaceMacrolanguagePhase=finished exactly when replaceMacrolanguagePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue replaceMacrolanguagePhase_finished"@en .
+
+uax35:EventB-LikelySubtags-LocaleSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "LocaleSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One locale identifier in the likely-subtag operations. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocaleSource"@en .
+
+uax35:EventB-LikelySubtags-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Step"@en .
+
+uax35:EventB-LikelySubtags-cells-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "cells_Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Step"@en .
+
+uax35:EventB-LikelySubtags-Walk a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "Walk" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration walkOpen walkComplete walkHit walkMiss. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Walk"@en .
+
+uax35:EventB-LikelySubtags-cells-Walk a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "cells_Walk" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration walkOpen walkComplete walkHit walkMiss. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Walk"@en .
+
+uax35:EventB-LikelySubtags-Reduce a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "Reduce" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration reduceOpen reduceTrial reduceMax. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Reduce"@en .
+
+uax35:EventB-LikelySubtags-cells-Reduce a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "cells_Reduce" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration reduceOpen reduceTrial reduceMax. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Reduce"@en .
+
+uax35:EventB-LikelySubtags-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration scriptZzzz regionZZ fullTriple firstListedKey noListedKey emptyOrUnd macroregion maxReady regionTrialFits noTrialFits scriptTrialFits. Each constant is an enabling condition of one event. carrier: none."@en ;
+    rdfs:label "Witness"@en .
+
+uax35:EventB-LikelySubtags-cells-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LikelySubtags.buc" ;
+    ebcov:rodinElement "cells_Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration scriptZzzz regionZZ fullTriple firstListedKey noListedKey emptyOrUnd macroregion maxReady regionTrialFits noTrialFits scriptTrialFits. The witnesses are distinct."@en ;
+    rdfs:label "cells_Witness"@en .
+
+uax35:EventB-removeZzzz a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "removeZzzz" ;
+    ebcov:guard "removeZzzzPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptZzzz" ;
+    ebcov:action "removeZzzzPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptZzzz and removeZzzzPhase=finished. Add Likely Subtags removes the script code Zzzz when it occurs. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "removeZzzz"@en .
+
+uax35:EventB-removeZzzz-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "removeZzzz" ;
+    ebcov:refines "removeZzzz" ;
+    ebcov:guard "removeZzzzPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptZzzz" ;
+    ebcov:action "removeZzzzPhase ≔ finished" ;
+    ebcov:action "removeZzzzPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptZzzz and removeZzzzPhase=finished. The concrete event refines removeZzzz and sets the flag of that after-state."@en ;
+    rdfs:label "removeZzzz flag"@en .
+
+uax35:EventB-removeZZ a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "removeZZ" ;
+    ebcov:guard "removeZZPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionZZ" ;
+    ebcov:action "removeZZPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionZZ and removeZZPhase=finished. Add Likely Subtags removes the region code ZZ when it occurs. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "removeZZ"@en .
+
+uax35:EventB-removeZZ-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "removeZZ" ;
+    ebcov:refines "removeZZ" ;
+    ebcov:guard "removeZZPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionZZ" ;
+    ebcov:action "removeZZPhase ≔ finished" ;
+    ebcov:action "removeZZPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionZZ and removeZZPhase=finished. The concrete event refines removeZZ and sets the flag of that after-state."@en ;
+    rdfs:label "removeZZ flag"@en .
+
+uax35:EventB-returnComplete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "returnComplete" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=fullTriple" ;
+    ebcov:action "likelyWalk ≔ walkComplete" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=fullTriple and likelyWalk=walkComplete. When the language is not und and script and region are both present, Add Likely Subtags returns that triple plus the original variants and extensions and does not consult the table. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "returnComplete"@en .
+
+uax35:EventB-returnComplete-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "returnComplete" ;
+    ebcov:refines "returnComplete" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=fullTriple" ;
+    ebcov:action "likelyWalk ≔ walkComplete" ;
+    ebcov:action "walkCompleteFlag ≔ TRUE" ;
+    ebcov:action "walkHitFlag ≔ FALSE" ;
+    ebcov:action "walkMissFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=fullTriple and likelyWalk=walkComplete. The concrete event refines returnComplete and sets the flag of that after-state."@en ;
+    rdfs:label "returnComplete flag"@en .
+
+uax35:EventB-lookupHit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "lookupHit" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstListedKey" ;
+    ebcov:action "likelyWalk ≔ walkHit" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstListedKey and likelyWalk=walkHit. Otherwise the table is searched in the order language-script-region, language-script, language-region, language, and the first listed key is the match. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "lookupHit"@en .
+
+uax35:EventB-lookupHit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "lookupHit" ;
+    ebcov:refines "lookupHit" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=firstListedKey" ;
+    ebcov:action "likelyWalk ≔ walkHit" ;
+    ebcov:action "walkCompleteFlag ≔ FALSE" ;
+    ebcov:action "walkHitFlag ≔ TRUE" ;
+    ebcov:action "walkMissFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=firstListedKey and likelyWalk=walkHit. The concrete event refines lookupHit and sets the flag of that after-state."@en ;
+    rdfs:label "lookupHit flag"@en .
+
+uax35:EventB-lookupMiss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "lookupMiss" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noListedKey" ;
+    ebcov:action "likelyWalk ≔ walkMiss" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noListedKey and likelyWalk=walkMiss. When none of those four keys is listed, Add Likely Subtags has no match. How that miss is reported is not a single value. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "lookupMiss"@en .
+
+uax35:EventB-lookupMiss-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "lookupMiss" ;
+    ebcov:refines "lookupMiss" ;
+    ebcov:guard "likelyWalk=walkOpen" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noListedKey" ;
+    ebcov:action "likelyWalk ≔ walkMiss" ;
+    ebcov:action "walkCompleteFlag ≔ FALSE" ;
+    ebcov:action "walkHitFlag ≔ FALSE" ;
+    ebcov:action "walkMissFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noListedKey and likelyWalk=walkMiss. The concrete event refines lookupMiss and sets the flag of that after-state."@en ;
+    rdfs:label "lookupMiss flag"@en .
+
+uax35:EventB-fillEmpty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "fillEmpty" ;
+    ebcov:guard "fillEmptyPhase=waiting" ;
+    ebcov:guard "likelyWalk=walkHit" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=emptyOrUnd" ;
+    ebcov:action "fillEmptyPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=emptyOrUnd and likelyWalk=walkHit and fillEmptyPhase=finished. After a match, a field that is missing or und takes the match field, and any other field stays. Variants and extensions are kept. A macroregion is a separate step. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "fillEmpty"@en .
+
+uax35:EventB-fillEmpty-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "fillEmpty" ;
+    ebcov:refines "fillEmpty" ;
+    ebcov:guard "fillEmptyPhase=waiting" ;
+    ebcov:guard "likelyWalk=walkHit" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=emptyOrUnd" ;
+    ebcov:action "fillEmptyPhase ≔ finished" ;
+    ebcov:action "fillEmptyPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=emptyOrUnd and likelyWalk=walkHit and fillEmptyPhase=finished. The concrete event refines fillEmpty and sets the flag of that after-state."@en ;
+    rdfs:label "fillEmpty flag"@en .
+
+uax35:EventB-macroregionCountry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "macroregionCountry" ;
+    ebcov:guard "macroregionCountryPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macroregion" ;
+    ebcov:action "macroregionCountryPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macroregion and macroregionCountryPhase=finished. A macroregion may be replaced by a specific country from the likely-subtag data. That is the stated exception to keeping a nonempty region. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "macroregionCountry"@en .
+
+uax35:EventB-macroregionCountry-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "macroregionCountry" ;
+    ebcov:refines "macroregionCountry" ;
+    ebcov:guard "macroregionCountryPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macroregion" ;
+    ebcov:action "macroregionCountryPhase ≔ finished" ;
+    ebcov:action "macroregionCountryPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macroregion and macroregionCountryPhase=finished. The concrete event refines macroregionCountry and sets the flag of that after-state."@en ;
+    rdfs:label "macroregionCountry flag"@en .
+
+uax35:EventB-stripTrial a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "stripTrial" ;
+    ebcov:guard "stripTrialPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=maxReady" ;
+    ebcov:action "stripTrialPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=maxReady and stripTrialPhase=finished. Remove Likely Subtags first maximizes, then drops variants and extensions from that maximization before trying shorter forms. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "stripTrial"@en .
+
+uax35:EventB-stripTrial-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "stripTrial" ;
+    ebcov:refines "stripTrial" ;
+    ebcov:guard "stripTrialPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=maxReady" ;
+    ebcov:action "stripTrialPhase ≔ finished" ;
+    ebcov:action "stripTrialPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=maxReady and stripTrialPhase=finished. The concrete event refines stripTrial and sets the flag of that after-state."@en ;
+    rdfs:label "stripTrial flag"@en .
+
+uax35:EventB-trialRegionFirst a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "trialRegionFirst" ;
+    ebcov:guard "reducePhase=reduceOpen" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionTrialFits" ;
+    ebcov:action "reducePhase ≔ reduceTrial" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionTrialFits and stripTrialPhase=finished and reducePhase=reduceTrial. The default removal tries language, then language plus region, then language plus script, and returns the first trial that maximizes back to the max, with the original variants and extensions. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "trialRegionFirst"@en .
+
+uax35:EventB-trialRegionFirst-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "trialRegionFirst" ;
+    ebcov:refines "trialRegionFirst" ;
+    ebcov:guard "reducePhase=reduceOpen" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=regionTrialFits" ;
+    ebcov:action "reducePhase ≔ reduceTrial" ;
+    ebcov:action "reduceTrialFlag ≔ TRUE" ;
+    ebcov:action "reduceMaxFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=regionTrialFits and stripTrialPhase=finished and reducePhase=reduceTrial. The concrete event refines trialRegionFirst and sets the flag of that after-state."@en ;
+    rdfs:label "trialRegionFirst flag"@en .
+
+uax35:EventB-trialNone a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "trialNone" ;
+    ebcov:guard "reducePhase=reduceOpen" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noTrialFits" ;
+    ebcov:action "reducePhase ≔ reduceMax" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noTrialFits and stripTrialPhase=finished and reducePhase=reduceMax. When no trial maximizes back to the max, Remove Likely Subtags returns the max plus the original variants and extensions. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "trialNone"@en .
+
+uax35:EventB-trialNone-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "trialNone" ;
+    ebcov:refines "trialNone" ;
+    ebcov:guard "reducePhase=reduceOpen" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=noTrialFits" ;
+    ebcov:action "reducePhase ≔ reduceMax" ;
+    ebcov:action "reduceTrialFlag ≔ FALSE" ;
+    ebcov:action "reduceMaxFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=noTrialFits and stripTrialPhase=finished and reducePhase=reduceMax. The concrete event refines trialNone and sets the flag of that after-state."@en ;
+    rdfs:label "trialNone flag"@en .
+
+uax35:EventB-trialScriptFirst a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LikelySubtagsChange.bum" ;
+    ebcov:rodinElement "trialScriptFirst" ;
+    ebcov:guard "trialScriptFirstPhase=waiting" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptTrialFits" ;
+    ebcov:action "trialScriptFirstPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptTrialFits and stripTrialPhase=finished and trialScriptFirstPhase=finished. The script-favoring removal uses the order language, then language plus script, then language plus region, and returns the first trial that maximizes back to the max. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "trialScriptFirst"@en .
+
+uax35:EventB-trialScriptFirst-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "trialScriptFirst" ;
+    ebcov:refines "trialScriptFirst" ;
+    ebcov:guard "trialScriptFirstPhase=waiting" ;
+    ebcov:guard "stripTrialPhase=finished" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=scriptTrialFits" ;
+    ebcov:action "trialScriptFirstPhase ≔ finished" ;
+    ebcov:action "trialScriptFirstPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=scriptTrialFits and stripTrialPhase=finished and trialScriptFirstPhase=finished. The concrete event refines trialScriptFirst and sets the flag of that after-state."@en ;
+    rdfs:label "trialScriptFirst flag"@en .
+
+uax35:EventB-glue-removeZzzzPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_removeZzzzPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: removeZzzzPhase=finished exactly when removeZzzzPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue removeZzzzPhase_finished"@en .
+
+uax35:EventB-glue-removeZZPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_removeZZPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: removeZZPhase=finished exactly when removeZZPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue removeZZPhase_finished"@en .
+
+uax35:EventB-glue-walkCompleteFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_walkCompleteFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: likelyWalk=walkComplete exactly when walkCompleteFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue walkCompleteFlag"@en .
+
+uax35:EventB-glue-walkHitFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_walkHitFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: likelyWalk=walkHit exactly when walkHitFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue walkHitFlag"@en .
+
+uax35:EventB-glue-walkMissFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_walkMissFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: likelyWalk=walkMiss exactly when walkMissFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue walkMissFlag"@en .
+
+uax35:EventB-glue-fillEmptyPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_fillEmptyPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: fillEmptyPhase=finished exactly when fillEmptyPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue fillEmptyPhase_finished"@en .
+
+uax35:EventB-glue-macroregionCountryPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_macroregionCountryPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: macroregionCountryPhase=finished exactly when macroregionCountryPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue macroregionCountryPhase_finished"@en .
+
+uax35:EventB-glue-stripTrialPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_stripTrialPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: stripTrialPhase=finished exactly when stripTrialPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue stripTrialPhase_finished"@en .
+
+uax35:EventB-glue-reduceTrialFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_reduceTrialFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reducePhase=reduceTrial exactly when reduceTrialFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue reduceTrialFlag"@en .
+
+uax35:EventB-glue-reduceMaxFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_reduceMaxFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reducePhase=reduceMax exactly when reduceMaxFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue reduceMaxFlag"@en .
+
+uax35:EventB-glue-trialScriptFirstPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LikelySubtagsChange_flag.bum" ;
+    ebcov:rodinElement "glue_trialScriptFirstPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: trialScriptFirstPhase=finished exactly when trialScriptFirstPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue trialScriptFirstPhase_finished"@en .
+
+uax35:EventB-ParentLocale-LocaleSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ParentLocale.buc" ;
+    ebcov:rodinElement "LocaleSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One locale identifier whose parent is being chosen. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocaleSource"@en .
+
+uax35:EventB-ParentLocale-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ParentLocale.buc" ;
+    ebcov:rodinElement "Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Step"@en .
+
+uax35:EventB-ParentLocale-cells-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ParentLocale.buc" ;
+    ebcov:rodinElement "cells_Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Step"@en .
+
+uax35:EventB-ParentLocale-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ParentLocale.buc" ;
+    ebcov:rodinElement "Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration truncationDue listedChild nonlikelyScript componentListed. Each constant is an enabling condition of one event. carrier: none."@en ;
+    rdfs:label "Witness"@en .
+
+uax35:EventB-ParentLocale-cells-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ParentLocale.buc" ;
+    ebcov:rodinElement "cells_Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration truncationDue listedChild nonlikelyScript componentListed. The witnesses are distinct."@en ;
+    rdfs:label "cells_Witness"@en .
+
+uax35:EventB-truncate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ParentLocaleChange.bum" ;
+    ebcov:rodinElement "truncate" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=truncationDue" ;
+    ebcov:action "truncatePhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=truncationDue and truncatePhase=finished. Default inheritance drops the u and t extensions, drops the last subtag, and restores those extensions. The step repeats while a removable subtag remains and no parentLocale override applies. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "truncate"@en .
+
+uax35:EventB-truncate-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "truncate" ;
+    ebcov:refines "truncate" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=truncationDue" ;
+    ebcov:action "truncatePhase ≔ finished" ;
+    ebcov:action "truncatePhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=truncationDue and truncatePhase=finished. The concrete event refines truncate and sets the flag of that after-state."@en ;
+    rdfs:label "truncate flag"@en .
+
+uax35:EventB-namedParent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ParentLocaleChange.bum" ;
+    ebcov:rodinElement "namedParent" ;
+    ebcov:guard "namedParentPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=listedChild" ;
+    ebcov:action "namedParentPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=listedChild and namedParentPhase=finished. When a parentLocale element lists the locale, the parent is that element's parent rather than the truncation. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "namedParent"@en .
+
+uax35:EventB-namedParent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "namedParent" ;
+    ebcov:refines "namedParent" ;
+    ebcov:guard "namedParentPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=listedChild" ;
+    ebcov:action "namedParentPhase ≔ finished" ;
+    ebcov:action "namedParentPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=listedChild and namedParentPhase=finished. The concrete event refines namedParent and sets the flag of that after-state."@en ;
+    rdfs:label "namedParent flag"@en .
+
+uax35:EventB-nonlikelyRoot a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ParentLocaleChange.bum" ;
+    ebcov:rodinElement "nonlikelyRoot" ;
+    ebcov:guard "nonlikelyRootPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=nonlikelyScript" ;
+    ebcov:action "nonlikelyRootPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=nonlikelyScript and nonlikelyRootPhase=finished. localeRules nonlikelyScript selects every lang_script whose script is not the likely script, and the parent of that selection is root. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "nonlikelyRoot"@en .
+
+uax35:EventB-nonlikelyRoot-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "nonlikelyRoot" ;
+    ebcov:refines "nonlikelyRoot" ;
+    ebcov:guard "nonlikelyRootPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=nonlikelyScript" ;
+    ebcov:action "nonlikelyRootPhase ≔ finished" ;
+    ebcov:action "nonlikelyRootPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=nonlikelyScript and nonlikelyRootPhase=finished. The concrete event refines nonlikelyRoot and sets the flag of that after-state."@en ;
+    rdfs:label "nonlikelyRoot flag"@en .
+
+uax35:EventB-componentParent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ParentLocaleChange.bum" ;
+    ebcov:rodinElement "componentParent" ;
+    ebcov:guard "componentParentPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=componentListed" ;
+    ebcov:action "componentParentPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=componentListed and componentParentPhase=finished. A component-specific parentLocale supplies the parent for that component. It is not merged into the main parent chain. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "componentParent"@en .
+
+uax35:EventB-componentParent-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "componentParent" ;
+    ebcov:refines "componentParent" ;
+    ebcov:guard "componentParentPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=componentListed" ;
+    ebcov:action "componentParentPhase ≔ finished" ;
+    ebcov:action "componentParentPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=componentListed and componentParentPhase=finished. The concrete event refines componentParent and sets the flag of that after-state."@en ;
+    rdfs:label "componentParent flag"@en .
+
+uax35:EventB-glue-truncatePhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "glue_truncatePhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: truncatePhase=finished exactly when truncatePhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue truncatePhase_finished"@en .
+
+uax35:EventB-glue-namedParentPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "glue_namedParentPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: namedParentPhase=finished exactly when namedParentPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue namedParentPhase_finished"@en .
+
+uax35:EventB-glue-nonlikelyRootPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "glue_nonlikelyRootPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: nonlikelyRootPhase=finished exactly when nonlikelyRootPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue nonlikelyRootPhase_finished"@en .
+
+uax35:EventB-glue-componentParentPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "parent-locales" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ParentLocaleChange_flag.bum" ;
+    ebcov:rodinElement "glue_componentParentPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: componentParentPhase=finished exactly when componentParentPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue componentParentPhase_finished"@en .
+
+uax35:EventB-LanguageMatch-LocaleSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "LocaleSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One locale identifier in a match. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocaleSource"@en .
+
+uax35:EventB-LanguageMatch-LocalePair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "LocalePair" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. A desired locale together with a supported locale. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "LocalePair"@en .
+
+uax35:EventB-LanguageMatch-PatternSource a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "PatternSource" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: machine-state carrier. One language-match row or match variable. Machine state, not a class. No OWL class is declared for this text, so the machine introduces the set. The set does not merge disjoint classes and it does not copy an enumeration."@en ;
+    rdfs:label "PatternSource"@en .
+
+uax35:EventB-LanguageMatch-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Step"@en .
+
+uax35:EventB-LanguageMatch-cells-Step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "cells_Step" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration waiting finished. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Step"@en .
+
+uax35:EventB-LanguageMatch-Loop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "Loop" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration idle fired. Machine state. carrier: none. These constants are not OWL individuals."@en ;
+    rdfs:label "Loop"@en .
+
+uax35:EventB-LanguageMatch-cells-Loop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "cells_Loop" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration idle fired. The partition says the values are distinct and exhaustive."@en ;
+    rdfs:label "cells_Loop"@en .
+
+uax35:EventB-LanguageMatch-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration desiredUnd desiredLanguage sameSubtag rowMatched subtagRemains starField onewaySet onewayClear macroCode nestedMacro variableDefined closer. Each constant is an enabling condition of one event. carrier: none."@en ;
+    rdfs:label "Witness"@en .
+
+uax35:EventB-LanguageMatch-cells-Witness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "LanguageMatch.buc" ;
+    ebcov:rodinElement "cells_Witness" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration desiredUnd desiredLanguage sameSubtag rowMatched subtagRemains starField onewaySet onewayClear macroCode nestedMacro variableDefined closer. The witnesses are distinct."@en ;
+    rdfs:label "cells_Witness"@en .
+
+uax35:EventB-keepUnd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "keepUnd" ;
+    ebcov:guard "undPhase=waiting" ;
+    ebcov:guard "readyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=desiredUnd" ;
+    ebcov:action "undPhase ≔ finished" ;
+    ebcov:action "readyPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=desiredUnd and undPhase=finished and readyPhase=finished. When the desired base language is und, likely subtags are not applied to it. Distance is then computed from that unmaximized tag. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "keepUnd"@en .
+
+uax35:EventB-keepUnd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "keepUnd" ;
+    ebcov:refines "keepUnd" ;
+    ebcov:guard "undPhase=waiting" ;
+    ebcov:guard "readyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=desiredUnd" ;
+    ebcov:action "undPhase ≔ finished" ;
+    ebcov:action "undPhase_finished ≔ TRUE" ;
+    ebcov:action "readyPhase ≔ finished" ;
+    ebcov:action "readyPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=desiredUnd and undPhase=finished and readyPhase=finished. The concrete event refines keepUnd and sets the flag of that after-state."@en ;
+    rdfs:label "keepUnd flag"@en .
+
+uax35:EventB-maximizePair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "maximizePair" ;
+    ebcov:guard "maxPhase=waiting" ;
+    ebcov:guard "readyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=desiredLanguage" ;
+    ebcov:action "maxPhase ≔ finished" ;
+    ebcov:action "readyPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=desiredLanguage and maxPhase=finished and readyPhase=finished. When the desired base language is not und, both locales are maximized with Add Likely Subtags before the distance is computed. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "maximizePair"@en .
+
+uax35:EventB-maximizePair-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "maximizePair" ;
+    ebcov:refines "maximizePair" ;
+    ebcov:guard "maxPhase=waiting" ;
+    ebcov:guard "readyPhase=waiting" ;
+    ebcov:guard "item∈LocaleSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=desiredLanguage" ;
+    ebcov:action "maxPhase ≔ finished" ;
+    ebcov:action "maxPhase_finished ≔ TRUE" ;
+    ebcov:action "readyPhase ≔ finished" ;
+    ebcov:action "readyPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=desiredLanguage and maxPhase=finished and readyPhase=finished. The concrete event refines maximizePair and sets the flag of that after-state."@en ;
+    rdfs:label "maximizePair flag"@en .
+
+uax35:EventB-dropIdentical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "dropIdentical" ;
+    ebcov:guard "distPhase=idle" ;
+    ebcov:guard "readyPhase=finished" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sameSubtag" ;
+    ebcov:action "distPhase ≔ fired" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sameSubtag and readyPhase=finished and distPhase=fired. When the two subtags of a field are identical, that field adds nothing to the distance and is removed from both locales. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "dropIdentical"@en .
+
+uax35:EventB-dropIdentical-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "dropIdentical" ;
+    ebcov:refines "dropIdentical" ;
+    ebcov:guard "distPhase=idle" ;
+    ebcov:guard "readyPhase=finished" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=sameSubtag" ;
+    ebcov:action "distPhase ≔ fired" ;
+    ebcov:action "distFiredFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=sameSubtag and readyPhase=finished and distPhase=fired. The concrete event refines dropIdentical and sets the flag of that after-state."@en ;
+    rdfs:label "dropIdentical flag"@en .
+
+uax35:EventB-addDistance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "addDistance" ;
+    ebcov:guard "distPhase=idle" ;
+    ebcov:guard "readyPhase=finished" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rowMatched" ;
+    ebcov:action "distPhase ≔ fired" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rowMatched and readyPhase=finished and distPhase=fired. When a row matches the field, its distance is added to the match distance and the field is removed from both locales. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "addDistance"@en .
+
+uax35:EventB-addDistance-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "addDistance" ;
+    ebcov:refines "addDistance" ;
+    ebcov:guard "distPhase=idle" ;
+    ebcov:guard "readyPhase=finished" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=rowMatched" ;
+    ebcov:action "distPhase ≔ fired" ;
+    ebcov:action "distFiredFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=rowMatched and readyPhase=finished and distPhase=fired. The concrete event refines addDistance and sets the flag of that after-state."@en ;
+    rdfs:label "addDistance flag"@en .
+
+uax35:EventB-nextField a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "nextField" ;
+    ebcov:guard "distPhase=fired" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=subtagRemains" ;
+    ebcov:action "distPhase ≔ idle" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=subtagRemains and distPhase=idle. The distance walk continues to the next of language, script, and region. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "nextField"@en .
+
+uax35:EventB-nextField-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "nextField" ;
+    ebcov:refines "nextField" ;
+    ebcov:guard "distPhase=fired" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=subtagRemains" ;
+    ebcov:action "distPhase ≔ idle" ;
+    ebcov:action "distFiredFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=subtagRemains and distPhase=idle. The concrete event refines nextField and sets the flag of that after-state."@en ;
+    rdfs:label "nextField flag"@en .
+
+uax35:EventB-matchWildcard a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "matchWildcard" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=starField" ;
+    ebcov:action "matchWildcardPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=starField and matchWildcardPhase=finished. A star in a language-match pattern matches any value of that field. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "matchWildcard"@en .
+
+uax35:EventB-matchWildcard-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "matchWildcard" ;
+    ebcov:refines "matchWildcard" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=starField" ;
+    ebcov:action "matchWildcardPhase ≔ finished" ;
+    ebcov:action "matchWildcardPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=starField and matchWildcardPhase=finished. The concrete event refines matchWildcard and sets the flag of that after-state."@en ;
+    rdfs:label "matchWildcard flag"@en .
+
+uax35:EventB-matchOneway a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "matchOneway" ;
+    ebcov:guard "matchOnewayPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=onewaySet" ;
+    ebcov:action "matchOnewayPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=onewaySet and matchOnewayPhase=finished. When oneway is true, the row matches only from desired to supported. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "matchOneway"@en .
+
+uax35:EventB-matchOneway-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "matchOneway" ;
+    ebcov:refines "matchOneway" ;
+    ebcov:guard "matchOnewayPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=onewaySet" ;
+    ebcov:action "matchOnewayPhase ≔ finished" ;
+    ebcov:action "matchOnewayPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=onewaySet and matchOnewayPhase=finished. The concrete event refines matchOneway and sets the flag of that after-state."@en ;
+    rdfs:label "matchOneway flag"@en .
+
+uax35:EventB-matchEither a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "matchEither" ;
+    ebcov:guard "matchEitherPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=onewayClear" ;
+    ebcov:action "matchEitherPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=onewayClear and matchEitherPhase=finished. When oneway is false, the row matches in either direction. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "matchEither"@en .
+
+uax35:EventB-matchEither-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "matchEither" ;
+    ebcov:refines "matchEither" ;
+    ebcov:guard "matchEitherPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=onewayClear" ;
+    ebcov:action "matchEitherPhase ≔ finished" ;
+    ebcov:action "matchEitherPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=onewayClear and matchEitherPhase=finished. The concrete event refines matchEither and sets the flag of that after-state."@en ;
+    rdfs:label "matchEither flag"@en .
+
+uax35:EventB-expandMacro a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "expandMacro" ;
+    ebcov:guard "expandPhase=idle" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macroCode" ;
+    ebcov:action "expandPhase ≔ fired" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macroCode and expandPhase=fired. A macrolanguage code inside a match variable is replaced by the list of languages it contains. That list is not the single primary encompassed language used when canonicalizing. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "expandMacro"@en .
+
+uax35:EventB-expandMacro-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "expandMacro" ;
+    ebcov:refines "expandMacro" ;
+    ebcov:guard "expandPhase=idle" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=macroCode" ;
+    ebcov:action "expandPhase ≔ fired" ;
+    ebcov:action "expandFiredFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=macroCode and expandPhase=fired. The concrete event refines expandMacro and sets the flag of that after-state."@en ;
+    rdfs:label "expandMacro flag"@en .
+
+uax35:EventB-expandAgain a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "expandAgain" ;
+    ebcov:guard "expandPhase=fired" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=nestedMacro" ;
+    ebcov:action "expandPhase ≔ idle" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=nestedMacro and expandPhase=idle. The replacement is repeated while the region list still contains a macrolanguage. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "expandAgain"@en .
+
+uax35:EventB-expandAgain-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "expandAgain" ;
+    ebcov:refines "expandAgain" ;
+    ebcov:guard "expandPhase=fired" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=nestedMacro" ;
+    ebcov:action "expandPhase ≔ idle" ;
+    ebcov:action "expandFiredFlag ≔ FALSE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=nestedMacro and expandPhase=idle. The concrete event refines expandAgain and sets the flag of that after-state."@en ;
+    rdfs:label "expandAgain flag"@en .
+
+uax35:EventB-complementRegion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "complementRegion" ;
+    ebcov:guard "complementRegionPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=variableDefined" ;
+    ebcov:action "complementRegionPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=variableDefined and complementRegionPhase=finished. When a match variable is defined, the same name marked with a bang is every region outside that variable. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "complementRegion"@en .
+
+uax35:EventB-complementRegion-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "complementRegion" ;
+    ebcov:refines "complementRegion" ;
+    ebcov:guard "complementRegionPhase=waiting" ;
+    ebcov:guard "item∈PatternSource" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=variableDefined" ;
+    ebcov:action "complementRegionPhase ≔ finished" ;
+    ebcov:action "complementRegionPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=variableDefined and complementRegionPhase=finished. The concrete event refines complementRegion and sets the flag of that after-state."@en ;
+    rdfs:label "complementRegion flag"@en .
+
+uax35:EventB-adoptBest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "LanguageMatchChange.bum" ;
+    ebcov:rodinElement "adoptBest" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=closer" ;
+    ebcov:action "adoptBestPhase ≔ finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=closer and adoptBestPhase=finished. When a desired and supported pair has a strictly smaller weighted distance than the best so far, that pair becomes the best desired locale and the best supported locale. The first pair replaces the unset best. The demotion that enters the weighted distance is not a single value. No class in the closure is this carrier, so the phase and the witness are machine state. The machine does not name a class from an ontology this specification does not import."@en ;
+    rdfs:label "adoptBest"@en .
+
+uax35:EventB-adoptBest-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "adoptBest" ;
+    ebcov:refines "adoptBest" ;
+    ebcov:guard "item∈LocalePair" ;
+    ebcov:guard "mark∈Witness" ;
+    ebcov:guard "mark=closer" ;
+    ebcov:action "adoptBestPhase ≔ finished" ;
+    ebcov:action "adoptBestPhase_finished ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: mark=closer and adoptBestPhase=finished. The concrete event refines adoptBest and sets the flag of that after-state."@en ;
+    rdfs:label "adoptBest flag"@en .
+
+uax35:EventB-glue-undPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_undPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: undPhase=finished exactly when undPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue undPhase_finished"@en .
+
+uax35:EventB-glue-readyPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_readyPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: readyPhase=finished exactly when readyPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue readyPhase_finished"@en .
+
+uax35:EventB-glue-maxPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_maxPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: maxPhase=finished exactly when maxPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue maxPhase_finished"@en .
+
+uax35:EventB-glue-distFiredFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_distFiredFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: distPhase=fired exactly when distFiredFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue distFiredFlag"@en .
+
+uax35:EventB-glue-matchWildcardPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_matchWildcardPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: matchWildcardPhase=finished exactly when matchWildcardPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue matchWildcardPhase_finished"@en .
+
+uax35:EventB-glue-matchOnewayPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_matchOnewayPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: matchOnewayPhase=finished exactly when matchOnewayPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue matchOnewayPhase_finished"@en .
+
+uax35:EventB-glue-matchEitherPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_matchEitherPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: matchEitherPhase=finished exactly when matchEitherPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue matchEitherPhase_finished"@en .
+
+uax35:EventB-glue-expandFiredFlag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_expandFiredFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: expandPhase=fired exactly when expandFiredFlag=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue expandFiredFlag"@en .
+
+uax35:EventB-glue-complementRegionPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_complementRegionPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: complementRegionPhase=finished exactly when complementRegionPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue complementRegionPhase_finished"@en .
+
+uax35:EventB-glue-adoptBestPhase_finished a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "LanguageMatchChange_flag.bum" ;
+    ebcov:rodinElement "glue_adoptBestPhase_finished" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: adoptBestPhase=finished exactly when adoptBestPhase_finished=TRUE. The flag is the concrete view of that after-state. It is not a class."@en ;
+    rdfs:label "glue adoptBestPhase_finished"@en .
+
+uax35:EventB-likely-exclude-und a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An implementation may keep language subtag und out of Add Likely Subtags and then only canonicalize. The edition allows both that exclusion and the full operation and does not choose."@en ;
+    rdfs:label "likely-exclude-und"@en .
+
+uax35:EventB-likely-error-signal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. When Add Likely Subtags has no table row, the edition lists an exception, an error value, the input, the input with Zzzz or ZZ filled in, and und. It does not choose among those reports."@en ;
+    rdfs:label "likely-error-signal"@en .
+
+uax35:EventB-likely-obsolete-tags a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Implementations that still accept iw, in, and yi may leave those three subtags unchanged during canonicalization. The edition does not choose whether they are replaced."@en ;
+    rdfs:label "likely-obsolete-tags"@en .
+
+uax35:EventB-likely-remove-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "likely-subtags" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Remove Likely Subtags stops with whatever signal Add Likely Subtags used. That signal is not a single value, so this stop has no single after-state."@en ;
+    rdfs:label "likely-remove-error"@en .
+
+uax35:EventB-tvalue-true a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    ebcov:clauseNumber "annex-c-localeid-canonicalization" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The canonical-syntax section removes a tfield value true. Annex C says a tvalue true is not removed. The edition therefore has no single after-state for a tfield value true. Removal of a ufield value true is removeUvalueTrue."@en ;
+    rdfs:label "tvalue-true"@en .
+
+uax35:EventB-match-demotion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The demotion added as a desired locale moves down the user's list is left to the implementation. A typical positive increase is described and not required."@en ;
+    rdfs:label "match-demotion"@en .
+
+uax35:EventB-match-threshold a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The largest weighted distance that still returns a match is implementation-defined. Below it the result is the best desired and supported pair; otherwise the result is the default supported locale and no supported match."@en ;
+    rdfs:label "match-threshold"@en .
+
+uax35:EventB-match-closeness a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Geographic closeness may be used when language and region are otherwise unmatched. The edition does not fix the metric."@en ;
+    rdfs:label "match-closeness"@en .
+
+uax35:EventB-match-script-scale a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. An implementation may scale language distance so that script distance dominates. The edition does not require that mode."@en ;
+    rdfs:label "match-script-scale"@en .
+
+uax35:EventB-match-fallback-lookup a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "language-matching" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Item lookup may consult the language-match fallback list before root, and a fallback locale's own fallback list is not then consulted. The edition permits that lookup and does not require it."@en ;
+    rdfs:label "match-fallback-lookup"@en .
