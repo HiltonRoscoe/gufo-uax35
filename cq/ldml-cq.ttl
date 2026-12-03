@@ -1,0 +1,66 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#ldml-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Locale Data Markup Language document questions"@en ;
+    rdfs:comment "Phase 3 questions. A negative is an inconsistency probe or an asserted disjointness."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-document-root> a cq:Question ;
+    cq:id "en-document-has-root" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uax35: <https://hiltonroscoe.com/ns/gufo/uax35#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uax35:enDoc a uax35:LdmlDocument .
+            uax35:enDoc a gufo:FunctionalComplex .
+            uax35:enRoot a uax35:StructuredLdml .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-structure-rule> a cq:Question ;
+    cq:id "structure-disjoint-rule" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uax35:StructureElement ;
+    cq:right uax35:RuleElement .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-value-and-child> a cq:Question ;
+    cq:id "structure-value-and-child" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+        uax35:hasChild a owl:ObjectProperty .
+        uax35:valueAttribute a owl:DatatypeProperty .
+        uax35:badStructure a uax35:StructureElement ;
+            uax35:valueAttribute "days"^^xsd:string ;
+            uax35:hasChild uax35:badChild .
+        uax35:badChild a uax35:LdmlElement .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-identity-both> a cq:Question ;
+    cq:id "identity-not-both-branches" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+        uax35:bothIdentity a uax35:IdentityByAlias , uax35:IdentityByDescription .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#cq-root-both> a cq:Question ;
+    cq:id "ldml-not-both-branches" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+        uax35:bothRoots a uax35:AliasedLdml , uax35:StructuredLdml .
+        """ .

@@ -1,0 +1,43 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#ldml-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#ldml> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language document examples"@en ;
+    rdfs:comment "One structured LDML document for en, and one structure element that has a child and no value attribute."@en .
+
+uax35:enVersion a uax35:VersionElement ;
+    rdfs:label "en version"@en ;
+    uax35:versionNumber "49" .
+
+uax35:enLanguageEl a uax35:LanguageElement ;
+    rdfs:label "en language element"@en ;
+    uax35:languageType uax35:enSubtag .
+
+uax35:enTerritoryEl a uax35:TerritoryElement ;
+    rdfs:label "en territory element"@en ;
+    uax35:territoryType uax35:usSubtag .
+
+uax35:enIdentity a uax35:IdentityByDescription ;
+    rdfs:label "en identity"@en ;
+    uax35:hasVersionElement uax35:enVersion ;
+    uax35:hasLanguageElement uax35:enLanguageEl ;
+    uax35:hasTerritoryElement uax35:enTerritoryEl ;
+    uax35:identifies uax35:enId .
+
+uax35:enRoot a uax35:StructuredLdml ;
+    rdfs:label "en ldml root"@en ;
+    uax35:hasIdentity uax35:enIdentity .
+
+uax35:enDoc a uax35:LdmlDocument ;
+    rdfs:label "en LDML document"@en ;
+    uax35:hasRoot uax35:enRoot .
+
+uax35:dayChild a uax35:LdmlElement ;
+    rdfs:label "day child"@en .
+
+uax35:dayElement a uax35:StructureElement ;
+    rdfs:label "day element"@en ;
+    uax35:hasChild uax35:dayChild .

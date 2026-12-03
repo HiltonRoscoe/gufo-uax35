@@ -1,0 +1,104 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Locale Data Markup Language clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uax35:Coverage-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:SpecificationConformance .
+
+uax35:Coverage-what-is-a-locale a cov:ClauseCoverage ;
+    cov:clauseNumber "what-is-a-locale" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:UnicodeLocaleIdentifier .
+
+uax35:Coverage-ebnf a cov:ClauseCoverage ;
+    cov:clauseNumber "ebnf" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Bounded repetition, spaces inside brackets, and hex escapes are operators of the grammar notation. They are not classes of locale identifiers." .
+
+uax35:Coverage-unicode-language-identifier a cov:ClauseCoverage ;
+    cov:clauseNumber "unicode-language-identifier" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:UnicodeLanguageIdentifier .
+
+uax35:Coverage-unicode-locale-identifier a cov:ClauseCoverage ;
+    cov:clauseNumber "unicode-locale-identifier" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:UnicodeLocaleIdentifier .
+
+uax35:Coverage-canonical-unicode-locale-identifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "canonical-unicode-locale-identifiers" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Case, separator, and alphabetical subtag order are string functions. Alias removal is the Annex C walk over alias tables. OWL 2 DL does not compute that rewrite." .
+
+uax35:Coverage-bcp-47-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "bcp-47-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:UnicodeBcp47LocaleIdentifier .
+
+uax35:Coverage-bcp-47-language-tag-conversion a cov:ClauseCoverage ;
+    cov:clauseNumber "bcp-47-language-tag-conversion" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Conversion between a BCP 47 language tag and a Unicode locale identifier is the Annex C rewrite, then separator and root substitution. It is a procedure over alias tables." .
+
+uax35:Coverage-annex-c a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-c-localeid-canonicalization" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "LocaleId canonicalization loads alias rules from supplemental data, orders them, and rewrites a multimap of subtags until a fixed point. OWL 2 DL does not run that loop." .
+
+uax35:Coverage-validity-data a cov:ClauseCoverage ;
+    cov:clauseNumber "validity-data" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Whether a subtag is known and stable is a lookup in common/validity. The REQUIRED token in this section is the DTD attribute default on id and idStatus. OWL 2 DL does not test a subtag against that file." .
+
+uax35:Coverage-u-extension-data-files a cov:ClauseCoverage ;
+    cov:clauseNumber "u-extension-data-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Valid u-extension keys and types are the name attributes in common/bcp47. The REQUIRED token in this section is the DTD attribute default on key. OWL 2 DL does not enumerate that registry." .
+
+uax35:Coverage-likely-subtags a cov:ClauseCoverage ;
+    cov:clauseNumber "likely-subtags" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Add Likely Subtags reads likelySubtag pairs from supplemental data and rewrites a locale identifier. The REQUIRED token in this section is the DTD attribute default on from and to." .
+
+uax35:Coverage-parent-locales a cov:ClauseCoverage ;
+    cov:clauseNumber "parent-locales" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Parent lookup reads parentLocale rows in supplemental data, including the Part 6 heading that shares this extractor id. The REQUIRED token in this section is the DTD attribute default on parent. The chain is a procedure over that table." .
+
+uax35:Coverage-language-matching a cov:ClauseCoverage ;
+    cov:clauseNumber "language-matching" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Language matching walks languageMatch rules, match variables, and paradigm locales from supplemental data. The REQUIRED token in this section is the DTD attribute default on languageMatches." .
+
+uax35:Coverage-xml-format a cov:ClauseCoverage ;
+    cov:clauseNumber "$maghreb" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:LdmlDocument , uax35:StructureElement .
+
+uax35:Coverage-identity-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "identity-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:IdentityElement .
+
+uax35:Coverage-element-alias a cov:ClauseCoverage ;
+    cov:clauseNumber "element-alias" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:AliasElement .
+
+uax35:Coverage-element-special a cov:ClauseCoverage ;
+    cov:clauseNumber "element-special" ;
+    cov:status "encoded" ;
+    cov:addressedBy uax35:SpecialElement .
+
+uax35:Coverage-sample-special-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "sample-special-elements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section states that the listed elements are not part of the specification. They are examples owned by other organizations. This ontology declares no class for them." .

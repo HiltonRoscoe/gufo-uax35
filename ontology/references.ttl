@@ -1,0 +1,119 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module is not in the reasoned gate file list.
+# It imports citation and markup only. It imports none of the ontologies below.
+# Each T2 cited edition differs from that ontology's modeled edition.
+# T4 records have citedEdition and no modeledBy.
+
+<https://hiltonroscoe.com/ns/gufo/uax35/references#> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language citations"@en ;
+    rdfs:comment "Citation individuals for the reference rows in docs/clause-map.md. A reasoned module does not import this file."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#> cit:modeledEdition "CLDR version 49, Unicode Common Locale Data & Rules (CLDR), UTS #35, 2026-10-21, directory tr35-79" .
+
+# T2. Cited edition is the undated bibliography entry. Not imported.
+uax35:bcp47Publication a markup:ReferencedPublication ;
+    rdfs:label "BCP 47"@en ;
+    cit:citedEdition "https://www.rfc-editor.org/rfc/bcp/bcp47.txt" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006) are the subject editions and together are BCP 47." .
+
+uax35:xmlPublication a markup:ReferencedPublication ;
+    rdfs:label "XML"@en ;
+    cit:citedEdition "https://www.w3.org/TR/REC-xml/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+uax35:xmlnsPublication a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML"@en ;
+    cit:citedEdition "https://www.w3.org/TR/REC-xml-names/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+uax35:xpathPublication a markup:ReferencedPublication ;
+    rdfs:label "XPath"@en ;
+    cit:citedEdition "https://www.w3.org/TR/xpath/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, W3C Recommendation 16 November 1999" .
+
+uax35:uax15Publication a markup:ReferencedPublication ;
+    rdfs:label "UAX #15"@en ;
+    cit:citedEdition "https://www.unicode.org/reports/tr41/#UAX15" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+uax35:xsddtPublication a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema datatypes"@en ;
+    cit:citedEdition "https://www.w3.org/XML/Schema" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+uax35:xsdstrPublication a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema structures"@en ;
+    cit:citedEdition "https://www.w3.org/XML/Schema" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012" .
+
+# T4. No modeledBy. Empty repositories and works with no ontology.
+uax35:unicodePublication a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 13.0.0"@en ;
+    cit:citedEdition "The Unicode Consortium, The Unicode Standard, Version 13.0.0 (Mountain View, CA: The Unicode Consortium, 2020. ISBN 978-1-936213-26-9)" .
+
+uax35:ducetPublication a markup:ReferencedPublication ;
+    rdfs:label "DUCET"@en ;
+    cit:citedEdition "https://www.unicode.org/reports/tr10/#Default_Unicode_Collation_Element_Table" .
+
+uax35:uts18Publication a markup:ReferencedPublication ;
+    rdfs:label "UTS #18"@en ;
+    cit:citedEdition "https://www.unicode.org/reports/tr41/#UTS18" .
+
+uax35:uax41Publication a markup:ReferencedPublication ;
+    rdfs:label "UAX #41"@en ;
+    cit:citedEdition "https://www.unicode.org/reports/tr41/" .
+
+uax35:rfc6067Publication a markup:ReferencedPublication ;
+    rdfs:label "RFC 6067"@en ;
+    cit:citedEdition "https://www.ietf.org/rfc/rfc6067.txt" .
+
+uax35:rfc6497Publication a markup:ReferencedPublication ;
+    rdfs:label "RFC 6497"@en ;
+    cit:citedEdition "https://www.ietf.org/rfc/rfc6497.txt" .
+
+uax35:iso639Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 639"@en ;
+    cit:citedEdition "https://www.loc.gov/standards/iso639-2/" .
+
+uax35:iso3166Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 3166"@en ;
+    cit:citedEdition "https://www.iso.org/iso-3166-country-codes.html" .
+
+uax35:iso4217Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 4217"@en ;
+    cit:citedEdition "https://www.iso.org/iso-4217-currency-codes.html" .
+
+uax35:iso8601Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 8601"@en ;
+    cit:citedEdition "https://www.iso.org/iso-8601-date-and-time-format.html" .
+
+uax35:iso15924Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 15924"@en ;
+    cit:citedEdition "https://www.unicode.org/iso15924/index.html" .
+
+uax35:iso1000Publication a markup:ReferencedPublication ;
+    rdfs:label "ISO 1000"@en ;
+    cit:citedEdition "ISO 1000: SI units and recommendations for the use of their multiples and of certain other units, International Organization for Standardization, 1992." .
+
+uax35:unm49Publication a markup:ReferencedPublication ;
+    rdfs:label "UN M.49"@en ;
+    cit:citedEdition "https://unstats.un.org/unsd/methods/m49/m49.htm" .
+
+uax35:olsonPublication a markup:ReferencedPublication ;
+    rdfs:label "Olson timezone database"@en ;
+    cit:citedEdition "https://www.iana.org/time-zones" .

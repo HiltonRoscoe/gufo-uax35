@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BPN1D3SEJM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BPN1D3SEJM');
+</script>
+<meta charset="utf-8">
+<link rel="stylesheet" type="text/css" media="screen" href="../reports-v2.css">
+<link rel="stylesheet" type="text/css" media="screen" href="css/tr35.css">
+<title>Unicode Technical Standard #35: Unicode Common Locale Data &amp; Rules (CLDR)Appendix A: Modifications</title></head><body class="tr35status-final">
+
+  <!--Header from header.html-->
+<div class="header"><table class="header" cellpadding="0" cellspacing="0" width="100%">
+    <tbody>
+        <tr>
+            <td class="icon"><a href="https://www.unicode.org/"><img style="vertical-align:middle;border:0" alt="[Unicode]" src="https://www.unicode.org/webscripts/logo60s2.gif" height="33" width="34"></a>&nbsp;&nbsp;<a class="bar" href="https://www.unicode.org/reports/">Technical Reports</a>
+            </td>
+        </tr>
+        <tr>
+            <td class="gray">&nbsp;</td>
+        </tr>
+    </tbody>
+</table>
+<div id="searchbox" style="display: none; float: right;">
+    <input id="searchfield" size="30" placeholder="Search UTS #35…"><button id="searchbutton" title="search">🔎</button>
+</div></div>
+
+  <!--Converted from tr35-modifications.md-->
+<div class="body"><h2>Unicode Technical Standard #35</h2><h1>Unicode Common Locale Data &amp; Rules (CLDR)<br>Appendix A: Modifications</h1>
+
+
+<!--Generated from frontmatter
+--><table class="simple" width="90%"><tbody><tr class="boldRow"><td>CLDR Version</td><td>49</td></tr><tr class="boldRow"><td>Appendix</td><td>A: Modifications</td></tr><tr class="boldRow"><td>Editors</td><td><a href="tr35-acknowledgments.html#acknowledgments">other CLDR committee members</a></td></tr><tr class="boldRow"><td>Date</td><td>2026-10-21</td></tr></tbody></table>
+
+
+<h3><a name="Summary" x-orig-casing="true"></a><em>Summary</em></h3><p>The CLDR specification is presented in multiple Parts, each on its own web page.
+This Part covers the changes to the CLDR specification since the previous release.</p><p>For the full header and a general introduction, see <a href="tr35.html">Unicode Common Locale Data &amp; Rules (CLDR): Part 1</a>.</p><h2><a name="Contents" href="#Contents">Contents of Appendix A, Modifications</a></h2><ul>
+<li><a href="#modifications">Modifications</a><ul>
+<li><a href="#changes-in-cldr-version-49-differences-from-version-480">Changes in CLDR Version 49 (Differences from Version 48.0)</a></li>
+<li><a href="#general">General</a></li>
+<li><a href="#locales">Locales</a><ul>
+<li><a href="#date-and-time">Date and Time</a></li>
+<li><a href="#messageformat">MessageFormat</a></li>
+</ul>
+</li>
+<li><a href="#numbers">Numbers</a></li>
+<li><a href="#units">Units</a></li>
+<li><a href="#collation">Collation</a></li>
+<li><a href="#keyboard">Keyboard</a></li>
+<li><a href="#segmentation">Segmentation</a></li>
+</ul>
+</li>
+</ul><h2><a name="Modifications" x-orig-casing="true"></a>Modifications</h2><!--
+      Note: As of CLDR-18209, ALL changes to the spec require this file, tr35-modifications.md to be modified as well. If you are making a change that doesn't need to be noted, or is already noted, please simply add an HTML comment (such as this one) to the appropriate section.  The comment will not be visible to viewers of the HTML page.
+
+      - regenerated ToC
+      - bump spec date
+      - changed spec to final
+      - link fix in tr35-dates.md
+--><h3 id="changes-in-cldr-version-49-differences-from-version-480">Changes in CLDR Version 49 (Differences from Version 48.0)</h3><!-- Updated spec date --><h3><a name="General" x-orig-casing="true"></a>General</h3><ul>
+<li>Replaced “Common Locale Data Repository (CLDR)” by “Unicode Common Locale Data &amp; Rules (CLDR)” 
+and the title of the specification “UTS #35: Unicode Locale Data Markup Language (LDML)” by “UTS #35: Unicode Common Locale Data &amp; Rules (CLDR)”.<ul>
+<li>The former names and the acronym “LDML” led to many misunderstandings and have been changed for clarity.</li>
+<li>Note that all references under the former names and the LDML acronym remain valid; such references on the Unicode site will be updated over time.</li>
+</ul>
+</li>
+</ul><h3><a name="Locales" x-orig-casing="true"></a>Locales</h3><ul>
+<li><a href="tr35-general.html#type-values"><code>typeValues</code></a> Added typeValues for On/Off translations in menus and locale display names</li>
+</ul><!-- CLDR-19394 --><ul>
+<li><a href="tr35.html#Key_And_Type_Definitions">Key/Type Descriptions</a> In the Key/Type Description table, added a description of which keys/types use constructed values, and a brief description of the <code>typeValue</code> element.<ul>
+<li>These elements are not present in root.xml. When not present in a top-level locale, they fall back to the key or value identifier.</li>
+<li>Also changed the table from HTML into Markdown, with each Key description (such as <code>co</code> for collation) having its own level-five section heading.</li>
+</ul>
+</li>
+<li><a href="tr35-general.html#Character_Boundary_Spacing">Boundary Spacing</a> Added new description of <code>placeholderBoundarySpacing</code>. <!-- CLDR-19227 --></li>
+<li>(48.2) New section <a href="tr35-general.html#Character_Nested_Bracket_Replacement">Nested Bracket Replacement</a>.</li>
+<li>(48.2) <a href="tr35-general.html#locale_display_name_algorithm">Locale Display Name Algorithm</a> updated to use the nested bracket replacement data and avoid nested parentheses by flattening <code>-t-</code> (transform) language names.<ul>
+<li>As part of this, the display name order is changed so that any names for <code>-u-</code> items appear <em>before</em> (instead of after) any names for <code>-t-</code> items.</li>
+</ul>
+</li>
+<li>(48.2) Specified that missing <code>&lt;keys&gt;</code> translations should fall back to the key identifier.</li>
+<li>(48.2) The section "Enhanced Language Matching" was retitled to <a href="tr35.html#enhanced-language-matching">Language Matching Variables</a> and clarified.</li>
+</ul><h4><a name="Date_and_Time" x-orig-casing="true"></a>Date and Time</h4><ul>
+<li><a href="tr35-dates.html#Calendar_Data">Calendar era <code>code</code>s</a> Added length limit and clarified format.</li>
+</ul><!-- CLDR-5717 updated some example --><ul>
+<li><a href="tr35-dates.html#availableFormats_appendItems">Date Field Symbols &amp; Skeletons</a> Document that pattern-only symbols (<code>L</code>, <code>q</code>, <code>c</code>), non-canonical hour symbols (<code>K</code>, <code>k</code>), and invalid day period combinations are discouraged in skeletons and planned for deprecation in CLDR 50.</li>
+</ul><!-- CLDR-19757 --><ul>
+<li><a href="tr35-dates.html#Missing_Skeleton_Fields">Missing Skeleton Fields</a> Added <code>Date-Timezone</code> pattern for gluing date and time zone fields together, evaluated before <code>Time-Day-Of-Week</code>, and clarified placeholder assignments and usage in <code>appendItems</code>.</li>
+</ul><!-- CLDR-19066 --><ul>
+<li><a href="tr35-dates.html#format-range-separator-patterns"><code>interval formats</code></a> Described the new interval range separator patterns and how they are used to produce fallback patterns.</li>
+<li><a href="tr35-dates.html#elements-numericdateseparator-numerictimeseparator"><code>Numeric date/time separators</code></a> Added separators for times and numeric dates in technical preview to allow easier customization.</li>
+</ul><!-- CLDR-9980 --><ul>
+<li><p><a href="tr35-dates.html#element-dayofmonth"><code>Ordinal days</code></a>, <a href="tr35-dates.html#Date_Field_Symbol_Table"><code>ddd symbol</code></a> Added documentation of <code>dayOfMonth</code> elements and the related <code>ddd</code> symbol in technical preview.</p>
+</li>
+<li><p><a href="tr35-dates.html#Semantic_Hour_Cycle_Pattern_Variations">Hour Cycle Pattern Variations</a> Specified how semantic skeleton hour cycle options (<code>Clock12</code>, <code>Clock24</code>, <code>H11</code>, <code>H12</code>, <code>H23</code>, <code>H24</code>) adjust the matched pattern after standard skeleton matching.</p>
+</li>
+</ul><!-- CLDR-18894 --><ul>
+<li><a href="tr35-dates.html#Time_Zone_Names"><code>Time Zone Names</code></a> Removed <code>gmtZeroOffset</code> item.</li>
+<li><a href="tr35-dates.html#Time_Zone_Format_Terminology"><code>Time_Zone_Format_Terminology</code></a> Clarified that not all timezones have location (or location format).</li>
+<li><a href="tr35-dates.html#Time_Zone_Goals"><code>Time_Zone_Goals</code></a> Modified the location format construction.</li>
+<li><a href="tr35-dates.html#Time_Zone_Format_Terminology"><code>Time Zone Format Terminology</code></a> Clarified the computation of the exemplar city for non-location zones.</li>
+</ul><h4><a name="MessageFormat" x-orig-casing="true"></a>MessageFormat</h4><ul>
+<li><a href="tr35-messageFormat.html#the-currency-function">:currency</a>, <a href="tr35-messageFormat.html#the-percent-function">:percent</a> The <code>:currency</code> and <code>:percent</code> functions are now Stable, with the same implementations as previously.</li>
+<li>The <code>u:locale</code> option (previously in Draft) has been dropped from the specification.</li>
+</ul><h3><a name="Numbers" x-orig-casing="true"></a>Numbers</h3><ul>
+<li><a href="tr35-numbers.html#Currencies"><code>Currencies</code></a> Revised the <code>numberFormat</code> description for currencies.</li>
+</ul><!-- CLDR-18963 --><ul>
+<li><a href="tr35-numbers.html#Number_Symbols"><code>Number Symbols</code></a> Added a subsection heading for each number symbol.</li>
+<li><a href="tr35-numbers.html#Currency_Formats"><code>Currency Formats</code></a>, <a href="tr35-numbers.html#Currencies"><code>Currencies</code></a>, <a href="tr35-numbers.html#Supplemental_Currency_Data"><code>Supplemental Currency Data</code></a> Added subsection headings for currency formatting rules, pattern variants (<code>alt="alphaNextToNumber"</code>, <code>alt="noCurrency"</code>, <code>currencyPatternAppendISO</code>), currency placeholders (<code>¤</code>..<code>¤¤¤¤¤</code>), <code>unitPattern</code> display name formatting, <code>currencySpacing</code>, and supplemental currency fractions and region mappings.</li>
+</ul><!-- CLDR-19814 --><ul>
+<li><a href="tr35-numbers.html#plural-rules-syntax"><code>Plural rules syntax</code></a> Made it clear that plural rules are evaluated in semantic order (<code>zero</code>, then <code>one</code>,…).</li>
+</ul><!-- CLDR-19012 --><ul>
+<li><a href="tr35-numbers.html#Number_Formats"><code>Number Formats</code></a>, <a href="tr35-numbers.html#Miscellaneous_Patterns"><code>Miscellaneous Patterns</code></a>, <a href="tr35-numbers.html#Formatting"><code>Formatting</code></a> Added a subsection heading for each number format type (<code>decimalFormats</code>, <code>percentFormats</code>, <code>scientificFormats</code>), each miscellaneous pattern (<code>approximately</code>, <code>atMost</code>, <code>atLeast</code>, <code>range</code>), and special values.</li>
+</ul><!-- CLDR-19830 --><h3><a name="Units" x-orig-casing="true"></a>Units</h3><ul>
+<li><a href="tr35-info.html#Unit_Preferences_Data">Unit Preferences Data</a> Made formatting and phrasing more internally consistent</li>
+</ul><!-- CLDR-19737 --><h3><a name="Collation" x-orig-casing="true"></a>Collation</h3><p><a href="tr35-collation.html#Contents">Part 5: Collation</a> has been updated to reflect the changes that were upstreamed into <a href="https://www.unicode.org/reports/tr10/tr10-55.html#Modifications">UTS #10</a> as part of Unicode 18.0:</p><ul>
+<li>The UCA DUCET now also includes the ten Tibetan contractions that had been added earlier in CLDR.</li>
+<li>As a result, the order of all characters in the CLDR root collation is now the same as in the UCA DUCET. (There is still a difference in the default sets of “variable” characters, and CLDR defines a tailoring mechanism and additional features.)</li>
+<li>The UCA now has the same mappings and behavior for U+FFFE and U+FFFF which had been defined earlier in CLDR.</li>
+</ul><h3><a name="Keyboard" x-orig-casing="true"></a>Keyboard</h3><ul>
+<li>References and links into the section concerning keyboard test data (which was removed prior to spec finalization) were removed.</li>
+<li><a href="tr35-keyboards.html#default-backspace-transform">Default Backspace Transform</a> Normalization for the default backspace transform was clarified,
+and authors were encouraged to add backspace transforms to avoid the default.</li>
+</ul><h3><a name="Segmentation" x-orig-casing="true"></a>Segmentation</h3><ul>
+<li>(48.1) <a href="tr35-general.html#Segmentations">Segmentations</a> removed outdated note about <code>X Format*-&gt;X</code>.</li>
+</ul><hr><p>Note that small changes such as typos and link fixes are not listed above.
+Modifications in previous versions are listed in those respective versions.
+Click on <strong>Previous Version</strong> in the header until you get to the desired version.</p><hr><p>© 2001–2026 Unicode, Inc.
+This publication is protected by copyright, and permission must be obtained from Unicode, Inc.
+prior to any reproduction, modification, or other use not permitted by the <a href="https://www.unicode.org/copyright.html">Terms of Use</a>.
+Specifically, you may make copies of this publication and may annotate and translate it solely for personal or internal business purposes and not for public distribution,
+provided that any such permitted copies and modifications fully reproduce all copyright and other legal notices contained in the original.
+You may not make copies of or modifications to this publication for public distribution, or incorporate it in whole or in part into any product or publication without the express written permission of Unicode.</p><p>Use of all Unicode Products, including this publication, is governed by the Unicode <a href="https://www.unicode.org/copyright.html">Terms of Use</a>.
+The authors, contributors, and publishers have taken care in the preparation of this publication,
+but make no express or implied representation or warranty of any kind and assume no responsibility or liability for errors or omissions or for consequential or incidental damages that may arise therefrom.
+This publication is provided “AS-IS” without charge as a convenience to users.</p><p>Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the United States and other countries.</p><!-- Auto SpecFix Wed Apr 29 15:28:28 UTC 2026 --></div>
+
+  <!--additional scripts and fixups-->
+  <script src="./js/anchor.min.js"></script>
+  <script src="./js/tr35search.js"></script>
+  <script>anchors.add('h2, h3, h4, h5, h6, caption, dfn');</script>
+</body></html>

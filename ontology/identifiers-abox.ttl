@@ -1,0 +1,48 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#identifiers-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#identifiers> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language identifier examples"@en ;
+    rdfs:comment "Examples. en is both a Unicode BCP 47 locale identifier and a Unicode CLDR locale identifier. root is a CLDR locale identifier and is not asserted as a BCP 47 locale identifier."@en .
+
+uax35:localeDataLanguage a uax35:LocaleDataLanguage ;
+    rdfs:label "locale data language"@en .
+
+uax35:uts35 markup:defines uax35:localeDataLanguage .
+
+uax35:uax35c1 a uax35:SpecificationConformance ;
+    rdfs:label "UAX35-C1"@en .
+
+uax35:enSubtag a uax35:Bcp47LanguageSubtag ;
+    rdfs:label "en"@en .
+
+uax35:undSubtag a uax35:UndSubtag ;
+    rdfs:label "und"@en .
+
+uax35:rootSubtag a uax35:RootSubtag ;
+    rdfs:label "root"@en .
+
+uax35:usSubtag a uax35:RegionSubtag ;
+    rdfs:label "US"@en .
+
+uax35:enLang a uax35:UnicodeLanguageIdentifier ;
+    rdfs:label "en"@en ;
+    uax35:hasLanguageSubtag uax35:enSubtag .
+
+uax35:rootLang a uax35:UnicodeLanguageIdentifier ;
+    rdfs:label "root"@en ;
+    uax35:hasLanguageSubtag uax35:rootSubtag .
+
+uax35:enId a uax35:UnicodeBcp47LocaleIdentifier , uax35:UnicodeCldrLocaleIdentifier ;
+    rdfs:label "en"@en ;
+    uax35:hasLanguageIdentifier uax35:enLang ;
+    uax35:hasLanguageSubtag uax35:enSubtag .
+
+uax35:rootId a uax35:UnicodeCldrLocaleIdentifier ;
+    rdfs:label "root"@en ;
+    uax35:hasLanguageIdentifier uax35:rootLang ;
+    uax35:hasLanguageSubtag uax35:rootSubtag .

@@ -1,0 +1,19 @@
+@prefix uax35: <https://hiltonroscoe.com/ns/gufo/uax35#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uax35#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-Unicode Locale Data Markup Language spine examples"@en ;
+    rdfs:comment """
+        The host publication. No domain class. Citation properties are not used
+        in this file. The locale-data language that this publication defines
+        is an individual of the identifiers module.
+    """@en .
+
+uax35:uts35 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "Unicode Technical Standard #35"@en ;
+    skos:definition "The host publication for the locale-data language. CLDR version 49, dated 2026-10-21, directory tr35-79. The former name Unicode Locale Data Markup Language and the acronym LDML remain names of this publication."@en .
