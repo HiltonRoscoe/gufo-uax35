@@ -77,9 +77,30 @@ class FoundationalGateTest {
                 "cq/ldml-cq.ttl")) {
             var text = Files.readString(ROOT.resolve(relative), StandardCharsets.UTF_8);
             assertFalse(text.contains("uax35:Document"), relative);
+            assertFalse(text.contains("https://hiltonroscoe.com/ns/gufo/eventb-coverage#"), relative);
         }
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
-        assertFalse(Files.exists(ROOT.resolve("eventb")));
+        for (String development : List.of(
+                "locale-syntax",
+                "alias-canonicalization",
+                "likely-subtags",
+                "parent-locales",
+                "language-matching")) {
+            Path directory = ROOT.resolve("eventb").resolve(development);
+            assertTrue(Files.isDirectory(directory), development);
+            try (var camille = Files.list(directory)) {
+                assertTrue(camille.anyMatch(path -> path.getFileName().toString().endsWith(".camille")), development);
+            }
+        }
+        assertTrue(Files.isRegularFile(ROOT.resolve("eventb/locale-algorithms-coverage.ttl")));
+        try (var walk = Files.walk(ROOT.resolve("eventb"))) {
+            for (Path path : walk.filter(Files::isRegularFile).toList()) {
+                String name = path.getFileName().toString().toLowerCase(Locale.ROOT);
+                assertFalse(name.endsWith(".buc") || name.endsWith(".bum") || name.endsWith(".bpr")
+                        || name.endsWith(".bps") || name.endsWith(".bpo") || name.endsWith(".bcm")
+                        || name.endsWith(".bcc"), path.toString());
+            }
+        }
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);

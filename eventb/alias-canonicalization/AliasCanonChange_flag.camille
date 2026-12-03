@@ -1,0 +1,360 @@
+machine AliasCanonChange_flag /* Each abstract event is repeated and raises or clears the flag of its after-state. */
+
+refines AliasCanonChange
+
+sees AliasCanon
+
+variables
+  branchPhase
+  aliasMatchPhase
+  aliasMissPhase
+  aliasPhase
+  territoryPhase
+  normalizeRulePhase
+  captureLegacyPhase
+  discardInvalidPhase
+  orderRulesPhase
+  canonicalizeTlangPhase
+  canonicalizeKeyPhase
+  replaceMacrolanguagePhase
+  branchLegacyFlag
+  branchExtlangFlag
+  branchPrivateFlag
+  aliasMatchPhase_finished
+  aliasMissPhase_finished
+  roundAppliedFlag
+  roundReturnedFlag
+  territoryLikelyFlag
+  territoryFirstFlag
+  normalizeRulePhase_finished
+  captureLegacyPhase_finished
+  discardInvalidPhase_finished
+  orderRulesPhase_finished
+  canonicalizeTlangPhase_finished
+  canonicalizeKeyPhase_finished
+  replaceMacrolanguagePhase_finished
+
+invariants
+  @typing_branchPhase branchPhase∈Branch
+  @typing_aliasMatchPhase aliasMatchPhase∈Step
+  @typing_aliasMissPhase aliasMissPhase∈Step
+  @typing_aliasPhase aliasPhase∈Round
+  @typing_territoryPhase territoryPhase∈TerritoryChoice
+  @typing_normalizeRulePhase normalizeRulePhase∈Step
+  @typing_captureLegacyPhase captureLegacyPhase∈Step
+  @typing_discardInvalidPhase discardInvalidPhase∈Step
+  @typing_orderRulesPhase orderRulesPhase∈Step
+  @typing_canonicalizeTlangPhase canonicalizeTlangPhase∈Step
+  @typing_canonicalizeKeyPhase canonicalizeKeyPhase∈Step
+  @typing_replaceMacrolanguagePhase replaceMacrolanguagePhase∈Step
+  @typing_branchLegacyFlag branchLegacyFlag∈BOOL
+  @typing_branchExtlangFlag branchExtlangFlag∈BOOL
+  @typing_branchPrivateFlag branchPrivateFlag∈BOOL
+  @typing_aliasMatchPhase_finished aliasMatchPhase_finished∈BOOL
+  @typing_aliasMissPhase_finished aliasMissPhase_finished∈BOOL
+  @typing_roundAppliedFlag roundAppliedFlag∈BOOL
+  @typing_roundReturnedFlag roundReturnedFlag∈BOOL
+  @typing_territoryLikelyFlag territoryLikelyFlag∈BOOL
+  @typing_territoryFirstFlag territoryFirstFlag∈BOOL
+  @typing_normalizeRulePhase_finished normalizeRulePhase_finished∈BOOL
+  @typing_captureLegacyPhase_finished captureLegacyPhase_finished∈BOOL
+  @typing_discardInvalidPhase_finished discardInvalidPhase_finished∈BOOL
+  @typing_orderRulesPhase_finished orderRulesPhase_finished∈BOOL
+  @typing_canonicalizeTlangPhase_finished canonicalizeTlangPhase_finished∈BOOL
+  @typing_canonicalizeKeyPhase_finished canonicalizeKeyPhase_finished∈BOOL
+  @typing_replaceMacrolanguagePhase_finished replaceMacrolanguagePhase_finished∈BOOL
+  @glue_branchLegacyFlag branchPhase=branchLegacy⇔branchLegacyFlag=TRUE /* Gluing invariant. */
+  @glue_branchExtlangFlag branchPhase=branchExtlang⇔branchExtlangFlag=TRUE /* Gluing invariant. */
+  @glue_branchPrivateFlag branchPhase=branchPrivate⇔branchPrivateFlag=TRUE /* Gluing invariant. */
+  @glue_aliasMatchPhase_finished aliasMatchPhase=finished⇔aliasMatchPhase_finished=TRUE /* Gluing invariant. */
+  @glue_aliasMissPhase_finished aliasMissPhase=finished⇔aliasMissPhase_finished=TRUE /* Gluing invariant. */
+  @glue_roundAppliedFlag aliasPhase=roundApplied⇔roundAppliedFlag=TRUE /* Gluing invariant. */
+  @glue_roundReturnedFlag aliasPhase=roundReturned⇔roundReturnedFlag=TRUE /* Gluing invariant. */
+  @glue_territoryLikelyFlag territoryPhase=territoryLikely⇔territoryLikelyFlag=TRUE /* Gluing invariant. */
+  @glue_territoryFirstFlag territoryPhase=territoryFirst⇔territoryFirstFlag=TRUE /* Gluing invariant. */
+  @glue_normalizeRulePhase_finished normalizeRulePhase=finished⇔normalizeRulePhase_finished=TRUE /* Gluing invariant. */
+  @glue_captureLegacyPhase_finished captureLegacyPhase=finished⇔captureLegacyPhase_finished=TRUE /* Gluing invariant. */
+  @glue_discardInvalidPhase_finished discardInvalidPhase=finished⇔discardInvalidPhase_finished=TRUE /* Gluing invariant. */
+  @glue_orderRulesPhase_finished orderRulesPhase=finished⇔orderRulesPhase_finished=TRUE /* Gluing invariant. */
+  @glue_canonicalizeTlangPhase_finished canonicalizeTlangPhase=finished⇔canonicalizeTlangPhase_finished=TRUE /* Gluing invariant. */
+  @glue_canonicalizeKeyPhase_finished canonicalizeKeyPhase=finished⇔canonicalizeKeyPhase_finished=TRUE /* Gluing invariant. */
+  @glue_replaceMacrolanguagePhase_finished replaceMacrolanguagePhase=finished⇔replaceMacrolanguagePhase_finished=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_branchPhase branchPhase ≔ branchOpen
+  @init_aliasMatchPhase aliasMatchPhase ≔ waiting
+  @init_aliasMissPhase aliasMissPhase ≔ waiting
+  @init_aliasPhase aliasPhase ≔ roundOpen
+  @init_territoryPhase territoryPhase ≔ territoryOpen
+  @init_normalizeRulePhase normalizeRulePhase ≔ waiting
+  @init_captureLegacyPhase captureLegacyPhase ≔ waiting
+  @init_discardInvalidPhase discardInvalidPhase ≔ waiting
+  @init_orderRulesPhase orderRulesPhase ≔ waiting
+  @init_canonicalizeTlangPhase canonicalizeTlangPhase ≔ waiting
+  @init_canonicalizeKeyPhase canonicalizeKeyPhase ≔ waiting
+  @init_replaceMacrolanguagePhase replaceMacrolanguagePhase ≔ waiting
+  @init_branchLegacyFlag branchLegacyFlag ≔ FALSE
+  @init_branchExtlangFlag branchExtlangFlag ≔ FALSE
+  @init_branchPrivateFlag branchPrivateFlag ≔ FALSE
+  @init_aliasMatchPhase_finished aliasMatchPhase_finished ≔ FALSE
+  @init_aliasMissPhase_finished aliasMissPhase_finished ≔ FALSE
+  @init_roundAppliedFlag roundAppliedFlag ≔ FALSE
+  @init_roundReturnedFlag roundReturnedFlag ≔ FALSE
+  @init_territoryLikelyFlag territoryLikelyFlag ≔ FALSE
+  @init_territoryFirstFlag territoryFirstFlag ≔ FALSE
+  @init_normalizeRulePhase_finished normalizeRulePhase_finished ≔ FALSE
+  @init_captureLegacyPhase_finished captureLegacyPhase_finished ≔ FALSE
+  @init_discardInvalidPhase_finished discardInvalidPhase_finished ≔ FALSE
+  @init_orderRulesPhase_finished orderRulesPhase_finished ≔ FALSE
+  @init_canonicalizeTlangPhase_finished canonicalizeTlangPhase_finished ≔ FALSE
+  @init_canonicalizeKeyPhase_finished canonicalizeKeyPhase_finished ≔ FALSE
+  @init_replaceMacrolanguagePhase_finished replaceMacrolanguagePhase_finished ≔ FALSE
+  end
+
+  event legacyReplace /* Same guards as AliasCanonChange.legacyReplace. The flag witnesses the after-state. */
+  refines legacyReplace
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=legacyType
+  then
+  @act_phase branchPhase ≔ branchLegacy
+  @act_flag1 branchLegacyFlag ≔ TRUE
+  @act_flag2 branchExtlangFlag ≔ FALSE
+  @act_flag3 branchPrivateFlag ≔ FALSE
+  end
+
+  event removeExtlang /* Same guards as AliasCanonChange.removeExtlang. The flag witnesses the after-state. */
+  refines removeExtlang
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=extlangNotLegacy
+  then
+  @act_phase branchPhase ≔ branchExtlang
+  @act_flag1 branchLegacyFlag ≔ FALSE
+  @act_flag2 branchExtlangFlag ≔ TRUE
+  @act_flag3 branchPrivateFlag ≔ FALSE
+  end
+
+  event prefixPrivate /* Same guards as AliasCanonChange.prefixPrivate. The flag witnesses the after-state. */
+  refines prefixPrivate
+  any item mark
+  where
+  @grd_phase branchPhase=branchOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=privateTail
+  then
+  @act_phase branchPhase ≔ branchPrivate
+  @act_flag1 branchLegacyFlag ≔ FALSE
+  @act_flag2 branchExtlangFlag ≔ FALSE
+  @act_flag3 branchPrivateFlag ≔ TRUE
+  end
+
+  event aliasMatch /* Same guards as AliasCanonChange.aliasMatch. The flag witnesses the after-state. */
+  refines aliasMatch
+  any item mark
+  where
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=typeCovered
+  then
+  @act_phase aliasMatchPhase ≔ finished
+  @act_flag1 aliasMatchPhase_finished ≔ TRUE
+  end
+
+  event aliasMiss /* Same guards as AliasCanonChange.aliasMiss. The flag witnesses the after-state. */
+  refines aliasMiss
+  any item mark
+  where
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=typeNotCovered
+  then
+  @act_phase aliasMissPhase ≔ finished
+  @act_flag1 aliasMissPhase_finished ≔ TRUE
+  end
+
+  event aliasSubtract /* Same guards as AliasCanonChange.aliasSubtract. The flag witnesses the after-state. */
+  refines aliasSubtract
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstMatchNonempty
+  then
+  @act_phase aliasPhase ≔ roundApplied
+  @act_flag1 roundAppliedFlag ≔ TRUE
+  @act_flag2 roundReturnedFlag ≔ FALSE
+  end
+
+  event aliasFill /* Same guards as AliasCanonChange.aliasFill. The flag witnesses the after-state. */
+  refines aliasFill
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=firstMatchFill
+  then
+  @act_phase aliasPhase ≔ roundApplied
+  @act_flag1 roundAppliedFlag ≔ TRUE
+  @act_flag2 roundReturnedFlag ≔ FALSE
+  end
+
+  event repeatRule /* Same guards as AliasCanonChange.repeatRule. The flag witnesses the after-state. */
+  refines repeatRule
+  any item mark
+  where
+  @grd_phase aliasPhase=roundApplied
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=anotherMatch
+  then
+  @act_phase aliasPhase ≔ roundOpen
+  @act_flag1 roundAppliedFlag ≔ FALSE
+  @act_flag2 roundReturnedFlag ≔ FALSE
+  end
+
+  event returnSource /* Same guards as AliasCanonChange.returnSource. The flag witnesses the after-state. */
+  refines returnSource
+  any item mark
+  where
+  @grd_phase aliasPhase=roundOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=noRule
+  then
+  @act_phase aliasPhase ≔ roundReturned
+  @act_flag1 roundAppliedFlag ≔ FALSE
+  @act_flag2 roundReturnedFlag ≔ TRUE
+  end
+
+  event territoryLikely /* Same guards as AliasCanonChange.territoryLikely. The flag witnesses the after-state. */
+  refines territoryLikely
+  any item mark
+  where
+  @grd_phase territoryPhase=territoryOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=likelyListed
+  then
+  @act_phase territoryPhase ≔ territoryLikely
+  @act_flag1 territoryLikelyFlag ≔ TRUE
+  @act_flag2 territoryFirstFlag ≔ FALSE
+  end
+
+  event territoryFirst /* Same guards as AliasCanonChange.territoryFirst. The flag witnesses the after-state. */
+  refines territoryFirst
+  any item mark
+  where
+  @grd_phase territoryPhase=territoryOpen
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=likelyMissing
+  then
+  @act_phase territoryPhase ≔ territoryFirst
+  @act_flag1 territoryLikelyFlag ≔ FALSE
+  @act_flag2 territoryFirstFlag ≔ TRUE
+  end
+
+  event normalizeRule /* Same guards as AliasCanonChange.normalizeRule. The flag witnesses the after-state. */
+  refines normalizeRule
+  any item mark
+  where
+  @grd_phase normalizeRulePhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rawAliasRule
+  then
+  @act_phase normalizeRulePhase ≔ finished
+  @act_flag1 normalizeRulePhase_finished ≔ TRUE
+  end
+
+  event captureLegacy /* Same guards as AliasCanonChange.captureLegacy. The flag witnesses the after-state. */
+  refines captureLegacy
+  any item mark
+  where
+  @grd_phase captureLegacyPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=invalidLanguageAlias
+  then
+  @act_phase captureLegacyPhase ≔ finished
+  @act_flag1 captureLegacyPhase_finished ≔ TRUE
+  end
+
+  event discardInvalid /* Same guards as AliasCanonChange.discardInvalid. The flag witnesses the after-state. */
+  refines discardInvalid
+  any item mark
+  where
+  @grd_phase discardInvalidPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=invalidAliasType
+  then
+  @act_phase discardInvalidPhase ≔ finished
+  @act_flag1 discardInvalidPhase_finished ≔ TRUE
+  end
+
+  event orderRules /* Same guards as AliasCanonChange.orderRules. The flag witnesses the after-state. */
+  refines orderRules
+  any item mark
+  where
+  @grd_phase orderRulesPhase=waiting
+  @grd_item item∈RuleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rulesUnordered
+  then
+  @act_phase orderRulesPhase ≔ finished
+  @act_flag1 orderRulesPhase_finished ≔ TRUE
+  end
+
+  event canonicalizeTlang /* Same guards as AliasCanonChange.canonicalizeTlang. The flag witnesses the after-state. */
+  refines canonicalizeTlang
+  any item mark
+  where
+  @grd_phase canonicalizeTlangPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=tlangPresent
+  then
+  @act_phase canonicalizeTlangPhase ≔ finished
+  @act_flag1 canonicalizeTlangPhase_finished ≔ TRUE
+  end
+
+  event canonicalizeKey /* Same guards as AliasCanonChange.canonicalizeKey. The flag witnesses the after-state. */
+  refines canonicalizeKey
+  any item mark
+  where
+  @grd_phase canonicalizeKeyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=aliasName
+  then
+  @act_phase canonicalizeKeyPhase ≔ finished
+  @act_flag1 canonicalizeKeyPhase_finished ≔ TRUE
+  end
+
+  event replaceMacrolanguage /* Same guards as AliasCanonChange.replaceMacrolanguage. The flag witnesses the after-state. */
+  refines replaceMacrolanguage
+  any item mark
+  where
+  @grd_phase replaceMacrolanguagePhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macrolanguage
+  then
+  @act_phase replaceMacrolanguagePhase ≔ finished
+  @act_flag1 replaceMacrolanguagePhase_finished ≔ TRUE
+  end
+
+end

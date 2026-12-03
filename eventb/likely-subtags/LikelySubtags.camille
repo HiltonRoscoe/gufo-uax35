@@ -1,0 +1,38 @@
+context LikelySubtags /* Add Likely Subtags and Remove Likely Subtags, one after-state per step. The sets are machine state. They are not gUFO classes and they do not copy an OWL enumeration. */
+
+sets
+  LocaleSource /* One locale identifier in the likely-subtag operations. Machine state, not a class. */
+  Step /* Phase or witness values for this development. */
+  Walk /* Phase or witness values for this development. */
+  Reduce /* Phase or witness values for this development. */
+  Witness /* Enabling conditions named by this development. */
+
+constants
+  waiting
+  finished
+  walkOpen
+  walkComplete
+  walkHit
+  walkMiss
+  reduceOpen
+  reduceTrial
+  reduceMax
+  scriptZzzz /* The script subtag is Zzzz. */
+  regionZZ /* The region subtag is ZZ. */
+  fullTriple /* The language is not und and both script and region are present. */
+  firstListedKey /* This is the first of language-script-region, language-script, language-region, and language that the table lists. */
+  noListedKey /* None of those four keys is listed. */
+  emptyOrUnd /* A field is missing or und, and a table match was found. */
+  macroregion /* The region is a macroregion. */
+  maxReady /* Add Likely Subtags has produced a maximization. */
+  regionTrialFits /* In the order language, then language plus region, then language plus script, this is the first trial whose maximization equals the max. */
+  noTrialFits /* None of those three trials maximizes back to the max. */
+  scriptTrialFits /* In the order language, then language plus script, then language plus region, this is the first trial whose maximization equals the max. */
+
+axioms
+  @cells_Step partition(Step,{waiting},{finished}) /* The values are distinct and exhaust Step. */
+  @cells_Walk partition(Walk,{walkOpen},{walkComplete},{walkHit},{walkMiss}) /* The values are distinct and exhaust Walk. */
+  @cells_Reduce partition(Reduce,{reduceOpen},{reduceTrial},{reduceMax}) /* The values are distinct and exhaust Reduce. */
+  @cells_Witness partition(Witness,{scriptZzzz},{regionZZ},{fullTriple},{firstListedKey},{noListedKey},{emptyOrUnd},{macroregion},{maxReady},{regionTrialFits},{noTrialFits},{scriptTrialFits}) /* Each enabling condition is one distinct witness. */
+
+end

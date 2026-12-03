@@ -1,0 +1,180 @@
+machine LanguageMatchChange /* Abstract events for language-matching. Each event has one after-state. No class is redeclared. */
+
+sees LanguageMatch
+
+variables
+  undPhase
+  readyPhase
+  maxPhase
+  distPhase
+  matchWildcardPhase
+  matchOnewayPhase
+  matchEitherPhase
+  expandPhase
+  complementRegionPhase
+  adoptBestPhase
+
+invariants
+  @typing_undPhase undPhase∈Step
+  @typing_readyPhase readyPhase∈Step
+  @typing_maxPhase maxPhase∈Step
+  @typing_distPhase distPhase∈Loop
+  @typing_matchWildcardPhase matchWildcardPhase∈Step
+  @typing_matchOnewayPhase matchOnewayPhase∈Step
+  @typing_matchEitherPhase matchEitherPhase∈Step
+  @typing_expandPhase expandPhase∈Loop
+  @typing_complementRegionPhase complementRegionPhase∈Step
+  @typing_adoptBestPhase adoptBestPhase∈Step
+
+events
+  event INITIALISATION
+  then
+  @init_undPhase undPhase ≔ waiting
+  @init_readyPhase readyPhase ≔ waiting
+  @init_maxPhase maxPhase ≔ waiting
+  @init_distPhase distPhase ≔ idle
+  @init_matchWildcardPhase matchWildcardPhase ≔ waiting
+  @init_matchOnewayPhase matchOnewayPhase ≔ waiting
+  @init_matchEitherPhase matchEitherPhase ≔ waiting
+  @init_expandPhase expandPhase ≔ idle
+  @init_complementRegionPhase complementRegionPhase ≔ waiting
+  @init_adoptBestPhase adoptBestPhase ≔ waiting
+  end
+
+  event keepUnd /* When the desired base language is und, likely subtags are not applied to it. Distance is then computed from that unmaximized tag. */
+  any item mark
+  where
+  @grd_phase undPhase=waiting
+  @grd_also0 readyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=desiredUnd
+  then
+  @act_phase undPhase ≔ finished
+  @act_phase1 readyPhase ≔ finished
+  end
+
+  event maximizePair /* When the desired base language is not und, both locales are maximized with Add Likely Subtags before the distance is computed. */
+  any item mark
+  where
+  @grd_phase maxPhase=waiting
+  @grd_also0 readyPhase=waiting
+  @grd_item item∈LocaleSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=desiredLanguage
+  then
+  @act_phase maxPhase ≔ finished
+  @act_phase1 readyPhase ≔ finished
+  end
+
+  event dropIdentical /* When the two subtags of a field are identical, that field adds nothing to the distance and is removed from both locales. */
+  any item mark
+  where
+  @grd_phase distPhase=idle
+  @grd_also0 readyPhase=finished
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=sameSubtag
+  then
+  @act_phase distPhase ≔ fired
+  end
+
+  event addDistance /* When a row matches the field, its distance is added to the match distance and the field is removed from both locales. */
+  any item mark
+  where
+  @grd_phase distPhase=idle
+  @grd_also0 readyPhase=finished
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=rowMatched
+  then
+  @act_phase distPhase ≔ fired
+  end
+
+  event nextField /* The distance walk continues to the next of language, script, and region. */
+  any item mark
+  where
+  @grd_phase distPhase=fired
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=subtagRemains
+  then
+  @act_phase distPhase ≔ idle
+  end
+
+  event matchWildcard /* A star in a language-match pattern matches any value of that field. */
+  any item mark
+  where
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=starField
+  then
+  @act_phase matchWildcardPhase ≔ finished
+  end
+
+  event matchOneway /* When oneway is true, the row matches only from desired to supported. */
+  any item mark
+  where
+  @grd_phase matchOnewayPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=onewaySet
+  then
+  @act_phase matchOnewayPhase ≔ finished
+  end
+
+  event matchEither /* When oneway is false, the row matches in either direction. */
+  any item mark
+  where
+  @grd_phase matchEitherPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=onewayClear
+  then
+  @act_phase matchEitherPhase ≔ finished
+  end
+
+  event expandMacro /* A macrolanguage code inside a match variable is replaced by the list of languages it contains. That list is not the single primary encompassed language used when canonicalizing. */
+  any item mark
+  where
+  @grd_phase expandPhase=idle
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=macroCode
+  then
+  @act_phase expandPhase ≔ fired
+  end
+
+  event expandAgain /* The replacement is repeated while the region list still contains a macrolanguage. */
+  any item mark
+  where
+  @grd_phase expandPhase=fired
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=nestedMacro
+  then
+  @act_phase expandPhase ≔ idle
+  end
+
+  event complementRegion /* When a match variable is defined, the same name marked with a bang is every region outside that variable. */
+  any item mark
+  where
+  @grd_phase complementRegionPhase=waiting
+  @grd_item item∈PatternSource
+  @grd_mark mark∈Witness
+  @grd_enabled mark=variableDefined
+  then
+  @act_phase complementRegionPhase ≔ finished
+  end
+
+  event adoptBest /* When a desired and supported pair has a strictly smaller weighted distance than the best so far, that pair becomes the best desired locale and the best supported locale. The first pair replaces the unset best. The demotion that enters the weighted distance is not a single value. */
+  any item mark
+  where
+  @grd_item item∈LocalePair
+  @grd_mark mark∈Witness
+  @grd_enabled mark=closer
+  then
+  @act_phase adoptBestPhase ≔ finished
+  end
+
+end

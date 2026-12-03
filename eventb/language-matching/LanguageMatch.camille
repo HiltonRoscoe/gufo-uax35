@@ -1,0 +1,34 @@
+context LanguageMatch /* Match distance, variable expansion, and adoption of a strictly closer supported locale. The sets are machine state. They are not gUFO classes and they do not copy an OWL enumeration. */
+
+sets
+  LocaleSource /* One locale identifier in a match. Machine state, not a class. */
+  LocalePair /* A desired locale together with a supported locale. Machine state, not a class. */
+  PatternSource /* One language-match row or match variable. Machine state, not a class. */
+  Step /* Phase or witness values for this development. */
+  Loop /* Phase or witness values for this development. */
+  Witness /* Enabling conditions named by this development. */
+
+constants
+  waiting
+  finished
+  idle
+  fired
+  desiredUnd /* The desired base language is und. */
+  desiredLanguage /* The desired base language is not und. */
+  sameSubtag /* The desired and supported subtags of this field are identical. */
+  rowMatched /* A language-match row has been found for this field. */
+  subtagRemains /* Another field among language, script, and region remains. */
+  starField /* The pattern field is the star wildcard. */
+  onewaySet /* The row's oneway flag is true. */
+  onewayClear /* The row's oneway flag is false. */
+  macroCode /* A match-variable region code is a macrolanguage. */
+  nestedMacro /* The expanded region list still contains a macrolanguage. */
+  variableDefined /* A match variable is defined. */
+  closer /* The weighted distance of this desired and supported pair is strictly smaller than the best so far. */
+
+axioms
+  @cells_Step partition(Step,{waiting},{finished}) /* The values are distinct and exhaust Step. */
+  @cells_Loop partition(Loop,{idle},{fired}) /* The values are distinct and exhaust Loop. */
+  @cells_Witness partition(Witness,{desiredUnd},{desiredLanguage},{sameSubtag},{rowMatched},{subtagRemains},{starField},{onewaySet},{onewayClear},{macroCode},{nestedMacro},{variableDefined},{closer}) /* Each enabling condition is one distinct witness. */
+
+end
